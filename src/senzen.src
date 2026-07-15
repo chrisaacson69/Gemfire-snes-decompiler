@@ -1,4 +1,4 @@
-; ==== Gemfire-snes-decompiler\data\senzen source (derived) - base $7E:6403, 426 symbols ====
+; ==== Gemfire-snes-decompiler\data\senzen source (derived) - base $7E:6403, 427 symbols ====
 
 entry:   ; $6403 (native trampoline; body +5)
   $6408  call.n                  ; -> prebattle_main

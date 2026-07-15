@@ -1,4 +1,4 @@
-; ==== Gemfire-snes-decompiler\data\sengo source (derived) - base $7E:6403, 483 symbols ====
+; ==== Gemfire-snes-decompiler\data\sengo source (derived) - base $7E:6403, 484 symbols ====
 
 entry:   ; $6403 (native trampoline; body +5)
   $6408  call.n                  ; -> postwar_sequence

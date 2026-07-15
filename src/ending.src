@@ -1,4 +1,4 @@
-; ==== Gemfire-snes-decompiler\data\ending source (derived) - base $7E:8503, 415 symbols ====
+; ==== Gemfire-snes-decompiler\data\ending source (derived) - base $7E:8503, 416 symbols ====
 
 entry:   ; $8503 (native trampoline; body +5)
   $8508  call.n                  ; -> ending_main

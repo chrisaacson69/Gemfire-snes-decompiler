@@ -20,6 +20,7 @@
 # ---- AI [doc] ----
 0xFDAA = "ai_allegiance_table" # per-lord allegiance scores
 0xFDD0 = "ai_decision_slots"   # scored candidate actions
+0xC009 = "cur_lord_idx"        # lord loop index: increments/resets, feeds rec_ptr_lord [trace]
 
 # ---- battle / render [doc][trace] ----
 0xFF00 = "battle_grid"         # tactical tile grid (hi-nibble = terrain)

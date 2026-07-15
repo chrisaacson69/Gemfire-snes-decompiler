@@ -770,14 +770,14 @@ word load_game() {
     sys_mem_setup($7E, ((fC_9 + $C) + $4000), $70);
     draw_map_units_b(g?, g?, $1);
     /* ldA.b[p] */
-    rec_ptr_lord((g_C009 + $C00A));
-    sel_rec_ptr = (g_C009 + $C00A);
-    (g_C009 + $C00A) = draw_main_screen();
+    rec_ptr_lord((cur_lord_idx + $C00A));
+    sel_rec_ptr = (cur_lord_idx + $C00A);
+    (cur_lord_idx + $C00A) = draw_main_screen();
     draw_unit_panel(sel_rec_ptr);
     draw_map_units_a($1);
     show_two_lords($0, sel_rec_ptr, $1);
-    (g_C009 + $C00A) = classify_c007($1);
-    show_msg_465c(((g_C009 + $C00A) + $2));
+    (cur_lord_idx + $C00A) = classify_c007($1);
+    show_msg_465c(((cur_lord_idx + $C00A) + $2));
     show_prompt($7DBB);
     return $FF;
 }

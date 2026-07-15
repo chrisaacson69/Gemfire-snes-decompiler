@@ -1,4 +1,4 @@
-; ==== Gemfire-snes-decompiler\data\comusr1 source (derived) - base $7E:6403, 458 symbols ====
+; ==== Gemfire-snes-decompiler\data\comusr1 source (derived) - base $7E:6403, 459 symbols ====
 
 entry:   ; $6403 (native trampoline; body +5)
   $6408  call.n                  ; -> command_dispatch
@@ -2224,7 +2224,7 @@ load_game:   ; $7336 (native trampoline; body +5)
   $73C8  hostcall                ; -> syscall_bridge
   $73CC  push   #$1            
   $73CD  hostcall                ; -> draw_map_units_b
-  $73D1  ldA.b  L'             
+  $73D1  ldA.b  L'               ; = cur_lord_idx
   $73D4  ldC    #i16           
   $73D7  add                   
   $73D8  ldA.b[p]              

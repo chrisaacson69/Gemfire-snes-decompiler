@@ -1,4 +1,4 @@
-; ==== Gemfire-snes-decompiler\data\root source (derived) - base $7E:2003, 379 symbols ====
+; ==== Gemfire-snes-decompiler\data\root source (derived) - base $7E:2003, 380 symbols ====
 
 entry:   ; $2003 (native trampoline; body +5)
   $2008  call.n                  ; -> main

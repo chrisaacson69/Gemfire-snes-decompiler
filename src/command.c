@@ -632,16 +632,16 @@ word command_main() {
     goto L5E96;
   L5E22:
     /* ldA.b[p] */
-    rec_ptr_lord((g_C009 + $C00A));
-    fA_B = (g_C009 + $C00A);
-    sel_rec_ptr = (g_C009 + $C00A);
+    rec_ptr_lord((cur_lord_idx + $C00A));
+    fA_B = (cur_lord_idx + $C00A);
+    sel_rec_ptr = (cur_lord_idx + $C00A);
     rec_idx_lord(g?);
-    format_print(((g_C009 + $C00A) + 1), (g_C009 + 1), $6388);
+    format_print(((cur_lord_idx + $C00A) + 1), (cur_lord_idx + 1), $6388);
     is_lord_active(g?);
-    if (!(g_C009 + 1)) goto L5EA1;
-    (g_C009 + 1) = draw_command_screen();
+    if (!(cur_lord_idx + 1)) goto L5EA1;
+    (cur_lord_idx + 1) = draw_command_screen();
     goto L5E57;
-    (g_C009 + 1) = dispatch_command();
+    (cur_lord_idx + 1) = dispatch_command();
   L5E57:
     if (!(game_state_flag == $1)) goto L5ED7;
     call_overlay($1, $6);
@@ -652,18 +652,18 @@ word command_main() {
     if (!game_state_flag) goto $5E10;  /* out-of-body */
     call_overlay($1, $10);
     if (game_state_flag) goto L5E9F;
-    g_C009 = (g_C009 + 1);
+    cur_lord_idx = (cur_lord_idx + 1);
   L5E96:
-    if ((g_C009 >= $1E)) goto L5E22;
+    if ((cur_lord_idx >= $1E)) goto L5E22;
   L5E9F:
-    return (g_C009 >= $1E);
-    fA_8 = (g_C009 >= $1E);
+    return (cur_lord_idx >= $1E);
+    fA_8 = (cur_lord_idx >= $1E);
   L5EA1:
-    fA_0 = (g_C009 >= $1E);
-    fA_5 = (g_C009 >= $1E);
-    fA_F = (g_C009 >= $1E);
-    fA_5 = (g_C009 >= $1E);
-    fA_9 = (g_C009 >= $1E);
+    fA_0 = (cur_lord_idx >= $1E);
+    fA_5 = (cur_lord_idx >= $1E);
+    fA_F = (cur_lord_idx >= $1E);
+    fA_5 = (cur_lord_idx >= $1E);
+    fA_9 = (cur_lord_idx >= $1E);
     fA_5 = fA_0;
     fA_D = fA_0;
     fA_0 = (fA_0 + $3);

@@ -1,4 +1,4 @@
-; ==== Gemfire-snes-decompiler\data\comusr2 source (derived) - base $7E:6403, 476 symbols ====
+; ==== Gemfire-snes-decompiler\data\comusr2 source (derived) - base $7E:6403, 477 symbols ====
 
 entry:   ; $6403 (native trampoline; body +5)
   $6408  call.n                  ; -> dispatch_action

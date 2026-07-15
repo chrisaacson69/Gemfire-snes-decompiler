@@ -1,4 +1,4 @@
-; ==== Gemfire-snes-decompiler\data\command source (derived) - base $7E:5303, 476 symbols ====
+; ==== Gemfire-snes-decompiler\data\command source (derived) - base $7E:5303, 477 symbols ====
 
 entry:   ; $5303 (native trampoline; body +5)
   $5308  call.n                  ; -> command_main
@@ -1608,7 +1608,7 @@ dispatch_command:   ; $5E07 (native trampoline; body +5)
 command_main:   ; $5E17 (native trampoline; body +5)
   $5E1C  call.n                  ; -> draw_prompt_box
   $5E1F  jmp                   
-  $5E22  ldA.b  L'             
+  $5E22  ldA.b  L'               ; = cur_lord_idx
   $5E25  ldC    #i16           
   $5E28  add                   
   $5E29  ldA.b[p]              
@@ -1620,7 +1620,7 @@ command_main:   ; $5E17 (native trampoline; body +5)
   $5E34  hostcall                ; -> rec_idx_lord
   $5E38  inc                   
   $5E39  pushA                 
-  $5E3A  ldA.b  L'             
+  $5E3A  ldA.b  L'               ; = cur_lord_idx
   $5E3D  inc                   
   $5E3E  pushA                 
   $5E3F  push   #i16           
@@ -1660,10 +1660,10 @@ command_main:   ; $5E17 (native trampoline; body +5)
   $5E85  hostcall                ; -> call_overlay
   $5E89  ldA.b  L'               ; = game_state_flag
   $5E8C  skipnz                
-  $5E8F  ldA.b  L'             
+  $5E8F  ldA.b  L'               ; = cur_lord_idx
   $5E92  inc                   
-  $5E93  stA.b  L              
-  $5E96  ldA.b  L'             
+  $5E93  stA.b  L                ; = cur_lord_idx
+  $5E96  ldA.b  L'               ; = cur_lord_idx
   $5E99  ldC    #i8            
   $5E9B  ge.u                  
   $5E9C  skipnz                

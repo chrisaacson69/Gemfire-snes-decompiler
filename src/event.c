@@ -1274,7 +1274,7 @@ word compact_c00a_roster() {
   L6B2D:
     g_FFFF = (g_FFFF + 1);
     if ((g_FFFF >= $1E)) goto L6B05;
-    g_C009 = $0;
+    cur_lord_idx = $0;
     return $0;
   L6B3E:
     g_FFFE = (g_FFFE + 1);

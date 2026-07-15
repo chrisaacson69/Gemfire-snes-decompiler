@@ -1,4 +1,4 @@
-; ==== Gemfire-snes-decompiler\data\settei source (derived) - base $7E:5303, 565 symbols ====
+; ==== Gemfire-snes-decompiler\data\settei source (derived) - base $7E:5303, 566 symbols ====
 
 entry:   ; $5303 (native trampoline; body +5)
   $5308  call.n                  ; -> settei_main
@@ -106,7 +106,7 @@ check_koei_save_header:   ; $5353 (native trampoline; body +5)
   $53C7  call.n                  ; -> show_date
   $53CA  call.n                  ; -> list_lords
   $53CD  push   #$0            
-  $53CE  ldA.b  L'             
+  $53CE  ldA.b  L'               ; = cur_lord_idx
   $53D1  ldC    #i16           
   $53D4  add                   
   $53D5  ldA.b[p]              

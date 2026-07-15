@@ -1,4 +1,4 @@
-; ==== Gemfire-snes-decompiler\data\event source (derived) - base $7E:5303, 507 symbols ====
+; ==== Gemfire-snes-decompiler\data\event source (derived) - base $7E:5303, 508 symbols ====
 
 entry:   ; $5303 (native trampoline; body +5)
   $5308  call.n                  ; -> event_main
@@ -3713,7 +3713,7 @@ compact_c00a_roster:   ; $6AF0 (native trampoline; body +5)
   $6B35  ge.u                  
   $6B36  skipnz                
   $6B39  ldA    #$0            
-  $6B3A  stA.b  L              
+  $6B3A  stA.b  L                ; = cur_lord_idx
   $6B3D  ret                   
   $6B3E  ldA.b  L              
   $6B41  inc                   
