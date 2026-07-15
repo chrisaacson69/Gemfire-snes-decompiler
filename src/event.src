@@ -1,4 +1,4 @@
-; ==== Gemfire-snes-decompiler\data\event source (derived) - base $7E:5303, 492 symbols ====
+; ==== Gemfire-snes-decompiler\data\event source (derived) - base $7E:5303, 507 symbols ====
 
 entry:   ; $5303 (native trampoline; body +5)
   $5308  call.n                  ; -> event_main
@@ -33,7 +33,7 @@ recalc_lord_ratings:   ; $530C (native trampoline; body +5)
 recalc_lord_ratings_b:   ; $533E (native trampoline; body +5)
   $5343  ldA    #$0            
   $5344  store   fA[B]         
-  $5345  ldA    #i16           
+  $5345  ldA    #i16             ; = lord_table
   $5348  store   fA[6]         
   $5349  jmp                   
   $534C  push    f[6]          
@@ -131,7 +131,7 @@ recalc_lord_ratings_b:   ; $533E (native trampoline; body +5)
   $53D3  ret                   
 
 recalc_lords_seasonal:   ; $53D4 (native trampoline; body +5)
-  $53D9  ldA.b  L'             
+  $53D9  ldA.b  L'               ; = cur_month
   $53DC  ldC    #$9            
   $53DD  eq                    
   $53DE  brz                     ; -> $53C4
@@ -172,7 +172,7 @@ event_scale_c008:   ; $53E5 (native trampoline; body +5)
 build_lord_unit_table:   ; $541B (native trampoline; body +5)
   $5420  ldA    #$0            
   $5421  store   fA[B]         
-  $5422  ldA    #i16           
+  $5422  ldA    #i16             ; = lord_table
   $5425  store   fA[9]         
   $5426  jmp                   
   $5429  push   #$2            
@@ -252,7 +252,7 @@ build_recruit_candidates:   ; $5489 (native trampoline; body +5)
   $5498  stA.b[pop]            
   $5499  ldA    #$0            
   $549A  store   fA[6]         
-  $549B  ldA    #i16           
+  $549B  ldA    #i16             ; = lord_table
   $549E  store   fA[B]         
   $549F  jmp                   
   $54A2  ldA    #$0            
@@ -308,7 +308,7 @@ build_recruit_candidates:   ; $5489 (native trampoline; body +5)
   $54F5  and                   
   $54F6  brz                     ; -> $5496
   $54F8  ldC    #$5            
-  $54F9  push   #i16           
+  $54F9  push   #i16             ; = active_lord_ids
   $54FC  push    f[B]          
   $54FD  hostcall                ; -> lord_name_out_b
   $5501  ldA    #$0            
@@ -316,14 +316,14 @@ build_recruit_candidates:   ; $5489 (native trampoline; body +5)
   $5503  ldA    #$0            
   $5504  store   fA[4]         
   $5505  load    fA[4]         
-  $5506  ldC    #i16           
+  $5506  ldC    #i16             ; = active_lord_ids
   $5509  add                   
   $550A  ldA.b[p]              
   $550B  ldC    #i16           
   $550E  eq                    
   $550F  skipnz                
   $5512  load    fA[4]         
-  $5513  ldC    #i16           
+  $5513  ldC    #i16             ; = active_lord_ids
   $5516  add                   
   $5517  ldA.b[p]              
   $5518  pushA                 
@@ -437,7 +437,7 @@ build_recruit_candidates:   ; $5489 (native trampoline; body +5)
   $55BE  ret                   
 
 prepare_recruit_list:   ; $55BF (native trampoline; body +5)
-  $55C4  ldA.b  L'             
+  $55C4  ldA.b  L'               ; = cur_month
   $55C7  ldC    #$3            
   $55C8  udiv                  
   $55C9  ldC    #$2            
@@ -445,21 +445,21 @@ prepare_recruit_list:   ; $55BF (native trampoline; body +5)
   $55CB  brz                     ; -> $559E
   $55CD  ldC    #$5            
   $55CE  call.n                  ; -> event_scale_c008
-  $55D1  ldA.b  L'             
+  $55D1  ldA.b  L'               ; = cur_month
   $55D4  ldC    #$2            
   $55D5  eq                    
   $55D6  skipnz                
-  $55D9  ldA.b  L'             
+  $55D9  ldA.b  L'               ; = cur_month
   $55DC  ldC    #$8            
   $55DD  eq                    
   $55DE  brz                     ; -> $55C4
   $55E0  ldC    #$5            
   $55E1  call.n                  ; -> build_lord_unit_table
-  $55E4  ldA.b  L'             
+  $55E4  ldA.b  L'               ; = cur_month
   $55E7  ldC    #$3            
   $55E8  eq                    
   $55E9  skipnz                
-  $55EC  ldA.b  L'             
+  $55EC  ldA.b  L'               ; = cur_month
   $55EF  ldC    #$9            
   $55F0  eq                    
   $55F1  brz                     ; -> $55EA
@@ -470,7 +470,7 @@ prepare_recruit_list:   ; $55BF (native trampoline; body +5)
 apply_lord_penalty:   ; $55F8 (native trampoline; body +5)
   $55FD  ldA    #$0            
   $55FE  store   fA[B]         
-  $55FF  ldA    #i16           
+  $55FF  ldA    #i16             ; = lord_table
   $5602  store   fA[8]         
   $5603  jmp                   
   $5606  load    fA[8]         
@@ -630,7 +630,7 @@ recruit_officer_dialog:   ; $56FA (native trampoline; body +5)
   $570A  ldA    #$0            
   $570B  stA    g8             
   $570D  stA    g8             
-  $570F  ldA    #i16           
+  $570F  ldA    #i16             ; = officer_unit_table
   $5712  store   fA[9]         
   $5713  ldA    g16'           
   $5716  store   fA[8]         
@@ -981,7 +981,7 @@ announce_unit_gained:   ; $595A (native trampoline; body +5)
   $5978  stA    g8             
   $597A  ldA    #$0            
   $597B  stA    g8             
-  $597D  ldA    #i16           
+  $597D  ldA    #i16             ; = castle_table
   $5980  stA    g8             
   $5982  jmp                   
   $5985  ldA    g8             
@@ -1297,7 +1297,7 @@ process_succession_takeover:   ; $5A6A (native trampoline; body +5)
   $5BA6  stA.w[pop]            
   $5BA7  ldA    #$0            
   $5BA8  stA    g8             
-  $5BAA  ldA    #i16           
+  $5BAA  ldA    #i16             ; = lord_table
   $5BAD  store   fA[2]         
   $5BAE  jmp                   
   $5BB1  load    fA[5]         
@@ -1527,7 +1527,7 @@ run_province_event:   ; $5CC4 (native trampoline; body +5)
 run_province_event_scan:   ; $5D37 (native trampoline; body +5)
   $5D3C  ldA    #$0            
   $5D3D  store   fA[A]         
-  $5D3E  ldA    #i16           
+  $5D3E  ldA    #i16             ; = officer_unit_table
   $5D41  store   fA[B]         
   $5D42  jmp                   
   $5D45  push    f[B]          
@@ -1564,7 +1564,7 @@ run_province_event_scan:   ; $5D37 (native trampoline; body +5)
   $5D73  skipnz                
   $5D76  ldA    #$0            
   $5D77  store   fA[A]         
-  $5D78  ldA    #i16           
+  $5D78  ldA    #i16             ; = officer_unit_table
   $5D7B  store   fA[B]         
   $5D7C  jmp                   
   $5D7F  load    fA[B]         
@@ -1591,7 +1591,7 @@ run_province_event_scan:   ; $5D37 (native trampoline; body +5)
   $5D9B  hostcall                ; -> show_prompt
   $5D9F  call.n                  ; -> poll_cursor
   $5DA2  ldA    #$6            
-  $5DA3  stA.b  L              
+  $5DA3  stA.b  L                ; = game_state_flag
   $5DA6  ret                   
 
 apply_province_bonus:   ; $5DA7 (native trampoline; body +5)
@@ -1681,7 +1681,7 @@ apply_province_penalty:   ; $5E17 (native trampoline; body +5)
 apply_province_damage:   ; $5E35 (native trampoline; body +5)
   $5E3A  ldA    #$0            
   $5E3B  store   fA[A]         
-  $5E3C  ldA    #i16           
+  $5E3C  ldA    #i16             ; = officer_unit_table
   $5E3F  store   fA[B]         
   $5E40  jmp                   
   $5E43  load    fA[B]         
@@ -1725,7 +1725,7 @@ run_event_turn:   ; $5E74 (native trampoline; body +5)
 event_reinforce_lords:   ; $5E83 (native trampoline; body +5)
   $5E88  ldA    #$0            
   $5E89  store   fA[8]         
-  $5E8A  ldA    #i16           
+  $5E8A  ldA    #i16             ; = lord_table
   $5E8D  store   fA[B]         
   $5E8E  jmp                   
   $5E91  push    f[B]          
@@ -2050,7 +2050,7 @@ apply_disaster_effect:   ; $6086 (native trampoline; body +5)
   $6091  store   fA[8]         
   $6092  ldA    #$0            
   $6093  store   fA[9]         
-  $6094  ldA    #i16           
+  $6094  ldA    #i16             ; = lord_table
   $6097  store   fA[B]         
   $6098  jmp                   
   $609B  load    fA[9]         
@@ -2578,7 +2578,7 @@ dispatch_seasonal_disaster:   ; $63CD (native trampoline; body +5)
   $63D8  push   #i16           
   $63DB  hostcall                ; -> print_field
   $63DF  call.n                  ; -> event_plague
-  $63E2  ldA.b  L'             
+  $63E2  ldA.b  L'               ; = cur_month
   $63E5  switch2               
   $63E8  load    fA[3]         
   $63E9  load    fA[0]         
@@ -2611,7 +2611,7 @@ build_active_unit_list:   ; $6410 (native trampoline; body +5)
   $6415  ldA    #$0            
   $6416  store   fA[8]         
   $6417  stA    g8             
-  $6419  ldA    #i16           
+  $6419  ldA    #i16             ; = lord_table
   $641C  store   fA[B]         
   $641D  ldA    #i16           
   $6420  store   fA[A]         
@@ -3660,7 +3660,7 @@ run_lord_events_batch:   ; $6ABD (native trampoline; body +5)
   $6AC5  call.n                  ; -> event_two_lords_a
   $6AC8  ldA    #$0            
   $6AC9  store   fA[B]         
-  $6ACA  ldA    #i16           
+  $6ACA  ldA    #i16             ; = lord_table
   $6ACD  store   fA[A]         
   $6ACE  jmp                   
   $6AD1  push    f[A]          
@@ -3733,15 +3733,15 @@ event_main:   ; $6B4F (native trampoline; body +5)
   $6B5D  ldA    #$0            
   $6B5E  stA.b  L              
   $6B61  ret                   
-  $6B62  ldA.b  L'             
+  $6B62  ldA.b  L'               ; = cur_month
   $6B65  inc                   
-  $6B66  stA.b  L              
+  $6B66  stA.b  L                ; = cur_month
   $6B69  ldC    #$C            
   $6B6A  le.u                  
   $6B6B  brz                     ; -> $6AED
   $6B6D  push   #$B            
   $6B6E  ldA    #$1            
-  $6B6F  stA.b  L              
+  $6B6F  stA.b  L                ; = cur_month
   $6B72  ldA.b  L'             
   $6B75  inc                   
   $6B76  stA.b  L              
@@ -3750,25 +3750,25 @@ event_main:   ; $6B4F (native trampoline; body +5)
   $6B7D  stA.b  L              
   $6B80  call.n                  ; -> show_date
   $6B83  call.n                  ; -> recalc_lords_seasonal
-  $6B86  ldA.b  L'             
+  $6B86  ldA.b  L'               ; = cur_month
   $6B89  ldC    #$1            
   $6B8A  eq                    
   $6B8B  brz                     ; -> $6B32
   $6B8D  push   #$B            
   $6B8E  call.n                  ; -> run_event_turn
-  $6B91  ldA.b  L'             
+  $6B91  ldA.b  L'               ; = game_state_flag
   $6B94  brz                     ; -> $6B34
   $6B96  push   #$B            
   $6B97  push   #$1            
   $6B98  push   #i8            
   $6B9A  hostcall                ; -> call_overlay
-  $6B9E  ldA.b  L'             
+  $6B9E  ldA.b  L'               ; = game_state_flag
   $6BA1  brz                     ; -> $6B48
   $6BA3  push   #$B            
   $6BA4  ret                   
   $6BA5  ldA    #$0            
   $6BA6  stA.w  L              
-  $6BA9  ldA.b  L'             
+  $6BA9  ldA.b  L'               ; = cur_month
   $6BAC  ldC    #$3            
   $6BAD  udiv                  
   $6BAE  skipnz                
@@ -3859,7 +3859,7 @@ transfer_castle_unit:   ; $6C3B (native trampoline; body +5)
   $6C48  store   fA[A]         
   $6C49  ldA    #$0            
   $6C4A  store   fA[9]         
-  $6C4B  ldA    #i16           
+  $6C4B  ldA    #i16             ; = castle_table
   $6C4E  store   fA[B]         
   $6C4F  jmp                   
   $6C52  load    fA[B]         
@@ -4071,7 +4071,7 @@ draw_relation_tree:   ; $6D54 (native trampoline; body +5)
   $6D60  store   fA[B]         
   $6D61  ldA    #$0            
   $6D62  stA    g8             
-  $6D64  ldA    #i16           
+  $6D64  ldA    #i16             ; = officer_unit_table
   $6D67  store   fA[A]         
   $6D68  jmp                   
   $6D6B  ldA.b  L              
@@ -4178,7 +4178,7 @@ succession_dialog:   ; $6E03 (native trampoline; body +5)
   $6E22  ldA    #$0            
   $6E23  stA    g16            
   $6E26  stA    g16            
-  $6E29  ldA    #i16           
+  $6E29  ldA    #i16             ; = officer_unit_table
   $6E2C  store   fA[B]         
   $6E2D  jmp                   
   $6E30  ldA.b  L              
@@ -4306,7 +4306,7 @@ succession_dialog:   ; $6E03 (native trampoline; body +5)
   $6F19  push   #i16           
   $6F1C  hostcall                ; -> show_prompt_str
   $6F20  ldA    #$5            
-  $6F21  stA.b  L              
+  $6F21  stA.b  L                ; = game_state_flag
   $6F24  call.n                  ; -> yes_no_prompt
   $6F27  load    fA[A]         
   $6F28  ret                   

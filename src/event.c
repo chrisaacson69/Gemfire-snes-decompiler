@@ -15,11 +15,11 @@ word recalc_lord_ratings() {
 
 word recalc_lord_ratings_b() {
     fA_B = $0;
-    fA_6 = $C331;
+    fA_6 = lord_table;
     goto L53CC;
   L534C:
     rec_field_is_ff(g?);
-    if ($C331) goto L53C2;
+    if (lord_table) goto L53C2;
     /* ldA.b[p] */
     fA_A = ((fA_6 + $9) * $3);
     /* ldA.b[p] */
@@ -54,9 +54,9 @@ word recalc_lord_ratings_b() {
 }
 
 word recalc_lords_seasonal() {
-    if (!(g_C007 == $9)) goto $53C4;  /* out-of-body */
-    (g_C007 == $9) = recalc_lord_ratings_b();
-    return (g_C007 == $9);
+    if (!(cur_month == $9)) goto $53C4;  /* out-of-body */
+    (cur_month == $9) = recalc_lord_ratings_b();
+    return (cur_month == $9);
 }
 
 word event_scale_c008() {
@@ -69,11 +69,11 @@ word event_scale_c008() {
 
 word build_lord_unit_table() {
     fA_B = $0;
-    fA_9 = $C331;
+    fA_9 = lord_table;
     goto L5481;
   L5429:
     calc_c_loop($2, g?);
-    if ($C331) goto L5477;
+    if (lord_table) goto L5477;
     fA_A = $0;
     fA_8 = (fA_9 + $10);
     goto L5471;
@@ -106,7 +106,7 @@ word build_recruit_candidates() {
     g_00D5 = g_FFD7;
     mem[g_00D5] = $FF;
     fA_6 = $0;
-    fA_B = $C331;
+    fA_B = lord_table;
     goto L55B7;
   L54A2:
     fA_5 = $0;
@@ -131,17 +131,17 @@ word build_recruit_candidates() {
     /* ldA.b[p] */
     if (!((fA_8 + $3) & $2)) goto L548E;
     if (!(g_FFEF & $2)) goto $5496;  /* out-of-body */
-    lord_name_out_b($C773, g?);
+    lord_name_out_b(active_lord_ids, g?);
     fA_9 = $0;
     fA_4 = $0;
   L5505:
     /* ldA.b[p] */
-    if (((fA_4 + $C773) == $FF)) goto L5541;
+    if (((fA_4 + active_lord_ids) == $FF)) goto L5541;
     /* ldA.b[p] */
-    rec_ptr_lord((fA_4 + $C773));
-    fA_A = (fA_4 + $C773);
+    rec_ptr_lord((fA_4 + active_lord_ids));
+    fA_A = (fA_4 + active_lord_ids);
     calc_c_loop($3, g?);
-    if (!((fA_4 + $C773) >= $5)) goto L5560;
+    if (!((fA_4 + active_lord_ids) >= $5)) goto L5560;
     if (!fA_9) goto L5562;
     check_flag_ge($32);
     if (!fA_9) goto $556D;  /* out-of-body */
@@ -189,22 +189,22 @@ word build_recruit_candidates() {
 
 word prepare_recruit_list() {
   L55C4:
-    if (!((g_C007 / $3) == $2)) goto $559E;  /* out-of-body */
-    ((g_C007 / $3) == $2) = event_scale_c008();
-    if ((g_C007 == $2)) goto L55E1;
-    if (!(g_C007 == $8)) goto L55C4;
+    if (!((cur_month / $3) == $2)) goto $559E;  /* out-of-body */
+    ((cur_month / $3) == $2) = event_scale_c008();
+    if ((cur_month == $2)) goto L55E1;
+    if (!(cur_month == $8)) goto L55C4;
   L55E1:
-    (g_C007 == $8) = build_lord_unit_table();
-    if ((g_C007 == $3)) goto L55F4;
-    if (!(g_C007 == $9)) goto $55EA;  /* out-of-body */
+    (cur_month == $8) = build_lord_unit_table();
+    if ((cur_month == $3)) goto L55F4;
+    if (!(cur_month == $9)) goto $55EA;  /* out-of-body */
   L55F4:
-    (g_C007 == $9) = build_recruit_candidates();
-    return (g_C007 == $9);
+    (cur_month == $9) = build_recruit_candidates();
+    return (cur_month == $9);
 }
 
 word apply_lord_penalty() {
     fA_B = $0;
-    fA_8 = $C331;
+    fA_8 = lord_table;
     goto L564C;
   L5606:
     /* ldA.b[p] */
@@ -259,7 +259,7 @@ word recruit_officer_dialog() {
     g_00B8 = $40;
     g_00B4 = $0;
     g_00B0 = $0;
-    fA_9 = $C0B1;
+    fA_9 = officer_unit_table;
     fA_8 = g_FFBA;
     goto L574A;
   L571A:
@@ -386,7 +386,7 @@ word announce_unit_gained() {
     g_00C2 = g_FFC4;
     g_00BB = $0;
     g_00B9 = $0;
-    g_00C0 = $C039;
+    g_00C0 = castle_table;
     goto L59AC;
   L5985:
     /* ldA.b[p] */
@@ -505,7 +505,7 @@ word process_succession_takeover() {
     vacate_castle_units(g_FFEB);
     mem[g?] = $0;
     g_00E7 = $0;
-    fA_2 = $C331;
+    fA_2 = lord_table;
     goto L5C2A;
   L5BB1:
     fA_5 = (fA_5 + $2);
@@ -601,13 +601,13 @@ word run_province_event() {
 
 word run_province_event_scan() {
     fA_A = $0;
-    fA_B = $C0B1;
+    fA_B = officer_unit_table;
     goto L5D6F;
   L5D45:
     c0b1_name_out_b(g?);
-    fA_9 = $C0B1;
+    fA_9 = officer_unit_table;
     /* le.s */
-    if (!$C0B1) goto $5DB6;  /* out-of-body */
+    if (!officer_unit_table) goto $5DB6;  /* out-of-body */
     /* ldA.b[p] */
     if (!((fA_B + $7) & $F)) goto $5DBE;  /* out-of-body */
     check_flag_ge(g?);
@@ -618,7 +618,7 @@ word run_province_event_scan() {
   L5D6F:
     if ((fA_A >= $40)) goto L5D45;
     fA_A = $0;
-    fA_B = $C0B1;
+    fA_B = officer_unit_table;
     goto L5D91;
   L5D7F:
     /* ldA.b[p] */
@@ -630,7 +630,7 @@ word run_province_event_scan() {
     if ((fA_A >= $40)) goto L5D7F;
     show_prompt(everyone_has_died_npress_any);
     (fA_A >= $40) = poll_cursor();
-    g_C771 = $6;
+    game_state_flag = $6;
     return $6;
 }
 
@@ -657,7 +657,7 @@ word apply_province_penalty() {
 
 word apply_province_damage() {
     fA_A = $0;
-    fA_B = $C0B1;
+    fA_B = officer_unit_table;
     goto L5E6C;
   L5E43:
     /* ldA.b[p] */
@@ -683,13 +683,13 @@ word run_event_turn() {
 
 word event_reinforce_lords() {
     fA_8 = $0;
-    fA_B = $C331;
+    fA_B = lord_table;
   L5E8E:
     goto L5F93;
   L5E91:
     rec_field_is_ff(g?);
   L5E96:
-    if ($C331) goto L5F89;
+    if (lord_table) goto L5F89;
     /* ldA.b[p] */
     lord_slot_refresh((fA_B + $E));
     g_00F1 = (fA_B + $E);
@@ -787,7 +787,7 @@ word apply_disaster_effect() {
     dispatch_disaster_anim(g?);
     fA_8 = $0;
     fA_9 = $0;
-    fA_B = $C331;
+    fA_B = lord_table;
     goto L6113;
   L609B:
     /* ldA.b[p] */
@@ -1002,7 +1002,7 @@ word dispatch_seasonal_disaster() {
 word build_active_unit_list() {
     fA_8 = $0;
     g_00F5 = $0;
-    fA_B = $C331;
+    fA_B = lord_table;
     fA_A = $FE22;
     goto L648A;
   L6424:
@@ -1248,7 +1248,7 @@ word run_lord_events_batch() {
     arg = event_reduce_troops();
     arg = event_two_lords_a();
     fA_B = $0;
-    fA_A = $C331;
+    fA_A = lord_table;
     goto L6AE5;
   L6AD1:
     event_effect_gated(g?);
@@ -1287,28 +1287,28 @@ word event_main() {
     if (!g_C772) goto L6BBE;
     g_C772 = $0;
     return $0;
-    g_C007 = (g_C007 + 1);
-    if (!((g_C007 + 1) <= $C)) goto $6AED;  /* out-of-body */
-    g_C007 = $1;
+    cur_month = (cur_month + 1);
+    if (!((cur_month + 1) <= $C)) goto $6AED;  /* out-of-body */
+    cur_month = $1;
     g_C005 = (g_C005 + 1);
     g_C006 = (g_C006 + 1);
     (g_C006 + 1) = show_date($B, $B);
     (g_C006 + 1) = recalc_lords_seasonal();
-    if (!(g_C007 == $1)) goto $6B32;  /* out-of-body */
-    (g_C007 == $1) = run_event_turn($B);
-    if (!g_C771) goto $6B34;  /* out-of-body */
+    if (!(cur_month == $1)) goto $6B32;  /* out-of-body */
+    (cur_month == $1) = run_event_turn($B);
+    if (!game_state_flag) goto $6B34;  /* out-of-body */
   L6B98:
     call_overlay($B, $1, $10);
-    if (!g_C771) goto $6B48;  /* out-of-body */
-    return g_C771;
+    if (!game_state_flag) goto $6B48;  /* out-of-body */
+    return game_state_flag;
     g_FE02 = $0;
-    if ((g_C007 / $3)) goto L6BBE;
-    (g_C007 / $3) = classify_c007($B, $1);
-    show_msg_465c(((g_C007 / $3) + $2));
-    ((g_C007 / $3) + $2) = dispatch_seasonal_disaster();
+    if ((cur_month / $3)) goto L6BBE;
+    (cur_month / $3) = classify_c007($B, $1);
+    show_msg_465c(((cur_month / $3) + $2));
+    ((cur_month / $3) + $2) = dispatch_seasonal_disaster();
   L6BBE:
-    ((g_C007 / $3) + $2) = run_lord_events_batch();
-    ((g_C007 / $3) + $2) = prepare_recruit_list();
+    ((cur_month / $3) + $2) = run_lord_events_batch();
+    ((cur_month / $3) + $2) = prepare_recruit_list();
     if (!g_FE02) goto L6B98;
     recalc_lord_ratings($B, $1);
     return compact_c00a_roster();
@@ -1342,7 +1342,7 @@ word transfer_castle_unit() {
     rec_ptr_c0b1(g_000B);
     fA_A = g_000B;
     fA_9 = $0;
-    fA_B = $C039;
+    fA_B = castle_table;
     goto L6C76;
   L6C52:
     /* ldA.b[p] */
@@ -1422,7 +1422,7 @@ word draw_relation_tree() {
     g_FFFB = (fA_C + $6);
     fA_B = $0;
     g_00F9 = $0;
-    fA_A = $C0B1;
+    fA_A = officer_unit_table;
     goto L6D89;
   L6D6B:
     /* ldA.b[p] */
@@ -1467,7 +1467,7 @@ word succession_dialog() {
     mem[g?] = $0;
     g_FF73 = $0;
     g_FF75 = $0;
-    fA_B = $C0B1;
+    fA_B = officer_unit_table;
     goto L6E67;
   L6E30:
     /* ldA.b[p] */
@@ -1517,7 +1517,7 @@ word succession_dialog() {
     show_msg_465c($0, $11);
     mem[(g_FF71 + $C028)] = $FF;
     show_prompt_str((g_FF71 + 1), $8218);
-    g_C771 = $5;
+    game_state_flag = $5;
     $5 = yes_no_prompt();
   L6F27:
     return fA_A;

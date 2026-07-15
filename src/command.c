@@ -204,23 +204,23 @@ word draw_unit_detail() {
 }
 
 word print_unit_stats() {
-    format_print(mem[(g_FDA4 + $2)], $6127);
-    format_print(mem[(g_FDA4 + $4)], $6132);
-    format_print(mem[(g_FDA4 + $6)], $613D);
+    format_print(mem[(sel_rec_ptr + $2)], $6127);
+    format_print(mem[(sel_rec_ptr + $4)], $6132);
+    format_print(mem[(sel_rec_ptr + $6)], $613D);
     /* ldA.b[p] */
-    format_print((g_FDA4 + $8), $6148);
+    format_print((sel_rec_ptr + $8), $6148);
     /* ldA.b[p] */
-    format_print((g_FDA4 + $9), $6152);
+    format_print((sel_rec_ptr + $9), $6152);
     /* ldA.b[p] */
-    format_print((g_FDA4 + $A), $615C);
-    return (g_FDA4 + $A);
+    format_print((sel_rec_ptr + $A), $615C);
+    return (sel_rec_ptr + $A);
 }
 
 word inc_unit_field() {
     /* ldA.b[p] */
-    mem[(g_FDA4 + $D)] = ((g_FDA4 + $D) + 1);
-    mem[(g_FDA4 + $B)] = (mem[(g_FDA4 + $B)] + g?);
-    return (mem[(g_FDA4 + $B)] + g?);
+    mem[(sel_rec_ptr + $D)] = ((sel_rec_ptr + $D) + 1);
+    mem[(sel_rec_ptr + $B)] = (mem[(sel_rec_ptr + $B)] + g?);
+    return (mem[(sel_rec_ptr + $B)] + g?);
 }
 
 word list_castle_officers() {
@@ -290,24 +290,24 @@ word list_names() {
 }
 
 word show_lord_stats() {
-    sub_439D(g?, (g_FDA4 + $2));
+    sub_439D(g?, (sel_rec_ptr + $2));
     stat_add_cap_w($3E7, g?, (g_0013 + $2));
-    sub_439D(g?, (g_FDA4 + $4));
+    sub_439D(g?, (sel_rec_ptr + $4));
     stat_add_cap_w($3E7, g?, (g_0013 + $4));
-    sub_439D(g?, (g_FDA4 + $6));
+    sub_439D(g?, (sel_rec_ptr + $6));
     stat_add_cap_w($3E7, g?, (g_0013 + $6));
     list_names(g_0013, g?);
     rec_field_is_ff(g_0013);
     if (!(g_0013 + $6)) goto $583A;  /* out-of-body */
     /* ldA.b[p] */
-    castle_field((g_FDA4 + $E));
-    fA_B = (g_FDA4 + $E);
+    castle_field((sel_rec_ptr + $E));
+    fA_B = (sel_rec_ptr + $E);
     field_add_cap($64, $3, (fA_B + $9));
     mem[g_0013] = $0;
     /* ldA.b[p] */
-    mem[(g_0013 + $E)] = (g_FDA4 + $E);
+    mem[(g_0013 + $E)] = (sel_rec_ptr + $E);
     show_lord_info(g_0013);
-    return (g_FDA4 + $E);
+    return (sel_rec_ptr + $E);
 }
 
 word adjust_lord_stat() {
@@ -386,7 +386,7 @@ word check_castle_owner() {
     /* ldA.b[p] */
     rec_ptr_lord(g?, ((fA_E + 1) + $5));
     fA_A = ((fA_E + 1) + $5);
-    show_two_lords(g?, g_FDA4, $1);
+    show_two_lords(g?, sel_rec_ptr, $1);
     show_message_prompt(g?);
     rec_idx_c039(g?);
     province_name_ptr(((fA_E + 1) + $5));
@@ -454,7 +454,7 @@ word check_castle_owner() {
 word scan_lords() {
     fA_9 = $0;
     fA_A = $0;
-    fA_B = $C331;
+    fA_B = lord_table;
     goto L5AD8;
   L5ABF:
     /* ldA.b[p] */
@@ -515,8 +515,8 @@ word is_lord_active() {
 }
 
 word check_flag_c771() {
-    if (!g_C771) goto $5B56;  /* out-of-body */
-    return g_C771;
+    if (!game_state_flag) goto $5B56;  /* out-of-body */
+    return game_state_flag;
 }
 
 word show_indexed_msg() {
@@ -565,19 +565,19 @@ word prompt_choice_window() {
 word command_menu() {
   L5D1C:
     fA_A = $FF;
-    rec_field_ne_ff(g_FDA4);
+    rec_field_ne_ff(sel_rec_ptr);
     if (!$FF) goto L5D60;
     /* ldA.b[p] */
-    castle_field((g_FDA4 + $E));
+    castle_field((sel_rec_ptr + $E));
   L5D3B:
-    fA_B = mem[g_FDA4];
+    fA_B = mem[sel_rec_ptr];
     build_unit_label(g?);
-    show_prompt_str(mem[g_FDA4], s_what_is_nyour_command);
+    show_prompt_str(mem[sel_rec_ptr], s_what_is_nyour_command);
     prompt_choice_window($0);
-    g_FD82 = mem[g_FDA4];
-    if (!(mem[g_FDA4] == $FF)) goto L5DBA;
+    g_FD82 = mem[sel_rec_ptr];
+    if (!(mem[sel_rec_ptr] == $FF)) goto L5DBA;
     confirm_dialog(all_done_n);
-    if (!(mem[g_FDA4] == $FF)) goto $5D2C;  /* out-of-body */
+    if (!(mem[sel_rec_ptr] == $FF)) goto $5D2C;  /* out-of-body */
   L5D60:
     goto L5DD4;
     if (!(g_FD82 == $4)) goto $5DDE;  /* out-of-body */
@@ -587,7 +587,7 @@ word command_menu() {
     fA_A = (g_FD82 == $4);
     goto L5DCC;
   L5D73:
-    show_two_lords($0, g_FDA4, $1);
+    show_two_lords($0, sel_rec_ptr, $1);
     show_prompt_str(mem[((g_FD82 << $D) + 0c_cdcoc_military)], choose_a_s_command);
     prompt_choice_window((g_FD82 + 1));
     g_FDA8 = (g_FD82 + 1);
@@ -612,8 +612,8 @@ word command_menu() {
 }
 
 word draw_command_screen() {
-    show_two_lords($0, g_FDA4, $1);
-    draw_unit_panel(g_FDA4);
+    show_two_lords($0, sel_rec_ptr, $1);
+    draw_unit_panel(sel_rec_ptr);
     arg = command_menu();
     show_two_lords($0, $0, $0);
     arg = print_unit_stats();
@@ -634,7 +634,7 @@ word command_main() {
     /* ldA.b[p] */
     rec_ptr_lord((g_C009 + $C00A));
     fA_B = (g_C009 + $C00A);
-    g_FDA4 = (g_C009 + $C00A);
+    sel_rec_ptr = (g_C009 + $C00A);
     rec_idx_lord(g?);
     format_print(((g_C009 + $C00A) + 1), (g_C009 + 1), $6388);
     is_lord_active(g?);
@@ -643,15 +643,15 @@ word command_main() {
     goto L5E57;
     (g_C009 + 1) = dispatch_command();
   L5E57:
-    if (!(g_C771 == $1)) goto L5ED7;
+    if (!(game_state_flag == $1)) goto L5ED7;
     call_overlay($1, $6);
-    if (!(g_C771 == $2)) goto L5EDF;
+    if (!(game_state_flag == $2)) goto L5EDF;
     call_overlay($1, $7);
     call_overlay($1, $8);
-    (g_C771 == $2) = check_flag_c771();
-    if (!g_C771) goto $5E10;  /* out-of-body */
+    (game_state_flag == $2) = check_flag_c771();
+    if (!game_state_flag) goto $5E10;  /* out-of-body */
     call_overlay($1, $10);
-    if (g_C771) goto L5E9F;
+    if (game_state_flag) goto L5E9F;
     g_C009 = (g_C009 + 1);
   L5E96:
     if ((g_C009 >= $1E)) goto L5E22;

@@ -1,4 +1,4 @@
-; ==== Gemfire-snes-decompiler\data\settei source (derived) - base $7E:5303, 550 symbols ====
+; ==== Gemfire-snes-decompiler\data\settei source (derived) - base $7E:5303, 565 symbols ====
 
 entry:   ; $5303 (native trampoline; body +5)
   $5308  call.n                  ; -> settei_main
@@ -94,7 +94,7 @@ check_koei_save_header:   ; $5353 (native trampoline; body +5)
   $53B1  push   #i8            
   $53B3  push   #i8            
   $53B5  hostcall                ; -> syscall_bridge
-  $53B9  ldA.b  L'             
+  $53B9  ldA.b  L'               ; = cur_month
   $53BC  ldC    #$C            
   $53BD  le.u                  
   $53BE  brz                     ; -> $5387
@@ -127,7 +127,7 @@ check_koei_save_header:   ; $5353 (native trampoline; body +5)
 check_lord_province_consistency:   ; $53ED (native trampoline; body +5)
   $53F2  ldA    #$0            
   $53F3  store   fA[8]         
-  $53F4  ldA    #i16           
+  $53F4  ldA    #i16             ; = officer_unit_table
   $53F7  store   fA[B]         
   $53F8  jmp                   
   $53FB  load    fA[B]         
@@ -1192,7 +1192,7 @@ browse_family_lords:   ; $5AAE (native trampoline; body +5)
   $5ABA  stA    g8             
   $5ABC  ldA    #$0            
   $5ABD  stA    g8             
-  $5ABF  ldA    #i16           
+  $5ABF  ldA    #i16             ; = officer_unit_table
   $5AC2  store   fA[B]         
   $5AC3  jmp                   
   $5AC6  load    fA[B]         
@@ -1513,7 +1513,7 @@ play_scenario_narration:   ; $5CCE (native trampoline; body +5)
   $5CF9  addA   #i8            
   $5CFB  load    fC[B]         
   $5CFC  sub                   
-  $5CFD  stA.w  L              
+  $5CFD  stA.w  L                ; = cursor_x
   $5D00  ldA    g16'           
   $5D03  store   fA[A]         
   $5D04  push    f[A]          

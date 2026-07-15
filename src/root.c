@@ -16,24 +16,24 @@ word gfx_config_bg() {
 }
 
 word build_hdma_tbl() {
-    g_FEFE = g_FF00;
-    mem[g_FEFE] = $3;
-    g_FEFE = (g_FEFE + $2);
-    mem[g_FEFE] = $9;
-    g_FEFE = (g_FEFE + $2);
-    mem[g_FEFE] = $69;
-    g_FEFE = (g_FEFE + $2);
-    mem[g_FEFE] = $70;
-    g_FEFE = (g_FEFE + $2);
-    mem[g_FEFE] = $79;
-    g_FEFE = (g_FEFE + $2);
-    mem[g_FEFE] = $8;
-    g_FEFE = (g_FEFE + $2);
-    mem[g_FEFE] = $22;
-    g_FEFE = (g_FEFE + $2);
-    mem[g_FEFE] = $0;
-    sys_set_bg_mode(g_FF00);
-    return g_FF00;
+    hdma_write_ptr = battle_grid;
+    mem[hdma_write_ptr] = $3;
+    hdma_write_ptr = (hdma_write_ptr + $2);
+    mem[hdma_write_ptr] = $9;
+    hdma_write_ptr = (hdma_write_ptr + $2);
+    mem[hdma_write_ptr] = $69;
+    hdma_write_ptr = (hdma_write_ptr + $2);
+    mem[hdma_write_ptr] = $70;
+    hdma_write_ptr = (hdma_write_ptr + $2);
+    mem[hdma_write_ptr] = $79;
+    hdma_write_ptr = (hdma_write_ptr + $2);
+    mem[hdma_write_ptr] = $8;
+    hdma_write_ptr = (hdma_write_ptr + $2);
+    mem[hdma_write_ptr] = $22;
+    hdma_write_ptr = (hdma_write_ptr + $2);
+    mem[hdma_write_ptr] = $0;
+    sys_set_bg_mode(battle_grid);
+    return battle_grid;
 }
 
 word load_bdata_bgmap() {
@@ -133,9 +133,9 @@ word find_officer() {
 
 word load_check() {
     call_overlay($1, $2);
-    if (!g_C771) goto $2238;  /* out-of-body */
-    fA_2 = g_C771;
-    return g_C771;
+    if (!game_state_flag) goto $2238;  /* out-of-body */
+    fA_2 = game_state_flag;
+    return game_state_flag;
 }
 
 word screen_flip() {
@@ -154,7 +154,7 @@ word main() {
     arg = load_scene_gfx();
   L22E4:
     call_overlay($1, $0);
-    g_C771 = $0;
+    game_state_flag = $0;
     $0 = load_check();
     goto L22E4;
 }
@@ -382,13 +382,13 @@ word check_flag_ge() {
 }
 
 word set_word_51F2() {
-    g_51F2 = fA_C;
-    g_51F4 = fA_D;
+    cursor_x = fA_C;
+    cursor_y = fA_D;
     return fA_D;
 }
 
 word set_byte_51F6() {
-    g_51F6 = (fA_C & $F);
+    cursor_flag = (fA_C & $F);
     return (fA_C & $F);
 }
 
@@ -457,8 +457,8 @@ word print_string() {
     g_FF7E = g_FF80;
     g_FF7C = g_FFC0;
     g_FF78 = $0;
-    g_FF76 = g_51F2;
-    g_FF7A = (g_51F6 & $F);
+    g_FF76 = cursor_x;
+    g_FF7A = (cursor_flag & $F);
     goto L26F6;
   L2626:
     if (!($30 > g_FF6D)) goto L263A;
@@ -472,23 +472,23 @@ word print_string() {
     mem[g_FF7C] = (((g_FF74 + 1) | (g_FF7A * $A)) | $2000);
     g_FF7E = (g_FF7E + $2);
     g_FF7C = (g_FF7C + $2);
-    g_51F2 = (g_51F2 + 1);
+    cursor_x = (cursor_x + 1);
     g_FF78 = (g_FF78 + 1);
   L2687:
     fA_C = (fA_C + 1);
     if ((g_FF6D == $A)) goto L26A5;
     if ((g_FF78 <= $1F)) goto L26A5;
-    if (!(g_51F2 <= g_51F8)) goto $269A;  /* out-of-body */
-    fA_6 = (g_51F2 <= g_51F8);
+    if (!(cursor_x <= g_51F8)) goto $269A;  /* out-of-body */
+    fA_6 = (cursor_x <= g_51F8);
   L26A5:
     if (!g_FF78) goto $267E;  /* out-of-body */
     fA_6 = g_FF78;
     sys_mem_setup($0, g_FFC0, $0);
-    sys_vram_set_addr(g_51F4, g_FF76, $3);
-    g_51F2 = g_51FA;
+    sys_vram_set_addr(cursor_y, g_FF76, $3);
+    cursor_x = g_51FA;
     g_FF76 = g_51FA;
     /* swapAC */
-    g_51F4 = (g_51F4 + g_51F8);
+    cursor_y = (cursor_y + g_51F8);
     g_FF7E = g_FF80;
     g_FF7C = g_FFC0;
     g_FF78 = $0;
@@ -513,8 +513,8 @@ word print_string() {
   L2742:
     sys_mem_setup($0, g_FFC0, $0);
   L2759:
-    sys_vram_set_addr(g_51F4, g_FF76, $3);
-    g_FF76 = g_51F2;
+    sys_vram_set_addr(cursor_y, g_FF76, $3);
+    g_FF76 = cursor_x;
     g_FF7E = g_FF80;
     g_FF7C = g_FFC0;
     g_FF78 = $0;
@@ -941,8 +941,8 @@ word num_to_string_b() {
   L2D94:
     if ((g_00E2 >= g_00E0)) goto L2D40;
     fill_ascii_zero(((g_00E0 - g_00E2) + g_FFED), g_FFFA, g_00E0);
-    g_00DC = (g_51F2 * $3);
-    g_00DA = ((g_51F4 * $3) + $FE);
+    g_00DC = (cursor_x * $3);
+    g_00DA = ((cursor_y * $3) + $FE);
     /* op_B7 */
     /* op_B7 */
     g_00D2 = $0;
@@ -950,11 +950,11 @@ word num_to_string_b() {
     g_00D6 = $0;
     g_00E4 = $0;
     g_00D0 = $0;
-    g_00D8 = g_51F2;
+    g_00D8 = cursor_x;
   L2DD1:
     g_00CA = $1;
     goto L2F8F;
-    g_51F2 = g_00D8;
+    cursor_x = g_00D8;
     print_string(((g_00E0 - g_00E2) + g_FFF3), g_FFFA);
     /* swapAC */
     g_00CC = (g_00CC ^ $3);
@@ -1140,11 +1140,11 @@ word menu_select_wrap() {
 }
 
 word yea_nay_menu() {
-    fA_B = g_51F2;
-    fA_A = g_51F4;
+    fA_B = cursor_x;
+    fA_A = cursor_y;
     print_string(yea_nay);
     menu_select($5, g?, g?);
-    if (g_51F4) goto L3141;
+    if (cursor_y) goto L3141;
     return $1;
   L3141:
     return $0;
@@ -1321,7 +1321,7 @@ word classify_c007() {
 }
 
 word show_date() {
-    format_print(mem[(((g_C007 - 1) << 0) + eaefekepeueze_edeienesejan)], g_C005, $4578);
+    format_print(mem[(((cur_month - 1) << 0) + eaefekepeueze_edeienesejan)], g_C005, $4578);
     return g_C005;
 }
 
@@ -1347,7 +1347,7 @@ word show_lord_info() {
 word list_lords() {
     sys_vram_setaddr_1($8000, $1E, $A4);
     fA_B = $0;
-    fA_A = $C331;
+    fA_A = lord_table;
     goto L34FB;
   L34EC:
     show_lord_info($1, $17, g?);
@@ -1703,12 +1703,12 @@ word draw_layers_wrap_b() {
 }
 
 word rec_ptr_lord() {
-    return ((g_000B * $24) + $C331);
+    return ((g_000B * $24) + lord_table);
 }
 
 word rec_idx_lord() {
     /* udivmod */
-    return (fA_C - $C331);
+    return (fA_C - lord_table);
 }
 
 word deref_ptr() {
@@ -1749,12 +1749,12 @@ word lord_name_out_b() {
 }
 
 word rec_ptr_c0b1() {
-    return ((g_000B * $A) + $C0B1);
+    return ((g_000B * $A) + officer_unit_table);
 }
 
 word rec_idx_c0b1() {
     /* udivmod */
-    return (fA_C - $C0B1);
+    return (fA_C - officer_unit_table);
 }
 
 word rec_iter_c0b1() {
@@ -1831,11 +1831,11 @@ word unit_class() {
 }
 
 word rec_idx_c039() {
-    return ((fA_C - $C039) >> $2);
+    return ((fA_C - castle_table) >> $2);
 }
 
 word rec_ptr_c039() {
-    return (((g_000B << 0) << 0) + $C039);
+    return (((g_000B << 0) << 0) + castle_table);
 }
 
 word castle_field() {

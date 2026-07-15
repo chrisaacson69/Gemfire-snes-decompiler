@@ -28,14 +28,14 @@ word check_koei_save_header() {
     if (!(g_FFF8 == $45)) goto $5381;  /* out-of-body */
     if (!(g_FFF9 == $49)) goto $538A;  /* out-of-body */
     sys_mem_setup($7E, ((fC_A + $C) + $4000), $70);
-    if (!(g_C007 <= $C)) goto $5387;  /* out-of-body */
+    if (!(cur_month <= $C)) goto $5387;  /* out-of-body */
     g_C772 = $0;
     return $0;
 }
 
 word check_lord_province_consistency() {
     fA_8 = $0;
-    fA_B = $C0B1;
+    fA_B = officer_unit_table;
     goto L545B;
   L53FB:
     /* ldA.b[p] */
@@ -387,7 +387,7 @@ word browse_family_lords() {
     g_FFFD = (fA_C + $6);
     g_00FB = $0;
     g_00F9 = $0;
-    fA_B = $C0B1;
+    fA_B = officer_unit_table;
     goto L5AE8;
   L5AC6:
     if (!(fC_C != 0)) goto $5AA8;  /* out-of-body */
@@ -477,7 +477,7 @@ word play_scenario_narration() {
     mem[g?] = $0;
     leaf_28AE(g_FFBB);
     fA_B = g_FFBB;
-    g_51F2 = (fC_B - $1);
+    cursor_x = (fC_B - $1);
     fA_A = g_FFBB;
     print_string(g?);
     print_string($72F6);

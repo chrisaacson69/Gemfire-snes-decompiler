@@ -1,4 +1,4 @@
-; ==== Gemfire-snes-decompiler\data\sensou source (derived) - base $7E:6403, 565 symbols ====
+; ==== Gemfire-snes-decompiler\data\sensou source (derived) - base $7E:6403, 580 symbols ====
 
 entry:   ; $6403 (native trampoline; body +5)
   $6408  call.n                  ; -> check_and_resolve_battle
@@ -8,13 +8,13 @@ rec_ptr_c795:   ; $640C (native trampoline; body +5)
   $6411  ldA.b  L              
   $6414  ldC    #$7            
   $6415  mul16                 
-  $6416  ldC    #i16           
+  $6416  ldC    #i16             ; = battle_troops
   $6419  add                   
   $641A  ret                   
 
 rec_idx_c795:   ; $641B (native trampoline; body +5)
   $6420  load    fA[C]         
-  $6421  ldC    #i16           
+  $6421  ldC    #i16             ; = battle_troops
   $6424  sub                   
   $6425  ldC    #$7            
   $6426  udivmod               
@@ -44,7 +44,7 @@ bf_cell_field:   ; $6446 (native trampoline; body +5)
   $6453  mul16                 
   $6454  popC                  
   $6455  add                   
-  $6456  ldC    #i16           
+  $6456  ldC    #i16             ; = battle_grid
   $6459  add                   
   $645A  ldA.b[p]              
   $645B  ldC    #$F            
@@ -59,7 +59,7 @@ dispatch_battle:   ; $645E (native trampoline; body +5)
   $646B  mul16                 
   $646C  popC                  
   $646D  add                   
-  $646E  ldC    #i16           
+  $646E  ldC    #i16             ; = battle_grid
   $6471  add                   
   $6472  ldA.b[p]              
   $6473  ldC    #$F            
@@ -81,7 +81,7 @@ bf_cell_to_slot:   ; $6484 (native trampoline; body +5)
   $6491  mul16                 
   $6492  popC                  
   $6493  add                   
-  $6494  ldC    #i16           
+  $6494  ldC    #i16             ; = battle_grid
   $6497  add                   
   $6498  ldA.b[p]              
   $6499  ldC    #$F            
@@ -237,7 +237,7 @@ bf_tile_at_offset:   ; $654A (native trampoline; body +5)
   $65A1  mul16                 
   $65A2  ldC.w  L              
   $65A5  add                   
-  $65A6  ldC    #i16           
+  $65A6  ldC    #i16             ; = battle_grid
   $65A9  add                   
   $65AA  ldA.b[p]              
   $65AB  ldC    #i16           
@@ -310,7 +310,7 @@ scan_range_template:   ; $65B4 (native trampoline; body +5)
   $6605  mul16                 
   $6606  load    fC[7]         
   $6607  add                   
-  $6608  ldC    #i16           
+  $6608  ldC    #i16             ; = battle_grid
   $660B  add                   
   $660C  ldA.b[p]              
   $660D  ldC    #$F            
@@ -442,7 +442,7 @@ bf_cell_at:   ; $66D9 (native trampoline; body +5)
   $66E0  mul16                 
   $66E1  load    fC[C]         
   $66E2  add                   
-  $66E3  ldC    #i16           
+  $66E3  ldC    #i16             ; = battle_grid
   $66E6  add                   
   $66E7  ldA.b[p]              
   $66E8  ldC    #i16           
@@ -456,7 +456,7 @@ draw_grid_window:   ; $66ED (native trampoline; body +5)
   $66F5  mul16                 
   $66F6  load    fC[C]         
   $66F7  add                   
-  $66F8  ldC    #i16           
+  $66F8  ldC    #i16             ; = battle_grid
   $66FB  add                   
   $66FC  ldA.b[p]              
   $66FD  ldC    #$4            
@@ -605,7 +605,7 @@ draw_bf_unit_at:   ; $67C2 (native trampoline; body +5)
 draw_all_bf_units:   ; $67E1 (native trampoline; body +5)
   $67E6  ldA    #$0            
   $67E7  stA.b  L              
-  $67EA  ldA    #i16           
+  $67EA  ldA    #i16             ; = battle_troops
   $67ED  store   fA[B]         
   $67EE  jmp                   
   $67F1  push    f[B]          
@@ -879,7 +879,7 @@ validate_target:   ; $695A (native trampoline; body +5)
   $6977  mul16                 
   $6978  popC                  
   $6979  add                   
-  $697A  ldC    #i16           
+  $697A  ldC    #i16             ; = battle_grid
   $697D  add                   
   $697E  ldA.b[p]              
   $697F  ldC    #$F            
@@ -971,7 +971,7 @@ scan_slots_around:   ; $69D1 (native trampoline; body +5)
 clear_grid_flags:   ; $6A1C (native trampoline; body +5)
   $6A21  ldA    #$0            
   $6A22  store   fA[B]         
-  $6A23  ldA    #i16           
+  $6A23  ldA    #i16             ; = battle_troops
   $6A26  store   fA[A]         
   $6A27  jmp                   
   $6A2A  push   #$F            
@@ -1004,7 +1004,7 @@ build_lord_list:   ; $6A42 (native trampoline; body +5)
   $6A4E  jmp                   
   $6A51  ldA.w  L              
   $6A54  store   fA[B]         
-  $6A55  push   #i16           
+  $6A55  push   #i16             ; = active_lord_ids
   $6A58  push.w L              
   $6A5B  hostcall                ; -> lord_name_out_b
   $6A5F  ldA    #$0            
@@ -1013,7 +1013,7 @@ build_lord_list:   ; $6A42 (native trampoline; body +5)
   $6A62  store   fA[9]         
   $6A63  jmp                   
   $6A66  load    fA[8]         
-  $6A67  ldC    #i16           
+  $6A67  ldC    #i16             ; = active_lord_ids
   $6A6A  add                   
   $6A6B  ldA.b[p]              
   $6A6C  store   fA[7]         
@@ -1982,7 +1982,7 @@ build_fence:   ; $6FF2 (native trampoline; body +5)
   $701A  mul16                 
   $701B  load    fC[D]         
   $701C  add                   
-  $701D  ldC    #i16           
+  $701D  ldC    #i16             ; = battle_grid
   $7020  add                   
   $7021  pushA                 
   $7022  ldA    #i8            
@@ -2020,7 +2020,7 @@ build_fence_b:   ; $702F (native trampoline; body +5)
   $7057  mul16                 
   $7058  load    fC[D]         
   $7059  add                   
-  $705A  ldC    #i16           
+  $705A  ldC    #i16             ; = battle_grid
   $705D  add                   
   $705E  pushA                 
   $705F  ldA    #$0            
@@ -2112,7 +2112,7 @@ animate_unit_move:   ; $707B (native trampoline; body +5)
   $70E4  mul16                 
   $70E5  popC                  
   $70E6  add                   
-  $70E7  ldC    #i16           
+  $70E7  ldC    #i16             ; = battle_grid
   $70EA  add                   
   $70EB  ldA.b[p]              
   $70EC  stA.b  L              
@@ -2140,7 +2140,7 @@ animate_unit_move:   ; $707B (native trampoline; body +5)
   $711B  mul16                 
   $711C  popC                  
   $711D  add                   
-  $711E  ldC    #i16           
+  $711E  ldC    #i16             ; = battle_grid
   $7121  add                   
   $7122  ldA.b[p]              
   $7123  ldC    #$F            
@@ -2164,7 +2164,7 @@ animate_unit_move:   ; $707B (native trampoline; body +5)
   $713B  mul16                 
   $713C  popC                  
   $713D  add                   
-  $713E  ldC    #i16           
+  $713E  ldC    #i16             ; = battle_grid
   $7141  add                   
   $7142  popC                  
   $7143  pushA                 
@@ -2192,7 +2192,7 @@ animate_unit_move:   ; $707B (native trampoline; body +5)
   $7164  mul16                 
   $7165  popC                  
   $7166  add                   
-  $7167  ldC    #i16           
+  $7167  ldC    #i16             ; = battle_grid
   $716A  add                   
   $716B  popC                  
   $716C  pushA                 
@@ -2323,7 +2323,7 @@ find_target_adjacent:   ; $71F8 (native trampoline; body +5)
   $723F  mul16                 
   $7240  ldC.w  L              
   $7243  add                   
-  $7244  ldC    #i16           
+  $7244  ldC    #i16             ; = battle_grid
   $7247  add                   
   $7248  ldA.b[p]              
   $7249  ldC    #$F            
@@ -2445,9 +2445,9 @@ begin_turn:   ; $72BE (native trampoline; body +5)
   $731C  pushA                 
   $731D  push   #i16             ; = push_any_button_to_assume_nc
   $7320  hostcall                ; -> show_prompt_str
-  $7324  ldA.w  L              
+  $7324  ldA.w  L                ; = cursor_x
   $7327  store   fA[9]         
-  $7328  ldA.w  L              
+  $7328  ldA.w  L                ; = cursor_y
   $732B  store   fA[8]         
   $732C  ldA    #i16           
   $732F  store   fA[A]         
@@ -2851,7 +2851,7 @@ check_and_resolve_battle:   ; $75D2 (native trampoline; body +5)
   $7609  ldA    #$0            
   $760A  stA.b  L              
   $760D  ldA    #$3            
-  $760E  stA.b  L              
+  $760E  stA.b  L                ; = game_state_flag
   $7611  push   #$0            
   $7612  push   #$0            
   $7613  push   #$0            
@@ -2871,7 +2871,7 @@ count_flagged_cells:   ; $7621 (native trampoline; body +5)
   $762B  store   fA[6]         
   $762C  ldA    #i16           
   $762F  store   fA[A]         
-  $7630  ldA    #i16           
+  $7630  ldA    #i16             ; = battle_grid
   $7633  store   fA[9]         
   $7634  ldA    #$0            
   $7635  store   fA[7]         
@@ -2971,7 +2971,7 @@ bf_neighbor_check:   ; $7678 (native trampoline; body +5)
   $76B9  mul16                 
   $76BA  load    fC[7]         
   $76BB  add                   
-  $76BC  ldC    #i16           
+  $76BC  ldC    #i16             ; = battle_grid
   $76BF  add                   
   $76C0  ldA.b[p]              
   $76C1  ldC    #$F            
@@ -3033,7 +3033,7 @@ trace_line_targets:   ; $76EC (native trampoline; body +5)
   $771C  mul16                 
   $771D  ldC.w  L              
   $7720  add                   
-  $7721  ldC    #i16           
+  $7721  ldC    #i16             ; = battle_grid
   $7724  add                   
   $7725  ldA.b[p]              
   $7726  ldC    #$F            
@@ -3069,7 +3069,7 @@ trace_line_targets_b:   ; $774E (native trampoline; body +5)
   $7759  mul16                 
   $775A  load    fC[C]         
   $775B  add                   
-  $775C  ldC    #i16           
+  $775C  ldC    #i16             ; = battle_grid
   $775F  add                   
   $7760  ldA.b[p]              
   $7761  ldC    #i16           
@@ -3080,7 +3080,7 @@ trace_line_targets_b:   ; $774E (native trampoline; body +5)
   $776A  mul16                 
   $776B  load    fC[C]         
   $776C  add                   
-  $776D  ldC    #i16           
+  $776D  ldC    #i16             ; = battle_grid
   $7770  add                   
   $7771  ldA.b[p]              
   $7772  ldC    #$F            
@@ -3421,7 +3421,7 @@ collect_range_slots:   ; $7945 (native trampoline; body +5)
   $79A1  mul16                 
   $79A2  ldC    g8             
   $79A4  add                   
-  $79A5  ldC    #i16           
+  $79A5  ldC    #i16             ; = battle_grid
   $79A8  add                   
   $79A9  ldA.b[p]              
   $79AA  ldC    #$F            
@@ -3577,7 +3577,7 @@ attack_all_in_range:   ; $7A26 (native trampoline; body +5)
   $7A82  mul16                 
   $7A83  ldC    g8             
   $7A85  add                   
-  $7A86  ldC    #i16           
+  $7A86  ldC    #i16             ; = battle_grid
   $7A89  add                   
   $7A8A  ldA.b[p]              
   $7A8B  ldC    #$F            
@@ -3692,7 +3692,7 @@ auto_place_fence:   ; $7B07 (native trampoline; body +5)
   $7B2C  mul16                 
   $7B2D  ldC.w  L              
   $7B30  add                   
-  $7B31  ldC    #i16           
+  $7B31  ldC    #i16             ; = battle_grid
   $7B34  add                   
   $7B35  ldA.b[p]              
   $7B36  ldC    #$F            
@@ -3738,7 +3738,7 @@ ai_combat_action:   ; $7B50 (native trampoline; body +5)
   $7B79  mul16                 
   $7B7A  ldC.w  L              
   $7B7D  add                   
-  $7B7E  ldC    #i16           
+  $7B7E  ldC    #i16             ; = battle_grid
   $7B81  add                   
   $7B82  ldA.b[p]              
   $7B83  ldC    #$F            
@@ -3780,7 +3780,7 @@ auto_fence:   ; $7B96 (native trampoline; body +5)
   $7BBE  mul16                 
   $7BBF  ldC.w  L              
   $7BC2  add                   
-  $7BC3  ldC    #i16           
+  $7BC3  ldC    #i16             ; = battle_grid
   $7BC6  add                   
   $7BC7  ldA.b[p]              
   $7BC8  ldC    #$F            
@@ -3819,7 +3819,7 @@ calc_reach_map:   ; $7BE4 (native trampoline; body +5)
   $7BFB  mul16                 
   $7BFC  load    fC[B]         
   $7BFD  add                   
-  $7BFE  ldC    #i16           
+  $7BFE  ldC    #i16             ; = battle_grid
   $7C01  add                   
   $7C02  ldA.b[p]              
   $7C03  ldC    #$F            
@@ -3849,7 +3849,7 @@ calc_reach_map_b:   ; $7C0E (native trampoline; body +5)
   $7C25  mul16                 
   $7C26  load    fC[A]         
   $7C27  add                   
-  $7C28  ldC    #i16           
+  $7C28  ldC    #i16             ; = battle_grid
   $7C2B  add                   
   $7C2C  ldA.b[p]              
   $7C2D  ldC    #$F            
@@ -4101,7 +4101,7 @@ calc_reach_map_e:   ; $7D59 (native trampoline; body +5)
   $7DB1  mul16                 
   $7DB2  load    fC[9]         
   $7DB3  add                   
-  $7DB4  ldC    #i16           
+  $7DB4  ldC    #i16             ; = battle_grid
   $7DB7  add                   
   $7DB8  ldA.b[p]              
   $7DB9  ldC    #$F            
@@ -4600,7 +4600,7 @@ calc_reach_map_e:   ; $7D59 (native trampoline; body +5)
   $8084  mul16                 
   $8085  ldC.w  L              
   $8088  add                   
-  $8089  ldC    #i16           
+  $8089  ldC    #i16             ; = battle_grid
   $808C  add                   
   $808D  ldA.b[p]              
   $808E  ldC    #$F            
@@ -4822,7 +4822,7 @@ eval_move_cost:   ; $8131 (native trampoline; body +5)
   $81BF  mul16                 
   $81C0  load    fC[6]         
   $81C1  add                   
-  $81C2  ldC    #i16           
+  $81C2  ldC    #i16             ; = battle_grid
   $81C5  add                   
   $81C6  ldA.b[p]              
   $81C7  ldC    #i16           
@@ -4833,7 +4833,7 @@ eval_move_cost:   ; $8131 (native trampoline; body +5)
   $81D0  mul16                 
   $81D1  load    fC[6]         
   $81D2  add                   
-  $81D3  ldC    #i16           
+  $81D3  ldC    #i16             ; = battle_grid
   $81D6  add                   
   $81D7  ldA.b[p]              
   $81D8  ldC    #$F            
@@ -5659,7 +5659,7 @@ animate_move_path_b:   ; $8680 (native trampoline; body +5)
   $8763  mul16                 
   $8764  load    fC[8]         
   $8765  add                   
-  $8766  ldC    #i16           
+  $8766  ldC    #i16             ; = battle_grid
   $8769  add                   
   $876A  ldA.b[p]              
   $876B  ldC    #$F            
@@ -6188,7 +6188,7 @@ update_cell_display:   ; $8B12 (native trampoline; body +5)
   $8B38  mul16                 
   $8B39  popC                  
   $8B3A  add                   
-  $8B3B  ldC    #i16           
+  $8B3B  ldC    #i16             ; = battle_grid
   $8B3E  add                   
   $8B3F  ldA.b[p]              
   $8B40  stA.b  L              
@@ -6199,7 +6199,7 @@ update_cell_display:   ; $8B12 (native trampoline; body +5)
   $8B4B  mul16                 
   $8B4C  popC                  
   $8B4D  add                   
-  $8B4E  ldC    #i16           
+  $8B4E  ldC    #i16             ; = battle_grid
   $8B51  add                   
   $8B52  pushA                 
   $8B53  ldA.b  L              
@@ -8733,7 +8733,7 @@ cmd_move:   ; $9CF1 (native trampoline; body +5)
   $9D00  mul16                 
   $9D01  load    fC[D]         
   $9D02  add                   
-  $9D03  ldC    #i16           
+  $9D03  ldC    #i16             ; = battle_grid
   $9D06  add                   
   $9D07  ldA.b[p]              
   $9D08  ldC    #i16           
@@ -8749,7 +8749,7 @@ cmd_move:   ; $9CF1 (native trampoline; body +5)
   $9D17  mul16                 
   $9D18  load    fC[D]         
   $9D19  add                   
-  $9D1A  ldC    #i16           
+  $9D1A  ldC    #i16             ; = battle_grid
   $9D1D  add                   
   $9D1E  ldA.b[p]              
   $9D1F  ldC    #i16           
@@ -8763,7 +8763,7 @@ cmd_move:   ; $9CF1 (native trampoline; body +5)
   $9D2A  mul16                 
   $9D2B  load    fC[D]         
   $9D2C  add                   
-  $9D2D  ldC    #i16           
+  $9D2D  ldC    #i16             ; = battle_grid
   $9D30  add                   
   $9D31  ldA.b[p]              
   $9D32  ldC    #$F            
@@ -8813,9 +8813,9 @@ move_cursor_input:   ; $9D4E (native trampoline; body +5)
   $9D80  store   fA[5]         
   $9D81  push   #i16             ; = move_where
   $9D84  hostcall                ; -> show_prompt_str
-  $9D88  ldA.w  L              
+  $9D88  ldA.w  L                ; = cursor_x
   $9D8B  store   fA[1]         
-  $9D8C  ldA.w  L              
+  $9D8C  ldA.w  L                ; = cursor_y
   $9D8F  store   fA[0]         
   $9D90  load    fA[D]         
   $9D91  store   fA[3]         
@@ -9129,7 +9129,7 @@ move_cursor_input_b:   ; $9F27 (native trampoline; body +5)
   $9F6D  mul16                 
   $9F6E  popC                  
   $9F6F  add                   
-  $9F70  ldC    #i16           
+  $9F70  ldC    #i16             ; = battle_grid
   $9F73  add                   
   $9F74  ldA.b[p]              
   $9F75  ldC    #$F            
@@ -9204,7 +9204,7 @@ cmd_build_fence:   ; $9FBE (native trampoline; body +5)
   $9FFD  mul16                 
   $9FFE  popC                  
   $9FFF  add                   
-  $A000  ldC    #i16           
+  $A000  ldC    #i16             ; = battle_grid
   $A003  add                   
   $A004  ldA.b[p]              
   $A005  ldC    #i16           
@@ -9217,7 +9217,7 @@ cmd_build_fence:   ; $9FBE (native trampoline; body +5)
   $A014  mul16                 
   $A015  popC                  
   $A016  add                   
-  $A017  ldC    #i16           
+  $A017  ldC    #i16             ; = battle_grid
   $A01A  add                   
   $A01B  ldA.b[p]              
   $A01C  ldC    #$F            
@@ -9275,7 +9275,7 @@ cmd_break_fence:   ; $A046 (native trampoline; body +5)
   $A085  mul16                 
   $A086  popC                  
   $A087  add                   
-  $A088  ldC    #i16           
+  $A088  ldC    #i16             ; = battle_grid
   $A08B  add                   
   $A08C  ldA.b[p]              
   $A08D  ldC    #i16           
@@ -9297,7 +9297,7 @@ cmd_break_fence:   ; $A046 (native trampoline; body +5)
   $A0AF  mul16                 
   $A0B0  popC                  
   $A0B1  add                   
-  $A0B2  ldC    #i16           
+  $A0B2  ldC    #i16             ; = battle_grid
   $A0B5  add                   
   $A0B6  ldA.b[p]              
   $A0B7  ldC    #$F            
@@ -9781,7 +9781,7 @@ execute_retreat:   ; $A361 (native trampoline; body +5)
   $A414  mul16                 
   $A415  popC                  
   $A416  add                   
-  $A417  ldC    #i16           
+  $A417  ldC    #i16             ; = battle_grid
   $A41A  add                   
   $A41B  popC                  
   $A41C  pushA                 
@@ -9817,7 +9817,7 @@ execute_retreat:   ; $A361 (native trampoline; body +5)
   $A451  mul16                 
   $A452  popC                  
   $A453  add                   
-  $A454  ldC    #i16           
+  $A454  ldC    #i16             ; = battle_grid
   $A457  add                   
   $A458  popC                  
   $A459  pushA                 

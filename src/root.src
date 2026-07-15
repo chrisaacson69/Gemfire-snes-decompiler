@@ -1,4 +1,4 @@
-; ==== Gemfire-snes-decompiler\data\root source (derived) - base $7E:2003, 364 symbols ====
+; ==== Gemfire-snes-decompiler\data\root source (derived) - base $7E:2003, 379 symbols ====
 
 entry:   ; $2003 (native trampoline; body +5)
   $2008  call.n                  ; -> main
@@ -32,54 +32,54 @@ gfx_config_bg:   ; $200C (native trampoline; body +5)
   $204F  ret                   
 
 build_hdma_tbl:   ; $2050 (native trampoline; body +5)
-  $2055  ldA    g16'           
-  $2058  stA    g16            
-  $205B  push   g16            
+  $2055  ldA    g16'             ; = battle_grid
+  $2058  stA    g16              ; = hdma_write_ptr
+  $205B  push   g16              ; = hdma_write_ptr
   $205E  ldA    #$3            
   $205F  stA.w[pop]            
-  $2060  ldA    g16            
+  $2060  ldA    g16              ; = hdma_write_ptr
   $2063  addA   #$2            
-  $2064  stA    g16            
-  $2067  push   g16            
+  $2064  stA    g16              ; = hdma_write_ptr
+  $2067  push   g16              ; = hdma_write_ptr
   $206A  ldA    #$9            
   $206B  stA.w[pop]            
-  $206C  ldA    g16            
+  $206C  ldA    g16              ; = hdma_write_ptr
   $206F  addA   #$2            
-  $2070  stA    g16            
-  $2073  push   g16            
+  $2070  stA    g16              ; = hdma_write_ptr
+  $2073  push   g16              ; = hdma_write_ptr
   $2076  ldA    #i8            
   $2078  stA.w[pop]            
-  $2079  ldA    g16            
+  $2079  ldA    g16              ; = hdma_write_ptr
   $207C  addA   #$2            
-  $207D  stA    g16            
-  $2080  push   g16            
+  $207D  stA    g16              ; = hdma_write_ptr
+  $2080  push   g16              ; = hdma_write_ptr
   $2083  ldA    #i8            
   $2085  stA.w[pop]            
-  $2086  ldA    g16            
+  $2086  ldA    g16              ; = hdma_write_ptr
   $2089  addA   #$2            
-  $208A  stA    g16            
-  $208D  push   g16            
+  $208A  stA    g16              ; = hdma_write_ptr
+  $208D  push   g16              ; = hdma_write_ptr
   $2090  ldA    #i8            
   $2092  stA.w[pop]            
-  $2093  ldA    g16            
+  $2093  ldA    g16              ; = hdma_write_ptr
   $2096  addA   #$2            
-  $2097  stA    g16            
-  $209A  push   g16            
+  $2097  stA    g16              ; = hdma_write_ptr
+  $209A  push   g16              ; = hdma_write_ptr
   $209D  ldA    #$8            
   $209E  stA.w[pop]            
-  $209F  ldA    g16            
+  $209F  ldA    g16              ; = hdma_write_ptr
   $20A2  addA   #$2            
-  $20A3  stA    g16            
-  $20A6  push   g16            
+  $20A3  stA    g16              ; = hdma_write_ptr
+  $20A6  push   g16              ; = hdma_write_ptr
   $20A9  ldA    #i8            
   $20AB  stA.w[pop]            
-  $20AC  ldA    g16            
+  $20AC  ldA    g16              ; = hdma_write_ptr
   $20AF  addA   #$2            
-  $20B0  stA    g16            
-  $20B3  push   g16            
+  $20B0  stA    g16              ; = hdma_write_ptr
+  $20B3  push   g16              ; = hdma_write_ptr
   $20B6  ldA    #$0            
   $20B7  stA.w[pop]            
-  $20B8  ldA    g16'           
+  $20B8  ldA    g16'             ; = battle_grid
   $20BB  pushA                 
   $20BC  push   #$1            
   $20BD  hostcall                ; -> syscall_bridge
@@ -331,14 +331,14 @@ load_check:   ; $228B (native trampoline; body +5)
   $2290  push   #$1            
   $2291  push   #$2            
   $2292  hostcall                ; -> call_overlay
-  $2296  ldA.b  L'             
+  $2296  ldA.b  L'               ; = game_state_flag
   $2299  brz                     ; -> $2238
   $229B  store   fA[2]         
   $229C  ret                   
   $229D  push   #$1            
   $229E  push   #$1            
   $229F  hostcall                ; -> call_overlay
-  $22A3  ldA.b  L'             
+  $22A3  ldA.b  L'               ; = game_state_flag
   $22A6  brz                     ; -> $2238
   $22A8  store   fA[2]         
   $22A9  ret                   
@@ -369,7 +369,7 @@ main:   ; $22CD (native trampoline; body +5)
   $22E5  push   #$0            
   $22E6  hostcall                ; -> call_overlay
   $22EA  ldA    #$0            
-  $22EB  stA.b  L              
+  $22EB  stA.b  L                ; = game_state_flag
   $22EE  call.n                  ; -> load_check
   $22F1  jmp                   
 
@@ -755,16 +755,16 @@ check_flag_ge:   ; $2537 (native trampoline; body +5)
 
 set_word_51F2:   ; $2545 (native trampoline; body +5)
   $254A  load    fA[C]         
-  $254B  stA.w  L              
+  $254B  stA.w  L                ; = cursor_x
   $254E  load    fA[D]         
-  $254F  stA.w  L              
+  $254F  stA.w  L                ; = cursor_y
   $2552  ret                   
 
 set_byte_51F6:   ; $2553 (native trampoline; body +5)
   $2558  load    fA[C]         
   $2559  ldC    #$F            
   $255A  and                   
-  $255B  stA.b  L              
+  $255B  stA.b  L                ; = cursor_flag
   $255E  ret                   
 
 set_word_4516:   ; $255F (native trampoline; body +5)
@@ -863,9 +863,9 @@ print_string:   ; $25F8 (native trampoline; body +5)
   $260E  stA    g16            
   $2611  ldA    #$0            
   $2612  stA    g16            
-  $2615  ldA.w  L              
+  $2615  ldA.w  L                ; = cursor_x
   $2618  stA    g16            
-  $261B  ldA.b  L'             
+  $261B  ldA.b  L'               ; = cursor_flag
   $261E  ldC    #$F            
   $261F  and                   
   $2620  stA    g16            
@@ -914,9 +914,9 @@ print_string:   ; $25F8 (native trampoline; body +5)
   $2672  ldA    g16            
   $2675  addA   #$2            
   $2676  stA    g16            
-  $2679  ldA.w  L              
+  $2679  ldA.w  L                ; = cursor_x
   $267C  inc                   
-  $267D  stA.w  L              
+  $267D  stA.w  L                ; = cursor_x
   $2680  ldA    g16            
   $2683  inc                   
   $2684  stA    g16            
@@ -931,7 +931,7 @@ print_string:   ; $25F8 (native trampoline; body +5)
   $2695  ldC    #i8            
   $2697  le.u                  
   $2698  skipnz                
-  $269B  ldA.w  L              
+  $269B  ldA.w  L                ; = cursor_x
   $269E  ldC.w  L              
   $26A1  le.u                  
   $26A2  brz                     ; -> $269A
@@ -954,19 +954,19 @@ print_string:   ; $25F8 (native trampoline; body +5)
   $26C3  pushA                 
   $26C4  push   #$2            
   $26C5  push   g16            
-  $26C8  push.w L              
+  $26C8  push.w L                ; = cursor_y
   $26CB  push   g16            
   $26CE  push   #$3            
   $26CF  push   #$6            
   $26D0  hostcall                ; -> syscall_bridge
   $26D4  ldA.w  L              
-  $26D7  stA.w  L              
+  $26D7  stA.w  L                ; = cursor_x
   $26DA  stA    g16            
   $26DD  ldA    #$2            
   $26DE  swapAC                
-  $26DF  ldA.w  L              
+  $26DF  ldA.w  L                ; = cursor_y
   $26E2  add                   
-  $26E3  stA.w  L              
+  $26E3  stA.w  L                ; = cursor_y
   $26E6  ldA    g16'           
   $26E9  stA    g16            
   $26EC  ldA    g16'           
@@ -1021,12 +1021,12 @@ print_string:   ; $25F8 (native trampoline; body +5)
   $274D  pushA                 
   $274E  push   #$2            
   $274F  push   g16            
-  $2752  push.w L              
+  $2752  push.w L                ; = cursor_y
   $2755  push   g16            
   $2758  push   #$3            
   $2759  push   #$6            
   $275A  hostcall                ; -> syscall_bridge
-  $275E  ldA.w  L              
+  $275E  ldA.w  L                ; = cursor_x
   $2761  stA    g16            
   $2764  ldA    g16'           
   $2767  stA    g16            
@@ -1099,13 +1099,13 @@ print_string:   ; $25F8 (native trampoline; body +5)
   $27C8  store   fA[C]         
   $27C9  ldA.b[p]              
   $27CA  addA   #i8            
-  $27CC  stA.w  L              
+  $27CC  stA.w  L                ; = cursor_y
   $27CF  load    fA[C]         
   $27D0  inc                   
   $27D1  store   fA[C]         
   $27D2  ldA.b[p]              
   $27D3  addA   #i8            
-  $27D5  stA.w  L              
+  $27D5  stA.w  L                ; = cursor_x
   $27D8  stA    g16            
   $27DB  jmp                   
   $27DE  load    fA[C]         
@@ -1127,8 +1127,8 @@ print_string:   ; $25F8 (native trampoline; body +5)
   $27F8  store   fA[C]         
   $27F9  ldA.b[p]              
   $27FA  addA   #i8            
-  $27FC  stA.b  L              
-  $27FF  ldA.b  L'             
+  $27FC  stA.b  L                ; = cursor_flag
+  $27FF  ldA.b  L'               ; = cursor_flag
   $2802  ldC    #$F            
   $2803  and                   
   $2804  stA    g16            
@@ -1143,24 +1143,24 @@ print_string:   ; $25F8 (native trampoline; body +5)
   $2816  push   #$0            
   $2817  push   #$1            
   $2818  ldA    #i8            
-  $281A  ldC.w  L              
+  $281A  ldC.w  L                ; = cursor_x
   $281D  sub                   
   $281E  pushA                 
-  $281F  push.w L              
-  $2822  push.w L              
+  $281F  push.w L                ; = cursor_y
+  $2822  push.w L                ; = cursor_x
   $2825  push   #$3            
   $2826  push   #$5            
   $2827  hostcall                ; -> syscall_bridge
   $282B  push   #$0            
   $282C  push   #$1            
   $282D  ldA    #i8            
-  $282F  ldC.w  L              
+  $282F  ldC.w  L                ; = cursor_x
   $2832  sub                   
   $2833  pushA                 
-  $2834  ldA.w  L              
+  $2834  ldA.w  L                ; = cursor_y
   $2837  inc                   
   $2838  pushA                 
-  $2839  push.w L              
+  $2839  push.w L                ; = cursor_x
   $283C  push   #$3            
   $283D  push   #$5            
   $283E  hostcall                ; -> syscall_bridge
@@ -1194,7 +1194,7 @@ print_string:   ; $25F8 (native trampoline; body +5)
   $287A  pushA                 
   $287B  push   #$2            
   $287C  push   g16            
-  $287F  push.w L              
+  $287F  push.w L                ; = cursor_y
   $2882  push   g16            
   $2885  push   #$3            
   $2886  push   #$6            
@@ -1967,11 +1967,11 @@ num_to_string_b:   ; $2C91 (native trampoline; body +5)
   $2D9F  pushA                 
   $2DA0  push   g8             
   $2DA2  hostcall                ; -> fill_ascii_zero
-  $2DA6  ldA.w  L              
+  $2DA6  ldA.w  L                ; = cursor_x
   $2DA9  ldC    #$3            
   $2DAA  mul                   
   $2DAB  stA    g8             
-  $2DAD  ldA.w  L              
+  $2DAD  ldA.w  L                ; = cursor_y
   $2DB0  ldC    #$3            
   $2DB1  mul                   
   $2DB2  addA   #i8            
@@ -1989,13 +1989,13 @@ num_to_string_b:   ; $2C91 (native trampoline; body +5)
   $2DC7  stA    g8             
   $2DC9  ldA    #$0            
   $2DCA  stA    g8             
-  $2DCC  ldA.w  L              
+  $2DCC  ldA.w  L                ; = cursor_x
   $2DCF  stA    g8             
   $2DD1  ldA    #$1            
   $2DD2  stA    g8             
   $2DD4  jmp                   
   $2DD7  ldA    g8             
-  $2DD9  stA.w  L              
+  $2DD9  stA.w  L                ; = cursor_x
   $2DDC  ldA    g16'           
   $2DDF  pushA                 
   $2DE0  hostcall                ; -> print_string
@@ -2494,9 +2494,9 @@ menu_select_wrap:   ; $310E (native trampoline; body +5)
   $311E  ret                   
 
 yea_nay_menu:   ; $311F (native trampoline; body +5)
-  $3124  ldA.w  L              
+  $3124  ldA.w  L                ; = cursor_x
   $3127  store   fA[B]         
-  $3128  ldA.w  L              
+  $3128  ldA.w  L                ; = cursor_y
   $312B  store   fA[A]         
   $312C  push   #i16             ; = yea_nay
   $312F  hostcall                ; -> print_string
@@ -2930,7 +2930,7 @@ show_prompt_str:   ; $3427 (native trampoline; body +5)
   $343C  ret                   
 
 classify_c007:   ; $343D (native trampoline; body +5)
-  $3442  ldA.b  L'             
+  $3442  ldA.b  L'               ; = cur_month
   $3445  ldC    #$3            
   $3446  udivmod               
   $3447  switch2               
@@ -2958,7 +2958,7 @@ classify_c007:   ; $343D (native trampoline; body +5)
   $345F  ret                   
 
 show_date:   ; $3460 (native trampoline; body +5)
-  $3465  ldA.b  L'             
+  $3465  ldA.b  L'               ; = cur_month
   $3468  dec                   
   $3469  shl                   
   $346A  ldC    #i16             ; = eaefekepeueze_edeienesejan
@@ -3021,7 +3021,7 @@ list_lords:   ; $34CE (native trampoline; body +5)
   $34DF  hostcall                ; -> syscall_bridge
   $34E3  ldA    #$0            
   $34E4  store   fA[B]         
-  $34E5  ldA    #i16           
+  $34E5  ldA    #i16             ; = lord_table
   $34E8  store   fA[A]         
   $34E9  jmp                   
   $34EC  push    f[A]          
@@ -4237,13 +4237,13 @@ rec_ptr_lord:   ; $3D98 (native trampoline; body +5)
   $3D9D  ldA.b  L              
   $3DA0  ldC    #i8            
   $3DA2  mul16                 
-  $3DA3  ldC    #i16           
+  $3DA3  ldC    #i16             ; = lord_table
   $3DA6  add                   
   $3DA7  ret                   
 
 rec_idx_lord:   ; $3DA8 (native trampoline; body +5)
   $3DAD  load    fA[C]         
-  $3DAE  ldC    #i16           
+  $3DAE  ldC    #i16             ; = lord_table
   $3DB1  sub                   
   $3DB2  ldC    #i8            
   $3DB4  udivmod               
@@ -4322,13 +4322,13 @@ rec_ptr_c0b1:   ; $3E29 (native trampoline; body +5)
   $3E2E  ldA.b  L              
   $3E31  ldC    #$A            
   $3E32  mul16                 
-  $3E33  ldC    #i16           
+  $3E33  ldC    #i16             ; = officer_unit_table
   $3E36  add                   
   $3E37  ret                   
 
 rec_idx_c0b1:   ; $3E38 (native trampoline; body +5)
   $3E3D  load    fA[C]         
-  $3E3E  ldC    #i16           
+  $3E3E  ldC    #i16             ; = officer_unit_table
   $3E41  sub                   
   $3E42  ldC    #$A            
   $3E43  udivmod               
@@ -4479,7 +4479,7 @@ unit_class:   ; $3F1A (native trampoline; body +5)
 
 rec_idx_c039:   ; $3F4D (native trampoline; body +5)
   $3F52  load    fA[C]         
-  $3F53  ldC    #i16           
+  $3F53  ldC    #i16             ; = castle_table
   $3F56  sub                   
   $3F57  ldC    #$2            
   $3F58  shr                   
@@ -4489,7 +4489,7 @@ rec_ptr_c039:   ; $3F5A (native trampoline; body +5)
   $3F5F  ldA.b  L              
   $3F62  shl                   
   $3F63  shl                   
-  $3F64  ldC    #i16           
+  $3F64  ldC    #i16             ; = castle_table
   $3F67  add                   
   $3F68  ret                   
 

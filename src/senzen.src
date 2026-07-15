@@ -1,4 +1,4 @@
-; ==== Gemfire-snes-decompiler\data\senzen source (derived) - base $7E:6403, 411 symbols ====
+; ==== Gemfire-snes-decompiler\data\senzen source (derived) - base $7E:6403, 426 symbols ====
 
 entry:   ; $6403 (native trampoline; body +5)
   $6408  call.n                  ; -> prebattle_main
@@ -737,7 +737,7 @@ present_forces:   ; $688E (native trampoline; body +5)
   $6893  ldA    #$3            
   $6894  stA.b  L              
   $6897  ldA    #$3            
-  $6898  stA.b  L              
+  $6898  stA.b  L                ; = game_state_flag
   $689B  ldA    #$0            
   $689C  stA.b  L              
   $689F  ldA.w  L              
@@ -1176,17 +1176,17 @@ deploy_units:   ; $6B7A (native trampoline; body +5)
   $6B8B  call.n                  ; -> auto_deploy_units
   $6B8E  call.n                  ; -> validate_units
   $6B91  ldA    #$2            
-  $6B92  stA.b  L              
+  $6B92  stA.b  L                ; = game_state_flag
   $6B95  ret                   
 
 find_attacking_lord:   ; $6B96 (native trampoline; body +5)
-  $6B9B  push   #i16           
+  $6B9B  push   #i16             ; = active_lord_ids
   $6B9E  push    f[C]          
   $6B9F  hostcall                ; -> lord_name_out_b
   $6BA3  ldA    #$0            
   $6BA4  store   fA[A]         
   $6BA5  load    fA[A]         
-  $6BA6  ldC    #i16           
+  $6BA6  ldC    #i16             ; = active_lord_ids
   $6BA9  add                   
   $6BAA  ldA.b[p]              
   $6BAB  stA.b  L              
@@ -1338,7 +1338,7 @@ retreat_move_loop:   ; $6C3E (native trampoline; body +5)
   $6CCF  ldA.b  L              
   $6CD2  pushA                 
   $6CD3  ldA    g8             
-  $6CD5  ldC    #i16           
+  $6CD5  ldC    #i16             ; = active_lord_ids
   $6CD8  add                   
   $6CD9  ldA.b[p]              
   $6CDA  popC                  
@@ -1360,14 +1360,14 @@ finalize_retreat:   ; $6CF2 (native trampoline; body +5)
   $6CF9  ldA    #$0            
   $6CFA  store   fA[1]         
   $6CFB  load    fA[1]         
-  $6CFC  ldC    #i16           
+  $6CFC  ldC    #i16             ; = active_lord_ids
   $6CFF  add                   
   $6D00  ldA.b[p]              
   $6D01  ldC    #i16           
   $6D04  eq                    
   $6D05  skipnz                
   $6D08  load    fA[1]         
-  $6D09  ldC    #i16           
+  $6D09  ldC    #i16             ; = active_lord_ids
   $6D0C  add                   
   $6D0D  ldA.b[p]              
   $6D0E  pushA                 
@@ -1443,7 +1443,7 @@ handle_retreat:   ; $6D7A (native trampoline; body +5)
   $6D92  ldA    #$1            
   $6D93  stA.b  L              
   $6D96  ldA    #$3            
-  $6D97  stA.b  L              
+  $6D97  stA.b  L                ; = game_state_flag
   $6D9A  ret                   
 
 set_outcome_flags:   ; $6D9B (native trampoline; body +5)
@@ -1452,7 +1452,7 @@ set_outcome_flags:   ; $6D9B (native trampoline; body +5)
   $6DA4  ldA    #$2            
   $6DA5  stA.b  L              
   $6DA8  ldA    #$3            
-  $6DA9  stA.b  L              
+  $6DA9  stA.b  L                ; = game_state_flag
   $6DAC  ret                   
 
 draw_battle_intro:   ; $6DAD (native trampoline; body +5)
@@ -1699,7 +1699,7 @@ battle_decision_menu:   ; $6E76 (native trampoline; body +5)
   $6F9F  hostcall                ; -> menu_select
   $6FA3  skipnz                
   $6FA6  ldA    #$2            
-  $6FA7  stA.b  L              
+  $6FA7  stA.b  L                ; = battle_grid
   $6FAA  ldA    #$0            
   $6FAB  store   fA[9]         
   $6FAC  load    fA[9]         
@@ -1811,12 +1811,12 @@ calc_battle_odds:   ; $6FB8 (native trampoline; body +5)
   $7060  ldA    #$1            
   $7061  jmp                   
   $7064  ldA    #$0            
-  $7065  stA.b  L              
+  $7065  stA.b  L                ; = battle_grid
   $7068  ret                   
 
 battle_decision_loop:   ; $7069 (native trampoline; body +5)
   $706E  ldA    #i16           
-  $7071  stA.b  L              
+  $7071  stA.b  L                ; = battle_grid
   $7074  ldA.w  L              
   $7077  brz                     ; -> $6FFE
   $7079  addA   #$0            
@@ -1825,7 +1825,7 @@ battle_decision_loop:   ; $7069 (native trampoline; body +5)
   $707F  call.n                  ; -> battle_decision_menu
   $7082  jmp                   
   $7085  call.n                  ; -> calc_battle_odds
-  $7088  ldA.b  L'             
+  $7088  ldA.b  L'               ; = battle_grid
   $708B  skipnz                
   $708E  ldA.w  L              
   $7091  skipnz                
@@ -1886,7 +1886,7 @@ prebattle_main:   ; $70C2 (native trampoline; body +5)
   $7106  pushA                 
   $7107  push   #i16           
   $710A  hostcall                ; -> name_output
-  $710E  push   #i16           
+  $710E  push   #i16             ; = active_lord_ids
   $7111  push.w L              
   $7114  hostcall                ; -> lord_name_out_b
   $7118  push.w L              
@@ -1956,7 +1956,7 @@ prebattle_main:   ; $70C2 (native trampoline; body +5)
   $71AB  push   #$5            
   $71AC  hostcall                ; -> draw_window
   $71B0  call.n                  ; -> battle_decision_loop
-  $71B3  ldA.b  L'             
+  $71B3  ldA.b  L'               ; = battle_grid
   $71B6  switch2               
   $71B9  load    fA[0]         
   $71BA  load    fA[0]         

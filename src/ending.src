@@ -1,4 +1,4 @@
-; ==== Gemfire-snes-decompiler\data\ending source (derived) - base $7E:8503, 400 symbols ====
+; ==== Gemfire-snes-decompiler\data\ending source (derived) - base $7E:8503, 415 symbols ====
 
 entry:   ; $8503 (native trampoline; body +5)
   $8508  call.n                  ; -> ending_main
@@ -440,7 +440,7 @@ render_text_with_names_b:   ; $87EE (native trampoline; body +5)
   $881E  add                   
   $881F  load    fC[B]         
   $8820  sub                   
-  $8821  stA.w  L              
+  $8821  stA.w  L                ; = cursor_x
   $8824  ldA    g16'           
   $8827  store   fA[A]         
   $8828  jmp                   
@@ -685,7 +685,7 @@ render_text_with_names_b:   ; $87EE (native trampoline; body +5)
   $89CB  ret                   
 
 show_victory_message:   ; $89CC (native trampoline; body +5)
-  $89D1  push.w L              
+  $89D1  push.w L                ; = battle_grid
   $89D4  hostcall                ; -> c0b1_name_out
   $89D8  pushA                 
   $89D9  push   #i16             ; = the_victory_of_s_nfinally_en
@@ -737,7 +737,7 @@ show_victory_detail:   ; $89ED (native trampoline; body +5)
   $8A2D  pushA                 
   $8A2E  push   #i16           
   $8A31  hostcall                ; -> format_print
-  $8A35  push.w L              
+  $8A35  push.w L                ; = battle_grid
   $8A38  hostcall                ; -> c0b1_name_out
   $8A3C  pushA                 
   $8A3D  push   #i16             ; = the_victory_of_s_nfinally_en_9838
@@ -1709,7 +1709,7 @@ play_narrative_scene:   ; $904D (native trampoline; body +5)
   $9105  push   #i8            
   $9107  hostcall                ; -> syscall_bridge
   $910B  push   #$0            
-  $910C  push.w L              
+  $910C  push.w L                ; = battle_grid
   $910F  push   #$3            
   $9110  push   #$1            
   $9111  hostcall                ; -> draw_unit_status
@@ -1744,7 +1744,7 @@ play_narrative_scene:   ; $904D (native trampoline; body +5)
   $9141  push   #$7            
   $9142  push   #$7            
   $9143  hostcall                ; -> set_word_51F2
-  $9147  push.w L              
+  $9147  push.w L                ; = battle_grid
   $914A  hostcall                ; -> c0b1_name_out
   $914E  pushA                 
   $914F  push   #i16           
@@ -2458,7 +2458,7 @@ play_ending_sequence:   ; $965E (native trampoline; body +5)
   $966B  ldA.b[p]              
   $966C  pushA                 
   $966D  hostcall                ; -> castle_field
-  $9671  stA.w  L              
+  $9671  stA.w  L                ; = battle_grid
   $9674  load    fA[B]         
   $9675  addA   #$E            
   $9676  ldA.b[p]              
@@ -2503,7 +2503,7 @@ prompt_play_again:   ; $96C9 (native trampoline; body +5)
   $96DB  brz                     ; -> $96C2
   $96DD  op_96                 
   $96DE  ldA    #$6            
-  $96DF  stA.b  L              
+  $96DF  stA.b  L                ; = game_state_flag
   $96E2  jmp                   
   $96E5  call.n                  ; -> msg_music_stop
   $96E8  push   #$0            
@@ -2513,7 +2513,7 @@ prompt_play_again:   ; $96C9 (native trampoline; body +5)
   $96EF  call.n                  ; -> show_titled_scene
   $96F2  jmp                   
   $96F5  ldA    #$0            
-  $96F6  stA.b  L              
+  $96F6  stA.b  L                ; = game_state_flag
   $96F9  push   #$1            
   $96FA  call.n                  ; -> classify_c007
   $96FD  addA   #$2            
@@ -2522,7 +2522,7 @@ prompt_play_again:   ; $96C9 (native trampoline; body +5)
   $9703  ret                   
 
 ending_main:   ; $9704 (native trampoline; body +5)
-  $9709  ldA.b  L'             
+  $9709  ldA.b  L'               ; = game_state_flag
   $970C  switch2               
   $970F  load    fA[4]         
   $9710  load    fA[0]         

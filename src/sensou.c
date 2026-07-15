@@ -4,12 +4,12 @@ word entry() {
 }
 
 word rec_ptr_c795() {
-    return ((g_000B * $7) + $C795);
+    return ((g_000B * $7) + battle_troops);
 }
 
 word rec_idx_c795() {
     /* udivmod */
-    return (fA_C - $C795);
+    return (fA_C - battle_troops);
 }
 
 word c795_idx_valid() {
@@ -24,19 +24,19 @@ word rec_ptr_c77b() {
 
 word bf_cell_field() {
     /* ldA.b[p] */
-    return ((((g_000D * $A) + g_000B) + $FF00) & $F);
+    return ((((g_000D * $A) + g_000B) + battle_grid) & $F);
 }
 
 word dispatch_battle() {
     /* ldA.b[p] */
-    g_FFFF = ((((g_000D * $A) + g_000B) + $FF00) & $F);
-    if (!((((g_000D * $A) + g_000B) + $FF00) & $F)) goto $63FA;  /* out-of-body */
+    g_FFFF = ((((g_000D * $A) + g_000B) + battle_grid) & $F);
+    if (!((((g_000D * $A) + g_000B) + battle_grid) & $F)) goto $63FA;  /* out-of-body */
     return (g_FFFF - 1);
 }
 
 word bf_cell_to_slot() {
     /* ldA.b[p] */
-    g_FFFF = ((((g_000D * $A) + g_000B) + $FF00) & $F);
+    g_FFFF = ((((g_000D * $A) + g_000B) + battle_grid) & $F);
     if (!g_FFFF) goto $6451;  /* out-of-body */
     rec_ptr_c795($4, (g_FFFF - 1));
     return (g_FFFF - 1);
@@ -96,7 +96,7 @@ word bf_tile_at_offset() {
     g_FF50 = g_FFFF;
     g_FF52 = g_FFFE;
     /* ldA.b[p] */
-    return ((((g_FF52 * $A) + g_FF50) + $FF00) & $F0);
+    return ((((g_FF52 * $A) + g_FF50) + battle_grid) & $F0);
 }
 
 word scan_range_template() {
@@ -120,8 +120,8 @@ word scan_range_template() {
     if (!(fA_6 < $0)) goto $6625;  /* out-of-body */
     if (!(fA_6 >= $8)) goto L662B;
     /* ldA.b[p] */
-    g_FFF0 = (((fC_7 + $A) + $FF00) & $F);
-    if (!(((fC_7 + $A) + $FF00) & $F)) goto L663D;
+    g_FFF0 = (((fC_7 + $A) + battle_grid) & $F);
+    if (!(((fC_7 + $A) + battle_grid) & $F)) goto L663D;
   L6619:
     rec_ptr_c795($6, $6, (g_FFF0 - 1));
   L661F:
@@ -180,7 +180,7 @@ word byte_field_shr() {
 
 word bf_cell_at() {
     /* ldA.b[p] */
-    return (((fC_C + $A) + $FF00) & $F0);
+    return (((fC_C + $A) + battle_grid) & $F0);
 }
 
 word draw_grid_window() {
@@ -227,7 +227,7 @@ word draw_bf_unit_at() {
 
 word draw_all_bf_units() {
     g_FFFD = $0;
-    fA_B = $C795;
+    fA_B = battle_troops;
     goto L6803;
   L67F1:
     draw_bf_unit_at(g?);
@@ -344,7 +344,7 @@ word validate_target() {
     g_00FD = $0;
   L6965:
     /* ldA.b[p] */
-    g_FFFF = ((((mem[((g_00FD << $FF58) + $FF5C)] * $A) + mem[((g_00FD << 0) + $FF58)]) + $FF00) & $F);
+    g_FFFF = ((((mem[((g_00FD << $FF58) + $FF5C)] * $A) + mem[((g_00FD << 0) + $FF58)]) + battle_grid) & $F);
     if (!g_FFFF) goto $6933;  /* out-of-body */
     rec_ptr_c795($9, (g_FFFF - 1));
     c795_idx_valid((g_FFFF - 1));
@@ -378,7 +378,7 @@ word scan_slots_around() {
 
 word clear_grid_flags() {
     fA_B = $0;
-    fA_A = $C795;
+    fA_A = battle_troops;
     goto L6A3B;
   L6A2A:
     /* ldA.b[p] */
@@ -394,18 +394,18 @@ word build_lord_list() {
     if (!fA_C) goto L6A9B;
   L6A54:
     fA_B = g_C884;
-    lord_name_out_b($A, $C773, g_C884);
+    lord_name_out_b($A, active_lord_ids, g_C884);
     fA_8 = $0;
     fA_9 = $0;
     goto L6A91;
   L6A66:
     /* ldA.b[p] */
-    fA_7 = (fA_8 + $C773);
-    if (((fA_8 + $C773) == $FF)) goto L6A97;
+    fA_7 = (fA_8 + active_lord_ids);
+    if (((fA_8 + active_lord_ids) == $FF)) goto L6A97;
     rec_ptr_lord(g?);
-    fA_A = ((fA_8 + $C773) == $FF);
+    fA_A = ((fA_8 + active_lord_ids) == $FF);
     msg_dispatch(g?, g?);
-    if (((fA_8 + $C773) == $FF)) goto L6A8E;
+    if (((fA_8 + active_lord_ids) == $FF)) goto L6A8E;
     fA_D = (fA_D + $2);
     mem[((fA_D + $2) + $FE)] = fA_A;
     fA_9 = (fA_9 + 1);
@@ -722,7 +722,7 @@ word build_fence() {
     ((fA_C + $6) | $80) = msg_play_sfx();
     stat_change_check(g?);
     if (!((fA_C + $6) | $80)) goto $7044;  /* out-of-body */
-    mem[((fC_D + $A) + $FF00)] = $60;
+    mem[((fC_D + $A) + battle_grid)] = $60;
     draw_grid_window(g?, g?);
     return $1;
     return $0;
@@ -736,7 +736,7 @@ word build_fence_b() {
     ((fA_C + $6) | $80) = msg_play_sfx();
     stat_change_check(g?);
     if (!((fA_C + $6) | $80)) goto $70BD;  /* out-of-body */
-    mem[((fC_D + $A) + $FF00)] = $0;
+    mem[((fC_D + $A) + battle_grid)] = $0;
     draw_grid_window(g?, g?);
     return $1;
     return $0;
@@ -775,23 +775,23 @@ word animate_unit_move() {
     g_FFFE = ((fA_C + $4) + (g_FFFD + $AAD3));
   L70E4:
     /* ldA.b[p] */
-    g_FFFB = (((g_FFFE * $A) + g_FFFF) + $FF00);
+    g_FFFB = (((g_FFFE * $A) + g_FFFF) + battle_grid);
     if (!g_FFFD) goto L70BA;
     if (((g_FFFB & $C0) == $C0)) goto L71D2;
     if (!(g_FFFB & $C0)) goto $711F;  /* out-of-body */
     if (!g_FFFC) goto L70E4;
     /* ldA.b[p] */
-    if (((((g_FFFE * $A) + g_FFFF) + $FF00) & $F)) goto L71D2;
+    if (((((g_FFFE * $A) + g_FFFF) + battle_grid) & $F)) goto L71D2;
     mem[(fA_C + $5)] = (g_FFFD - 1);
     /* ldA.b[p] */
     /* ldA.b[p] */
     /* ldA.b[p] */
-    mem[((((fA_C + $4) * $A) + (fA_C + $3)) + $FF00)] = (((((fA_C + $4) * $A) + (fA_C + $3)) + $FF00) & $F0);
+    mem[((((fA_C + $4) * $A) + (fA_C + $3)) + battle_grid)] = (((((fA_C + $4) * $A) + (fA_C + $3)) + battle_grid) & $F0);
     mem[(fA_C + $3)] = g_FFFF;
     mem[(fA_C + $4)] = g_FFFE;
     rec_idx_c795(g?);
     /* ldA.b[p] */
-    mem[(((g_FFFE * $A) + g_FFFF) + $FF00)] = ((((g_FFFE * $A) + g_FFFF) + $FF00) | (g_FFFE + 1));
+    mem[(((g_FFFE * $A) + g_FFFF) + battle_grid)] = ((((g_FFFE * $A) + g_FFFF) + battle_grid) | (g_FFFE + 1));
     g_FF66 = (g_FF66 + 1);
     fA_6 = $0;
   L7179:
@@ -840,7 +840,7 @@ word find_target_adjacent() {
     g_FFFC = g_FFFE;
     if (!(g_FFFC == g_FFFB)) goto $728A;  /* out-of-body */
     /* ldA.b[p] */
-    if (((((g_FF52 * $A) + g_FF50) + $FF00) & $F)) goto L7250;
+    if (((((g_FF52 * $A) + g_FF50) + battle_grid) & $F)) goto L7250;
     return $1;
   L7250:
   L7254:
@@ -897,8 +897,8 @@ word begin_turn() {
     (mem[((fA_B << $FF60) + $FF6E)] + $3) = draw_prompt_box();
     fA_7 = $1;
     show_prompt_str(mem[((fA_B << $FF6E) + $AB55)], push_any_button_to_assume_nc);
-    fA_9 = g_51F2;
-    fA_8 = g_51F4;
+    fA_9 = cursor_x;
+    fA_8 = cursor_y;
     fA_A = $F0;
   L7330:
     if ((fA_A / $3C)) goto L734A;
@@ -1065,7 +1065,7 @@ word count_flagged_cells() {
     classify_owner(g?);
     fA_6 = arg;
     fA_A = $FF76;
-    fA_9 = $FF00;
+    fA_9 = battle_grid;
     fA_7 = $0;
   L7636:
     if (!fA_6) goto $7680;  /* out-of-body */
@@ -1101,8 +1101,8 @@ word bf_neighbor_check() {
     if (!(fA_6 < $0)) goto $7688;  /* out-of-body */
     if (!(fA_6 >= $8)) goto L768E;
     /* ldA.b[p] */
-    g_FFF3 = (((fC_7 + $A) + $FF00) & $F);
-    if (!(((fC_7 + $A) + $FF00) & $F)) goto L76A0;
+    g_FFF3 = (((fC_7 + $A) + battle_grid) & $F);
+    if (!(((fC_7 + $A) + battle_grid) & $F)) goto L76A0;
     /* udivmod */
     if (!((g_FFF3 - 1) != g_FF6C)) goto L76AD;
     return $1;
@@ -1118,8 +1118,8 @@ word trace_line_targets() {
     bf_tile_at_offset(g_FFFF, g_FFFD, g_FFFE);
     if (!(g_FFFE != $FF)) goto $7754;  /* out-of-body */
     /* ldA.b[p] */
-    g_FFFC = ((((g_FF52 * $A) + g_FF50) + $FF00) & $F);
-    if (!((((g_FF52 * $A) + g_FF50) + $FF00) & $F)) goto $776A;  /* out-of-body */
+    g_FFFC = ((((g_FF52 * $A) + g_FF50) + battle_grid) & $F);
+    if (!((((g_FF52 * $A) + g_FF50) + battle_grid) & $F)) goto $776A;  /* out-of-body */
     /* udivmod */
     if (!((g_FFFC - 1) != g_FF6C)) goto $7777;  /* out-of-body */
     return $1;
@@ -1132,9 +1132,9 @@ word trace_line_targets() {
 word trace_line_targets_b() {
     g_FFFD = $1;
     /* ldA.b[p] */
-    g_FFFC = (((fC_C + $A) + $FF00) & $F0);
+    g_FFFC = (((fC_C + $A) + battle_grid) & $F0);
     /* ldA.b[p] */
-    g_FFFB = (((fC_C + $A) + $FF00) & $F);
+    g_FFFB = (((fC_C + $A) + battle_grid) & $F);
     if (!(g_FFFC == $60)) goto $7703;  /* out-of-body */
     g_FFFD = $2;
     if (!g_FFFB) goto $7790;  /* out-of-body */
@@ -1227,8 +1227,8 @@ word collect_range_slots() {
   L7997:
     if (!(g_00E4 >= $8)) goto L7971;
     /* ldA.b[p] */
-    g_FFDE = ((((g_00E4 * $A) + g_00E6) + $FF00) & $F);
-    if (!((((g_00E4 * $A) + g_00E6) + $FF00) & $F)) goto L7985;
+    g_FFDE = ((((g_00E4 * $A) + g_00E6) + battle_grid) & $F);
+    if (!((((g_00E4 * $A) + g_00E6) + battle_grid) & $F)) goto L7985;
     rec_ptr_c795((g_FFDE - 1));
     slots_differ((g_FFDE - 1), g?);
     if (!(g_FFDE - 1)) goto L7997;
@@ -1285,8 +1285,8 @@ word attack_all_in_range() {
     if (!(g_00E4 < $0)) goto L7A2C;
     if (!(g_00E4 >= $8)) goto L7A33;
     /* ldA.b[p] */
-    g_FFDE = ((((g_00E4 * $A) + g_00E6) + $FF00) & $F);
-    if (!((((g_00E4 * $A) + g_00E6) + $FF00) & $F)) goto L7A47;
+    g_FFDE = ((((g_00E4 * $A) + g_00E6) + battle_grid) & $F);
+    if (!((((g_00E4 * $A) + g_00E6) + battle_grid) & $F)) goto L7A47;
     rec_ptr_c795((g_FFDE - 1));
     slots_differ((g_FFDE - 1), g?);
     if (!(g_FFDE - 1)) goto L7A59;
@@ -1330,9 +1330,9 @@ word auto_place_fence() {
     fA_A = (fA_C + $3);
     if (fA_A) goto L7B47;
     /* ldA.b[p] */
-    if (((((g_FF52 * $A) + g_FF50) + $FF00) & $F)) goto L7B47;
+    if (((((g_FF52 * $A) + g_FF50) + battle_grid) & $F)) goto L7B47;
     build_fence(g_FF52, g_FF50, g?);
-    return ((((g_FF52 * $A) + g_FF50) + $FF00) & $F);
+    return ((((g_FF52 * $A) + g_FF50) + battle_grid) & $F);
   L7B47:
     fA_B = (fA_B - 1);
     if (fA_B) goto L7B16;
@@ -1348,9 +1348,9 @@ word ai_combat_action() {
     fA_B = (fA_C + $3);
     if (!(fA_B == $60)) goto $7B08;  /* out-of-body */
     /* ldA.b[p] */
-    if (((((g_FF52 * $A) + g_FF50) + $FF00) & $F)) goto L7B94;
+    if (((((g_FF52 * $A) + g_FF50) + battle_grid) & $F)) goto L7B94;
     build_fence_b(g_FF52, g_FF50, g?);
-    return ((((g_FF52 * $A) + g_FF50) + $FF00) & $F);
+    return ((((g_FF52 * $A) + g_FF50) + battle_grid) & $F);
   L7B94:
     return $0;
 }
@@ -1366,9 +1366,9 @@ word auto_fence() {
     fA_A = (fA_C + $3);
     if (!(fA_A == $60)) goto $7B92;  /* out-of-body */
     /* ldA.b[p] */
-    if (((((g_FF52 * $A) + g_FF50) + $FF00) & $F)) goto L7BD9;
+    if (((((g_FF52 * $A) + g_FF50) + battle_grid) & $F)) goto L7BD9;
     build_fence_b(g_FF52, g_FF50, g?);
-    return ((((g_FF52 * $A) + g_FF50) + $FF00) & $F);
+    return ((((g_FF52 * $A) + g_FF50) + battle_grid) & $F);
   L7BD9:
     fA_B = (fA_B + 1);
     if ((fA_B >= $5)) goto L7BA5;
@@ -1379,7 +1379,7 @@ word calc_reach_map() {
     fA_B = mem[((fA_C << 0) + $FF58)];
     fA_A = mem[((fA_C << $FF58) + $FF5C)];
     /* ldA.b[p] */
-    if (!(((fC_B + $A) + $FF00) & $F)) goto $7C13;  /* out-of-body */
+    if (!(((fC_B + $A) + battle_grid) & $F)) goto $7C13;  /* out-of-body */
   L7C0D:
     return $1;
 }
@@ -1388,8 +1388,8 @@ word calc_reach_map_b() {
     fA_A = mem[((fA_C << 0) + $FF58)];
     fA_9 = mem[((fA_C << $FF58) + $FF5C)];
     /* ldA.b[p] */
-    g_FFF9 = (((fC_A + $A) + $FF00) & $F);
-    if (!(((fC_A + $A) + $FF00) & $F)) goto $7C73;  /* out-of-body */
+    g_FFF9 = (((fC_A + $A) + battle_grid) & $F);
+    if (!(((fC_A + $A) + battle_grid) & $F)) goto $7C73;  /* out-of-body */
     rec_ptr_c795((g_FFF9 - 1));
     return (g_FFF9 - 1);
     return $0;
@@ -1488,8 +1488,8 @@ word calc_reach_map_e() {
     fA_9 = fA_D;
     fA_8 = fA_E;
     /* ldA.b[p] */
-    g_FFE3 = (((fC_9 + $A) + $FF00) & $F);
-    if (!(((fC_9 + $A) + $FF00) & $F)) goto $7E17;  /* out-of-body */
+    g_FFE3 = (((fC_9 + $A) + battle_grid) & $F);
+    if (!(((fC_9 + $A) + battle_grid) & $F)) goto $7E17;  /* out-of-body */
     rec_ptr_c795((g_FFE3 - 1));
     fA_B = (g_FFE3 - 1);
     /* ldA.b[p] */
@@ -1688,7 +1688,7 @@ word calc_reach_map_e() {
     /* ldA.b[p] */
     fA_0 = (((g_FF52 * $A) + g_FF50) + $FF76);
     /* ldA.b[p] */
-    if (((((g_FF52 * $A) + g_FF50) + $FF00) & $F)) goto L80A0;
+    if (((((g_FF52 * $A) + g_FF50) + battle_grid) & $F)) goto L80A0;
     if (!(fC_1 >= $F)) goto $8038;  /* out-of-body */
     /* op_80 */
     fA_1 = fA_0;
@@ -1774,9 +1774,9 @@ word eval_move_cost() {
     if (!(g_0005 < $0)) goto L81AC;
     if (!(g_0005 >= $8)) goto L81B2;
     /* ldA.b[p] */
-    if ((((fC_6 + $A) + $FF00) & $C0)) goto L81F6;
+    if ((((fC_6 + $A) + battle_grid) & $C0)) goto L81F6;
     /* ldA.b[p] */
-    if ((((fC_6 + $A) + $FF00) & $F)) goto L81F6;
+    if ((((fC_6 + $A) + battle_grid) & $F)) goto L81F6;
     /* ldA.b[p] */
     fA_3 = ((fC_6 + $A) + $FF76);
     /* le.s */
@@ -2129,7 +2129,7 @@ word animate_move_path_b() {
     if (g_FFE4) goto L8799;
     goto L8794;
     /* ldA.b[p] */
-    g_FFE7 = (((fC_8 + $A) + $FF00) & $F);
+    g_FFE7 = (((fC_8 + $A) + battle_grid) & $F);
     rec_ptr_c795((g_FFE7 - 1));
   L8779:
     fA_B = (g_FFE7 - 1);
@@ -2311,8 +2311,8 @@ word update_cell_display() {
     /* ldA.b[p] */
     g_FFFC = (fA_C + $4);
     /* ldA.b[p] */
-    g_FFFE = (((g_FFFC * $A) + g_FFFD) + $FF00);
-    mem[(((g_FFFC * $A) + g_FFFD) + $FF00)] = (g_FFFE & $F0);
+    g_FFFE = (((g_FFFC * $A) + g_FFFD) + battle_grid);
+    mem[(((g_FFFC * $A) + g_FFFD) + battle_grid)] = (g_FFFE & $F0);
     print_field($0, $4, $FF68);
   L8B63:
     if (g_FFFA) goto L8B6E;
@@ -3103,17 +3103,17 @@ word cmd_move() {
     if (!arg) goto L9D12;
     /* op_9D */
     /* ldA.b[p] */
-    if (!((((fC_D + $A) + $FF00) & $C0) == $C0)) goto L9D3A;
+    if (!((((fC_D + $A) + battle_grid) & $C0) == $C0)) goto L9D3A;
   L9D12:
     /* op_9D */
     return $0;
     /* ldA.b[p] */
-    if (!(((fC_D + $A) + $FF00) & $C0)) goto L9D4D;
+    if (!(((fC_D + $A) + battle_grid) & $C0)) goto L9D4D;
     /* op_9D */
     return $0;
     /* ldA.b[p] */
-    g_FFFD = (((fC_D + $A) + $FF00) & $F);
-    if (!(((fC_D + $A) + $FF00) & $F)) goto $9D85;  /* out-of-body */
+    g_FFFD = (((fC_D + $A) + battle_grid) & $F);
+    if (!(((fC_D + $A) + battle_grid) & $F)) goto $9D85;  /* out-of-body */
     /* op_9D */
   L9D3A:
     rec_ptr_c795((g_FFFD - 1));
@@ -3136,8 +3136,8 @@ word move_cursor_input() {
     /* ldA.b[p] */
     fA_5 = ((fA_C + $6) & $3);
     show_prompt_str($20, move_where);
-    fA_1 = g_51F2;
-    fA_0 = g_51F4;
+    fA_1 = cursor_x;
+    fA_0 = cursor_y;
     fA_3 = fA_D;
     fA_2 = fA_E;
     fA_B = $0;
@@ -3200,7 +3200,7 @@ word move_cursor_input_b() {
     if (!fA_5) goto $9F0D;  /* out-of-body */
     /* op_9F */
     /* ldA.b[p] */
-    g_FFFA = ((((g_FFFC * $A) + g_FFFD) + $FF00) & $F);
+    g_FFFA = ((((g_FFFC * $A) + g_FFFD) + battle_grid) & $F);
     if (!g_FFFA) goto $9F0B;  /* out-of-body */
     /* op_9F */
     rec_ptr_c795((g_FFFA - 1));
@@ -3231,9 +3231,9 @@ word cmd_build_fence() {
     if (!fA_A) goto LA038;
     /* op_FF */
     /* ldA.b[p] */
-    if (((((g_FFFE * $A) + g_FFA0) + $FF00) & $F0)) goto LA03A;
+    if (((((g_FFFE * $A) + g_FFA0) + battle_grid) & $F0)) goto LA03A;
     /* ldA.b[p] */
-    if (((((g_FFFE * $A) + g_FFFF) + $FF00) & $F)) goto LA03A;
+    if (((((g_FFFE * $A) + g_FFFF) + battle_grid) & $F)) goto LA03A;
     build_fence(g_FFFE, g_FFFF, g?);
     if (g_FFFF) goto LA038;
     show_prompt_str($AC26);
@@ -3258,7 +3258,7 @@ word cmd_break_fence() {
     if (!fA_A) goto $A051;  /* out-of-body */
     /* op_FF */
     /* ldA.b[p] */
-    if (!(((((g_FFFE * $A) + g_FFA0) + $FF00) & $F0) != $60)) goto $A03D;  /* out-of-body */
+    if (!(((((g_FFFE * $A) + g_FFA0) + battle_grid) & $F0) != $60)) goto $A03D;  /* out-of-body */
     g_728E = sub_27E9();
     goto LA04B;
 }
@@ -3454,7 +3454,7 @@ word execute_retreat() {
     draw_grid_window(g_FFF5, g_FFF6);
   LA41C:
     /* ldA.b[p] */
-    mem[(((g_FFF5 * $A) + g_FFF6) + $FF00)] = ((((g_FFF5 * $A) + g_FFF6) + $FF00) & $F0);
+    mem[(((g_FFF5 * $A) + g_FFF6) + battle_grid)] = ((((g_FFF5 * $A) + g_FFF6) + battle_grid) & $F0);
     name_output($7, g?, g_FFF7);
     /* ldA.b[p] */
   LA42D:
@@ -3464,10 +3464,10 @@ word execute_retreat() {
     draw_grid_window(g_FFF5, g_FFF6);
     rec_idx_c795(g?);
     /* ldA.b[p] */
-    mem[(((g_FFF5 * $A) + g_FFF6) + $FF00)] = ((((g_FFF5 * $A) + g_FFF6) + $FF00) | (g_FFF6 + 1));
+    mem[(((g_FFF5 * $A) + g_FFF6) + battle_grid)] = ((((g_FFF5 * $A) + g_FFF6) + battle_grid) | (g_FFF6 + 1));
     goto LA3C7;
-    ((((g_FFF5 * $A) + g_FFF6) + $FF00) | (g_FFF6 + 1)) = check_placement();
-    if (!((((g_FFF5 * $A) + g_FFF6) + $FF00) | (g_FFF6 + 1))) goto $A406;  /* out-of-body */
+    ((((g_FFF5 * $A) + g_FFF6) + battle_grid) | (g_FFF6 + 1)) = check_placement();
+    if (!((((g_FFF5 * $A) + g_FFF6) + battle_grid) | (g_FFF6 + 1))) goto $A406;  /* out-of-body */
   LA468:
     g_CF41 = query_a();
     if (g_CF41) goto LA468;

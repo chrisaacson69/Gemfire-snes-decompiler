@@ -1,0 +1,31 @@
+# Gemfire (SNES) — named WRAM globals (data-walk, first pass). Lives in root/ so it
+# auto-merges into every overlay (WRAM state is title-wide). Consumed by koei-snes
+# Symbols (addr -> name). Each name is grounded: [rec] = records/*.md accessor bodies,
+# [doc] = docs/08-data-map.md, [trace] = read/write trace in the decompiled C.
+# The unnamed remainder (VM scratch $FFF8-$FFFF, direct-page temporaries $00xx) is a
+# later pass -- low-level registers where a wrong name is worse than g_XXXX.
+
+# ---- record / data table bases (accessed as immediates in the rec_ptr_* accessors) [rec] ----
+0xC331 = "lord_table"          # base+idx*36, ~30 slots (rec_ptr_lord $3D98)
+0xC0B1 = "officer_unit_table"  # base+idx*10, 64 records (rec_ptr_c0b1 $3E2E)
+0xC795 = "battle_troops"       # base+idx*7 (rec_ptr_c795, sensou $6411)
+0xC039 = "castle_table"        # base+idx*4 (rec_ptr_c039 $3F5F)
+
+# ---- game / turn state [doc][trace] ----
+0xC771 = "game_state_flag"     # flag: test/return/clear (compute_c771_flag, command_main) [trace]
+0xC007 = "cur_month"           # calendar month [doc]
+0xC773 = "active_lord_ids"     # roster of in-play lords [doc]
+0xFDA4 = "sel_rec_ptr"         # current/selected record pointer = tablebase+idx; read by 63 fns [trace]
+
+# ---- AI [doc] ----
+0xFDAA = "ai_allegiance_table" # per-lord allegiance scores
+0xFDD0 = "ai_decision_slots"   # scored candidate actions
+
+# ---- battle / render [doc][trace] ----
+0xFF00 = "battle_grid"         # tactical tile grid (hi-nibble = terrain)
+0xFEFE = "hdma_write_ptr"      # HDMA/scroll table build pointer (build_hdma_tbl) [trace]
+
+# ---- cursor / input [doc][trace] ----
+0x51F2 = "cursor_x"            # copied to render param g_FF76 [trace]
+0x51F4 = "cursor_y"            # [doc]
+0x51F6 = "cursor_flag"         # set via set_flag_51F6; masked &$F -> g_FF7A [trace]

@@ -1,4 +1,4 @@
-; ==== Gemfire-snes-decompiler\data\comusr1 source (derived) - base $7E:6403, 443 symbols ====
+; ==== Gemfire-snes-decompiler\data\comusr1 source (derived) - base $7E:6403, 458 symbols ====
 
 entry:   ; $6403 (native trampoline; body +5)
   $6408  call.n                  ; -> command_dispatch
@@ -136,9 +136,9 @@ input_quantity:   ; $649C (native trampoline; body +5)
   $64E5  push    f[D]          
   $64E6  push   #i16             ; = d_d
   $64E9  hostcall                ; -> format_print
-  $64ED  ldA.w  L              
+  $64ED  ldA.w  L                ; = cursor_x
   $64F0  store   fA[B]         
-  $64F1  ldA.w  L              
+  $64F1  ldA.w  L                ; = cursor_y
   $64F4  store   fA[A]         
   $64F5  push   #i16             ; = n_some_half_most_all_input
   $64F8  hostcall                ; -> print_string
@@ -585,7 +585,7 @@ refresh_officer_list:   ; $67AC (native trampoline; body +5)
   $67B2  push    f[E]          
   $67B3  push    f[D]          
   $67B4  push    f[C]          
-  $67B5  push.w L              
+  $67B5  push.w L                ; = sel_rec_ptr
   $67B8  push   #$1            
   $67B9  hostcall                ; -> $5767
   $67BD  push   #$0            
@@ -602,39 +602,39 @@ refresh_officer_list:   ; $67AC (native trampoline; body +5)
   $67CB  push   #$0            
   $67CC  hostcall                ; -> $5767
   $67D0  ldA    #$1            
-  $67D1  stA.b  L              
+  $67D1  stA.b  L                ; = game_state_flag
   $67D4  ret                   
 
 add_lord_stat_capped:   ; $67D5 (native trampoline; body +5)
   $67DA  load    fA[C]         
   $67DB  shl                   
   $67DC  pushA                 
-  $67DD  ldA.w  L              
+  $67DD  ldA.w  L                ; = sel_rec_ptr
   $67E0  addA   #$2            
   $67E1  pushA                 
   $67E2  hostcall                ; -> $439D
   $67E6  push   #i16           
   $67E9  push    f[C]          
-  $67EA  ldA.w  L              
+  $67EA  ldA.w  L                ; = sel_rec_ptr
   $67ED  addA   #$6            
   $67EE  pushA                 
   $67EF  hostcall                ; -> stat_add_cap_w
   $67F3  ret                   
 
 add_field_ratio:   ; $67F4 (native trampoline; body +5)
-  $67F9  push.w L              
+  $67F9  push.w L                ; = sel_rec_ptr
   $67FC  hostcall                ; -> rec_field_ne_ff
   $6800  store   fA[9]         
   $6801  load    fA[9]         
   $6802  brz                     ; -> $6816
   $6804  push   #$8            
-  $6805  ldA.w  L              
+  $6805  ldA.w  L                ; = sel_rec_ptr
   $6808  addA   #$E            
   $6809  ldA.b[p]              
   $680A  pushA                 
   $680B  hostcall                ; -> castle_field
   $680F  jmp                   
-  $6812  ldA.w  L              
+  $6812  ldA.w  L                ; = sel_rec_ptr
   $6815  ldA.mem               
   $6816  store   fA[B]         
   $6817  load    fA[9]         
@@ -656,31 +656,31 @@ add_field_ratio:   ; $67F4 (native trampoline; body +5)
   $682C  udivmod               
   $682D  inc                   
   $682E  pushA                 
-  $682F  ldA.w  L              
+  $682F  ldA.w  L                ; = sel_rec_ptr
   $6832  addA   #$9            
   $6833  pushA                 
   $6834  hostcall                ; -> field_add_cap
   $6838  push   #$A            
-  $6839  ldA.w  L              
+  $6839  ldA.w  L                ; = sel_rec_ptr
   $683C  addA   #$2            
   $683D  pushA                 
   $683E  hostcall                ; -> $439D
   $6842  ret                   
 
 calc_field_from_table:   ; $6843 (native trampoline; body +5)
-  $6848  push.w L              
+  $6848  push.w L                ; = sel_rec_ptr
   $684B  hostcall                ; -> rec_field_ne_ff
   $684F  store   fA[9]         
   $6850  load    fA[9]         
   $6851  brz                     ; -> $68B4
   $6853  push   #$8            
-  $6854  ldA.w  L              
+  $6854  ldA.w  L                ; = sel_rec_ptr
   $6857  addA   #$E            
   $6858  ldA.b[p]              
   $6859  pushA                 
   $685A  hostcall                ; -> castle_field
   $685E  jmp                   
-  $6861  ldA.w  L              
+  $6861  ldA.w  L                ; = sel_rec_ptr
   $6864  ldA.mem               
   $6865  store   fA[B]         
   $6866  load    fA[9]         
@@ -702,12 +702,12 @@ calc_field_from_table:   ; $6843 (native trampoline; body +5)
   $687B  udivmod               
   $687C  inc                   
   $687D  pushA                 
-  $687E  ldA.w  L              
+  $687E  ldA.w  L                ; = sel_rec_ptr
   $6881  addA   #$A            
   $6882  pushA                 
   $6883  hostcall                ; -> field_add_cap
   $6887  push   #$A            
-  $6888  ldA.w  L              
+  $6888  ldA.w  L                ; = sel_rec_ptr
   $688B  addA   #$2            
   $688C  pushA                 
   $688D  hostcall                ; -> $439D
@@ -717,19 +717,19 @@ calc_field_from_table_b:   ; $6892 (native trampoline; body +5)
   $6897  load    fA[C]         
   $6898  brz                     ; -> $683C
   $689A  push   #$8            
-  $689B  ldA.w  L              
+  $689B  ldA.w  L                ; = sel_rec_ptr
   $689E  addA   #$2            
   $689F  jmp                   
-  $68A2  ldA.w  L              
+  $68A2  ldA.w  L                ; = sel_rec_ptr
   $68A5  addA   #$4            
   $68A6  store   fA[B]         
   $68A7  load    fA[C]         
   $68A8  brz                     ; -> $685C
   $68AA  push   #$8            
-  $68AB  ldA.w  L              
+  $68AB  ldA.w  L                ; = sel_rec_ptr
   $68AE  addA   #$4            
   $68AF  jmp                   
-  $68B2  ldA.w  L              
+  $68B2  ldA.w  L                ; = sel_rec_ptr
   $68B5  addA   #$2            
   $68B6  store   fA[A]         
   $68B7  push    f[D]          
@@ -757,22 +757,22 @@ calc_field_from_table_b:   ; $6892 (native trampoline; body +5)
   $68D9  ret                   
 
 calc_field_from_table_c:   ; $68DA (native trampoline; body +5)
-  $68DF  push.w L              
+  $68DF  push.w L                ; = sel_rec_ptr
   $68E2  hostcall                ; -> rec_field_ne_ff
   $68E6  store   fA[9]         
   $68E7  load    fA[9]         
   $68E8  brz                     ; -> $68E2
   $68EA  push   #$8            
-  $68EB  ldA.w  L              
+  $68EB  ldA.w  L                ; = sel_rec_ptr
   $68EE  addA   #$E            
   $68EF  ldA.b[p]              
   $68F0  pushA                 
   $68F1  hostcall                ; -> castle_field
   $68F5  jmp                   
-  $68F8  ldA.w  L              
+  $68F8  ldA.w  L                ; = sel_rec_ptr
   $68FB  ldA.mem               
   $68FC  store   fA[B]         
-  $68FD  ldA.w  L              
+  $68FD  ldA.w  L                ; = sel_rec_ptr
   $6900  addA   #$8            
   $6901  ldA.b[p]              
   $6902  ldC    #i8            
@@ -817,7 +817,7 @@ calc_field_from_table_c:   ; $68DA (native trampoline; body +5)
   $6940  push   #i8            
   $6942  ldA.b  L              
   $6945  pushA                 
-  $6946  ldA.w  L              
+  $6946  ldA.w  L                ; = sel_rec_ptr
   $6949  addA   #$8            
   $694A  pushA                 
   $694B  hostcall                ; -> field_add_cap
@@ -826,7 +826,7 @@ calc_field_from_table_c:   ; $68DA (native trampoline; body +5)
   $6953  add                   
   $6954  ldA.b[p]              
   $6955  pushA                 
-  $6956  ldA.w  L              
+  $6956  ldA.w  L                ; = sel_rec_ptr
   $6959  addA   #$4            
   $695A  pushA                 
   $695B  hostcall                ; -> $439D
@@ -871,20 +871,20 @@ apply_transfer_amount:   ; $698C (native trampoline; body +5)
   $699C  push   #$9            
   $699D  ldA    #$1            
   $699E  ret                   
-  $699F  push   #i16           
+  $699F  push   #i16             ; = active_lord_ids
   $69A2  push    f[C]          
   $69A3  hostcall                ; -> lord_name_out_b
   $69A7  ldA    #$0            
   $69A8  store   fA[B]         
   $69A9  load    fA[B]         
-  $69AA  ldC    #i16           
+  $69AA  ldC    #i16             ; = active_lord_ids
   $69AD  add                   
   $69AE  ldA.b[p]              
   $69AF  ldC    #i16           
   $69B2  eq                    
   $69B3  skipnz                
   $69B6  load    fA[B]         
-  $69B7  ldC    #i16           
+  $69B7  ldC    #i16             ; = active_lord_ids
   $69BA  add                   
   $69BB  ldA.b[p]              
   $69BC  pushA                 
@@ -924,14 +924,14 @@ apply_transfer_amount:   ; $698C (native trampoline; body +5)
   $69F0  ret                   
 
 attack_territory:   ; $69F1 (native trampoline; body +5)
-  $69F6  push.w L              
+  $69F6  push.w L                ; = sel_rec_ptr
   $69F9  hostcall                ; -> input_quantity_msg
   $69FD  skipnz                
   $6A00  push   #i16           
   $6A03  hostcall                ; -> show_prompt
   $6A07  ldA    #i16           
   $6A0A  ret                   
-  $6A0B  ldA.w  L              
+  $6A0B  ldA.w  L                ; = sel_rec_ptr
   $6A0E  addA   #$6            
   $6A0F  ldA.mem               
   $6A10  skipnz                
@@ -939,7 +939,7 @@ attack_territory:   ; $69F1 (native trampoline; body +5)
   $6A16  hostcall                ; -> show_prompt
   $6A1A  ldA    #i16           
   $6A1D  ret                   
-  $6A1E  ldA.w  L              
+  $6A1E  ldA.w  L                ; = sel_rec_ptr
   $6A21  addA   #$2            
   $6A22  ldA.mem               
   $6A23  ldC    #$A            
@@ -950,7 +950,7 @@ attack_territory:   ; $69F1 (native trampoline; body +5)
   $6A2B  hostcall                ; -> show_prompt
   $6A2F  ldA    #i16           
   $6A32  ret                   
-  $6A33  ldA.w  L              
+  $6A33  ldA.w  L                ; = sel_rec_ptr
   $6A36  addA   #$4            
   $6A37  ldA.mem               
   $6A38  skipnz                
@@ -958,7 +958,7 @@ attack_territory:   ; $69F1 (native trampoline; body +5)
   $6A3E  hostcall                ; -> show_prompt
   $6A42  ldA    #i16           
   $6A45  ret                   
-  $6A46  ldA.w  L              
+  $6A46  ldA.w  L                ; = sel_rec_ptr
   $6A49  addA   #$E            
   $6A4A  ldA.b[p]              
   $6A4B  pushA                 
@@ -968,7 +968,7 @@ attack_territory:   ; $69F1 (native trampoline; body +5)
   $6A52  addA   #$2            
   $6A53  ldA.b[p]              
   $6A54  stA.b  L              
-  $6A57  ldA.w  L              
+  $6A57  ldA.w  L                ; = sel_rec_ptr
   $6A5A  store   fA[A]         
   $6A5B  push   #i16             ; = attack_which_territory
   $6A5E  hostcall                ; -> show_prompt
@@ -979,7 +979,7 @@ attack_territory:   ; $69F1 (native trampoline; body +5)
   $6A6B  ldA    #i16           
   $6A6E  ret                   
   $6A6F  push    f[A]          
-  $6A70  push.w L              
+  $6A70  push.w L                ; = sel_rec_ptr
   $6A73  hostcall                ; -> apply_transfer_amount
   $6A77  store   fA[1]         
   $6A78  load    fA[1]         
@@ -1029,7 +1029,7 @@ attack_territory:   ; $69F1 (native trampoline; body +5)
   $6AC5  push   #i16           
   $6AC8  jmp                   
   $6ACB  push    f[A]          
-  $6ACC  push.w L              
+  $6ACC  push.w L                ; = sel_rec_ptr
   $6ACF  push   #$1            
   $6AD0  hostcall                ; -> show_two_lords
   $6AD4  ldA    #$0            
@@ -1042,7 +1042,7 @@ attack_territory:   ; $69F1 (native trampoline; body +5)
   $6AE3  skipnz                
   $6AE6  ldA    #i16           
   $6AE9  ret                   
-  $6AEA  ldA.w  L              
+  $6AEA  ldA.w  L                ; = sel_rec_ptr
   $6AED  addA   #$6            
   $6AEE  ldA.mem               
   $6AEF  pushA                 
@@ -1064,7 +1064,7 @@ attack_territory:   ; $69F1 (native trampoline; body +5)
   $6B08  push    f[6]          
   $6B09  push   #i16             ; = that_will_require_d_gold
   $6B0C  hostcall                ; -> show_prompt_str
-  $6B10  ldA.w  L              
+  $6B10  ldA.w  L                ; = sel_rec_ptr
   $6B13  addA   #$2            
   $6B14  ldA.mem               
   $6B15  pushA                 
@@ -1082,7 +1082,7 @@ attack_territory:   ; $69F1 (native trampoline; body +5)
   $6B2C  store   fA[9]         
   $6B2D  push   #$1            
   $6B2E  push   #$1            
-  $6B2F  push.w L              
+  $6B2F  push.w L                ; = sel_rec_ptr
   $6B32  hostcall                ; -> $537A
   $6B36  stA    g8             
   $6B38  brz                     ; -> $6AFF
@@ -1112,7 +1112,7 @@ attack_territory:   ; $69F1 (native trampoline; body +5)
   $6B69  ldA    #$0            
   $6B6A  store   fA[2]         
   $6B6B  push    f[A]          
-  $6B6C  push.w L              
+  $6B6C  push.w L                ; = sel_rec_ptr
   $6B6F  hostcall                ; -> do_battle_anim
   $6B73  jmp                   
   $6B76  push    f[9]          
@@ -1190,7 +1190,7 @@ attack_territory:   ; $69F1 (native trampoline; body +5)
   $6BFB  load    fC[4]         
   $6BFC  mul16                 
   $6BFD  store   fA[5]         
-  $6BFE  ldA.w  L              
+  $6BFE  ldA.w  L                ; = sel_rec_ptr
   $6C01  addA   #$4            
   $6C02  ldA.mem               
   $6C03  load    fC[5]         
@@ -1224,13 +1224,13 @@ attack_territory:   ; $69F1 (native trampoline; body +5)
   $6C39  ret                   
 
 send_command:   ; $6C3A (native trampoline; body +5)
-  $6C3F  ldA.w  L              
+  $6C3F  ldA.w  L                ; = sel_rec_ptr
   $6C42  addA   #$6            
   $6C43  ldA.mem               
   $6C44  ldC    #i16           
   $6C47  eq                    
   $6C48  skipnz                
-  $6C4B  ldA.w  L              
+  $6C4B  ldA.w  L                ; = sel_rec_ptr
   $6C4E  addA   #$2            
   $6C4F  ldA.mem               
   $6C50  ldC    #$2            
@@ -1241,7 +1241,7 @@ send_command:   ; $6C3A (native trampoline; body +5)
   $6C58  hostcall                ; -> show_prompt
   $6C5C  ldA    #i16           
   $6C5F  ret                   
-  $6C60  ldA.w  L              
+  $6C60  ldA.w  L                ; = sel_rec_ptr
   $6C63  addA   #$6            
   $6C64  ldA.mem               
   $6C65  pushA                 
@@ -1249,7 +1249,7 @@ send_command:   ; $6C3A (native trampoline; body +5)
   $6C69  popC                  
   $6C6A  sub                   
   $6C6B  pushA                 
-  $6C6C  ldA.w  L              
+  $6C6C  ldA.w  L                ; = sel_rec_ptr
   $6C6F  addA   #$2            
   $6C70  ldA.mem               
   $6C71  ldC    #$1            
@@ -1276,12 +1276,12 @@ send_command:   ; $6C3A (native trampoline; body +5)
   $6C99  ret                   
 
 send_command_b:   ; $6C9A (native trampoline; body +5)
-  $6C9F  push   #i16           
-  $6CA2  push.w L              
+  $6C9F  push   #i16             ; = active_lord_ids
+  $6CA2  push.w L                ; = sel_rec_ptr
   $6CA5  hostcall                ; -> lord_name_out_b
   $6CA9  ldA    #$0            
   $6CAA  stA    g8             
-  $6CAC  ldA.w  L              
+  $6CAC  ldA.w  L                ; = sel_rec_ptr
   $6CAF  store   fA[B]         
   $6CB0  jmp                   
   $6CB3  push   #i16             ; = send_troops_where
@@ -1292,7 +1292,7 @@ send_command_b:   ; $6C9A (native trampoline; body +5)
   $6CC0  skipnz                
   $6CC3  ldA    #i16           
   $6CC6  ret                   
-  $6CC7  ldA    #i16           
+  $6CC7  ldA    #i16             ; = active_lord_ids
   $6CCA  store   fA[6]         
   $6CCB  push    f[B]          
   $6CCC  hostcall                ; -> rec_idx_lord
@@ -1307,7 +1307,7 @@ send_command_b:   ; $6C9A (native trampoline; body +5)
   $6CDE  brz                     ; -> $6CCF
   $6CE0  push   #$C            
   $6CE1  push    f[B]          
-  $6CE2  push.w L              
+  $6CE2  push.w L                ; = sel_rec_ptr
   $6CE5  hostcall                ; -> msg_dispatch
   $6CE9  skipnz                
   $6CEC  ldA    #$1            
@@ -1330,7 +1330,7 @@ send_command_b:   ; $6C9A (native trampoline; body +5)
   $6D0C  brz                     ; -> $6CC1
   $6D0E  push   #$C            
   $6D0F  push    f[B]          
-  $6D10  push.w L              
+  $6D10  push.w L                ; = sel_rec_ptr
   $6D13  push   #$1            
   $6D14  hostcall                ; -> show_two_lords
   $6D18  load    fA[B]         
@@ -1341,7 +1341,7 @@ send_command_b:   ; $6C9A (native trampoline; body +5)
   $6D1F  popC                  
   $6D20  sub                   
   $6D21  pushA                 
-  $6D22  ldA.w  L              
+  $6D22  ldA.w  L                ; = sel_rec_ptr
   $6D25  addA   #$6            
   $6D26  ldA.mem               
   $6D27  pushA                 
@@ -1377,7 +1377,7 @@ send_command_b:   ; $6C9A (native trampoline; body +5)
   $6D5C  jmp                   
   $6D5F  push   #$0            
   $6D60  push   #$1            
-  $6D61  push.w L              
+  $6D61  push.w L                ; = sel_rec_ptr
   $6D64  hostcall                ; -> $537A
   $6D68  stA    g8             
   $6D6A  brz                     ; -> $6D46
@@ -1428,7 +1428,7 @@ send_command_b:   ; $6C9A (native trampoline; body +5)
   $6DC5  push   #$D            
   $6DC6  call.n                  ; -> draw_map_panel
   $6DC9  push    f[B]          
-  $6DCA  push.w L              
+  $6DCA  push.w L                ; = sel_rec_ptr
   $6DCD  hostcall                ; -> do_battle_anim
   $6DD1  jmp                   
   $6DD4  call.n                  ; -> draw_map_panel
@@ -1443,7 +1443,7 @@ send_command_b:   ; $6C9A (native trampoline; body +5)
   $6DE8  popC                  
   $6DE9  sub                   
   $6DEA  pushA                 
-  $6DEB  ldA.w  L              
+  $6DEB  ldA.w  L                ; = sel_rec_ptr
   $6DEE  addA   #$2            
   $6DEF  ldA.mem               
   $6DF0  pushA                 
@@ -1468,7 +1468,7 @@ send_command_b:   ; $6C9A (native trampoline; body +5)
   $6E11  popC                  
   $6E12  sub                   
   $6E13  pushA                 
-  $6E14  ldA.w  L              
+  $6E14  ldA.w  L                ; = sel_rec_ptr
   $6E17  addA   #$4            
   $6E18  ldA.mem               
   $6E19  pushA                 
@@ -1521,7 +1521,7 @@ hire_dismiss_officer:   ; $6E51 (native trampoline; body +5)
   $6E75  load    fA[9]         
   $6E76  skipnz                
   $6E79  push   #$1            
-  $6E7A  push.w L              
+  $6E7A  push.w L                ; = sel_rec_ptr
   $6E7D  hostcall                ; -> calc_c_loop
   $6E81  ldC    #$3            
   $6E82  eq                    
@@ -1533,7 +1533,7 @@ hire_dismiss_officer:   ; $6E51 (native trampoline; body +5)
   $6E90  ret                   
   $6E91  push   #$0            
   $6E92  push   #$2            
-  $6E93  push.w L              
+  $6E93  push.w L                ; = sel_rec_ptr
   $6E96  hostcall                ; -> $537A
   $6E9A  store   fA[7]         
   $6E9B  brz                     ; -> $6E4B
@@ -1561,12 +1561,12 @@ hire_dismiss_officer:   ; $6E51 (native trampoline; body +5)
   $6EC5  store   fA[B]         
   $6EC6  skipnz                
   $6EC9  push   #$0            
-  $6ECA  push.w L              
+  $6ECA  push.w L                ; = sel_rec_ptr
   $6ECD  hostcall                ; -> do_battle_anim
   $6ED1  ldA    #i16           
   $6ED4  ret                   
   $6ED5  push   #$0            
-  $6ED6  push.w L              
+  $6ED6  push.w L                ; = sel_rec_ptr
   $6ED9  hostcall                ; -> do_battle_anim
   $6EDD  push    f[B]          
   $6EDE  hostcall                ; -> $5611
@@ -1581,7 +1581,7 @@ hire_dismiss_officer:   ; $6E51 (native trampoline; body +5)
   $6EF4  call.n                  ; -> draw_map_panel
   $6EF7  ldA    #i16           
   $6EFA  ret                   
-  $6EFB  ldA.w  L              
+  $6EFB  ldA.w  L                ; = sel_rec_ptr
   $6EFE  addA   #$2            
   $6EFF  ldA.mem               
   $6F00  pushA                 
@@ -1596,7 +1596,7 @@ hire_dismiss_officer:   ; $6E51 (native trampoline; body +5)
   $6F11  ldA    #i16           
   $6F14  ret                   
   $6F15  push    f[A]          
-  $6F16  ldA.w  L              
+  $6F16  ldA.w  L                ; = sel_rec_ptr
   $6F19  addA   #$2            
   $6F1A  pushA                 
   $6F1B  hostcall                ; -> $439D
@@ -1636,12 +1636,12 @@ hire_dismiss_officer:   ; $6E51 (native trampoline; body +5)
   $6F5D  store   fA[B]         
   $6F5E  skipnz                
   $6F61  push   #$0            
-  $6F62  push.w L              
+  $6F62  push.w L                ; = sel_rec_ptr
   $6F65  hostcall                ; -> do_battle_anim
   $6F69  ldA    #i16           
   $6F6C  ret                   
   $6F6D  push   #$0            
-  $6F6E  push.w L              
+  $6F6E  push.w L                ; = sel_rec_ptr
   $6F71  hostcall                ; -> do_battle_anim
   $6F75  load    fA[B]         
   $6F76  ldA.b[p]              
@@ -1677,7 +1677,7 @@ hire_dismiss_officer:   ; $6E51 (native trampoline; body +5)
   $6FB8  ret                   
   $6FB9  push   #$0            
   $6FBA  push   #$1            
-  $6FBB  push.w L              
+  $6FBB  push.w L                ; = sel_rec_ptr
   $6FBE  hostcall                ; -> $537A
   $6FC2  store   fA[7]         
   $6FC3  skipnz                
@@ -1702,7 +1702,7 @@ develop_menu:   ; $6FD1 (native trampoline; body +5)
   $6FEE  push   #$F            
   $6FEF  ldA    #i16           
   $6FF2  ret                   
-  $6FF3  ldA.w  L              
+  $6FF3  ldA.w  L                ; = sel_rec_ptr
   $6FF6  addA   #$2            
   $6FF7  ldA.mem               
   $6FF8  ldC    #$A            
@@ -1715,7 +1715,7 @@ develop_menu:   ; $6FD1 (native trampoline; body +5)
   $7007  ret                   
   $7008  ldA    g8             
   $700A  skipnz                
-  $700D  ldA.w  L              
+  $700D  ldA.w  L                ; = sel_rec_ptr
   $7010  addA   #$9            
   $7011  ldA.b[p]              
   $7012  ldC    #i8            
@@ -1733,7 +1733,7 @@ develop_menu:   ; $6FD1 (native trampoline; body +5)
   $7030  ret                   
   $7031  call.n                  ; -> add_field_ratio
   $7034  jmp                   
-  $7037  ldA.w  L              
+  $7037  ldA.w  L                ; = sel_rec_ptr
   $703A  addA   #$A            
   $703B  ldA.b[p]              
   $703C  ldC    #i8            
@@ -1756,7 +1756,7 @@ develop_menu:   ; $6FD1 (native trampoline; body +5)
   $7064  ret                   
 
 check_develop_limit:   ; $7065 (native trampoline; body +5)
-  $706A  ldA.w  L              
+  $706A  ldA.w  L                ; = sel_rec_ptr
   $706D  addA   #$4            
   $706E  ldA.mem               
   $706F  ldC    #i8            
@@ -1767,7 +1767,7 @@ check_develop_limit:   ; $7065 (native trampoline; body +5)
   $7078  hostcall                ; -> show_prompt
   $707C  ldA    #i16           
   $707F  ret                   
-  $7080  ldA.w  L              
+  $7080  ldA.w  L                ; = sel_rec_ptr
   $7083  addA   #$8            
   $7084  ldA.b[p]              
   $7085  ldC    #i8            
@@ -1785,7 +1785,7 @@ check_develop_limit:   ; $7065 (native trampoline; body +5)
   $709E  add                   
   $709F  ldA.mem               
   $70A0  pushA                 
-  $70A1  ldA.w  L              
+  $70A1  ldA.w  L                ; = sel_rec_ptr
   $70A4  addA   #$4            
   $70A5  ldA.mem               
   $70A6  popC                  
@@ -1818,11 +1818,11 @@ transport_castle:   ; $70D8 (native trampoline; body +5)
   $70DD  ldA    #$0            
   $70DE  store   fA[5]         
   $70DF  store   fA[6]         
-  $70E0  ldA    #i16           
+  $70E0  ldA    #i16             ; = lord_table
   $70E3  store   fA[B]         
   $70E4  jmp                   
   $70E7  push    f[B]          
-  $70E8  push.w L              
+  $70E8  push.w L                ; = sel_rec_ptr
   $70EB  hostcall                ; -> check_castle_msg
   $70EF  brz                     ; -> $70E6
   $70F1  addA   #$0            
@@ -1865,7 +1865,7 @@ transport_castle:   ; $70D8 (native trampoline; body +5)
   $712E  addA   #$1            
   $712F  ldA    #i16           
   $7132  ret                   
-  $7133  ldA.w  L              
+  $7133  ldA.w  L                ; = sel_rec_ptr
   $7136  store   fA[B]         
   $7137  load    fA[4]         
   $7138  brz                     ; -> $717B
@@ -1883,12 +1883,12 @@ transport_castle:   ; $70D8 (native trampoline; body +5)
   $7155  ldA    #i16           
   $7158  ret                   
   $7159  load    fA[B]         
-  $715A  ldC.w  L              
+  $715A  ldC.w  L                ; = sel_rec_ptr
   $715D  ne                    
   $715E  brz                     ; -> $7197
   $7160  addA   #$1            
   $7161  push    f[B]          
-  $7162  push.w L              
+  $7162  push.w L                ; = sel_rec_ptr
   $7165  hostcall                ; -> check_castle_msg
   $7169  brz                     ; -> $71A2
   $716B  addA   #$1            
@@ -1897,12 +1897,12 @@ transport_castle:   ; $70D8 (native trampoline; body +5)
   $716F  addA   #$1            
   $7170  load    fA[B]         
   $7171  jmp                   
-  $7174  ldA.w  L              
+  $7174  ldA.w  L                ; = sel_rec_ptr
   $7177  store   fA[A]         
   $7178  load    fA[4]         
   $7179  brz                     ; -> $70FD
   $717B  addA   #$1            
-  $717C  ldA.w  L              
+  $717C  ldA.w  L                ; = sel_rec_ptr
   $717F  jmp                   
   $7182  load    fA[B]         
   $7183  store   fA[9]         
@@ -1984,14 +1984,14 @@ transport_castle:   ; $70D8 (native trampoline; body +5)
   $7208  ret                   
 
 market_precheck:   ; $7209 (native trampoline; body +5)
-  $720E  ldA.w  L              
+  $720E  ldA.w  L                ; = sel_rec_ptr
   $7211  addA   #$2            
   $7212  ldA.mem               
   $7213  ldC    #i16           
   $7216  eq                    
   $7217  brz                     ; -> $724A
   $7219  addA   #$2            
-  $721A  ldA.w  L              
+  $721A  ldA.w  L                ; = sel_rec_ptr
   $721D  addA   #$4            
   $721E  ldA.mem               
   $721F  ldC    #i16           
@@ -2026,20 +2026,20 @@ market_precheck:   ; $7209 (native trampoline; body +5)
   $7257  load    fA[8]         
   $7258  brz                     ; -> $72BC
   $725A  addA   #$2            
-  $725B  ldA.w  L              
+  $725B  ldA.w  L                ; = sel_rec_ptr
   $725E  addA   #$4            
   $725F  jmp                   
-  $7262  ldA.w  L              
+  $7262  ldA.w  L                ; = sel_rec_ptr
   $7265  addA   #$2            
   $7266  ldA.mem               
   $7267  store   fA[A]         
   $7268  load    fA[8]         
   $7269  brz                     ; -> $72DE
   $726B  addA   #$2            
-  $726C  ldA.w  L              
+  $726C  ldA.w  L                ; = sel_rec_ptr
   $726F  addA   #$2            
   $7270  jmp                   
-  $7273  ldA.w  L              
+  $7273  ldA.w  L                ; = sel_rec_ptr
   $7276  addA   #$4            
   $7277  ldA.mem               
   $7278  store   fA[9]         
@@ -2230,14 +2230,14 @@ load_game:   ; $7336 (native trampoline; body +5)
   $73D8  ldA.b[p]              
   $73D9  pushA                 
   $73DA  hostcall                ; -> rec_ptr_lord
-  $73DE  stA.w  L              
+  $73DE  stA.w  L                ; = sel_rec_ptr
   $73E1  call.n                  ; -> draw_main_screen
-  $73E4  push.w L              
+  $73E4  push.w L                ; = sel_rec_ptr
   $73E7  hostcall                ; -> draw_unit_panel
   $73EB  push   #$1            
   $73EC  hostcall                ; -> draw_map_units_a
   $73F0  push   #$0            
-  $73F1  push.w L              
+  $73F1  push.w L                ; = sel_rec_ptr
   $73F4  push   #$1            
   $73F5  hostcall                ; -> show_two_lords
   $73F9  push   #$1            
@@ -2347,7 +2347,7 @@ remove_officer_records:   ; $74C5 (native trampoline; body +5)
   $74D1  skipnz                
   $74D4  ldA    #i16           
   $74D7  ret                   
-  $74D8  ldA.w  L              
+  $74D8  ldA.w  L                ; = sel_rec_ptr
   $74DB  addA   #$E            
   $74DC  ldA.b[p]              
   $74DD  stA.b  L              
@@ -2363,7 +2363,7 @@ remove_officer_records:   ; $74C5 (native trampoline; body +5)
   $74F4  stA.b[pop]            
   $74F5  ldA    #$0            
   $74F6  stA    g8             
-  $74F8  ldA    #i16           
+  $74F8  ldA    #i16             ; = lord_table
   $74FB  store   fA[B]         
   $74FC  jmp                   
   $74FF  ldA.b  L              
@@ -2406,7 +2406,7 @@ remove_officer_records:   ; $74C5 (native trampoline; body +5)
   $7540  brz                     ; -> $758B
   $7542  addA   #$5            
   $7543  ldA    #$6            
-  $7544  stA.b  L              
+  $7544  stA.b  L                ; = game_state_flag
   $7547  ldA    #$E            
   $7548  ret                   
   $7549  call.n                  ; -> msg_music_stop
@@ -2550,7 +2550,7 @@ settings_menu_dispatch:   ; $7610 (native trampoline; body +5)
   $764C  brz                     ; -> $76A5
   $764E  addA   #$6            
   $764F  push   #$0            
-  $7650  push.w L              
+  $7650  push.w L                ; = sel_rec_ptr
   $7653  hostcall                ; -> do_battle_anim
   $7657  load    fA[A]         
   $7658  ldC    #i8            

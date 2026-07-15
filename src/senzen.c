@@ -258,7 +258,7 @@ word calc_battle_power() {
 
 word present_forces() {
     g_C7DC = $3;
-    g_C771 = $3;
+    game_state_flag = $3;
     g_C7DB = $0;
     fA_B = mem[g_C7E7];
     fA_A = mem[g_C7E5];
@@ -457,17 +457,17 @@ word deploy_units() {
     g_C7E9 = auto_deploy_units();
   L6B8E:
     g_C7E9 = validate_units();
-    g_C771 = $2;
+    game_state_flag = $2;
     return $2;
 }
 
 word find_attacking_lord() {
-    lord_name_out_b($C773, g?);
+    lord_name_out_b(active_lord_ids, g?);
     fA_A = $0;
   L6BA5:
     /* ldA.b[p] */
-    g_FFFB = (fA_A + $C773);
-    if (((fA_A + $C773) == $FF)) goto L6BDE;
+    g_FFFB = (fA_A + active_lord_ids);
+    if (((fA_A + active_lord_ids) == $FF)) goto L6BDE;
     rec_ptr_lord(g_FFFB);
     fA_B = g_FFFB;
     check_castle_msg(g?, mem[g_C7E5]);
@@ -544,9 +544,9 @@ word retreat_move_loop() {
     g_00F9 = $0;
   L6CCF:
     /* ldA.b[p] */
-    if (!((g_00F9 + $C773) == g_FFFD)) goto $6C85;  /* out-of-body */
+    if (!((g_00F9 + active_lord_ids) == g_FFFD)) goto $6C85;  /* out-of-body */
     msg_dispatch($C, g?, g_C884);
-    if (((g_00F9 + $C773) == g_FFFD)) goto L6CA7;
+    if (((g_00F9 + active_lord_ids) == g_FFFD)) goto L6CA7;
     g_C7DF = fA_B;
     goto L6CB3;
   L6CF1:
@@ -558,12 +558,12 @@ word finalize_retreat() {
     fA_1 = $0;
   L6CFB:
     /* ldA.b[p] */
-    if (((fA_1 + $C773) == $FF)) goto L6D44;
+    if (((fA_1 + active_lord_ids) == $FF)) goto L6D44;
     /* ldA.b[p] */
-    rec_ptr_lord((fA_1 + $C773));
-    fA_B = (fA_1 + $C773);
+    rec_ptr_lord((fA_1 + active_lord_ids));
+    fA_B = (fA_1 + active_lord_ids);
     msg_dispatch(g?, g_C884);
-    if ((fA_1 + $C773)) goto L6D3B;
+    if ((fA_1 + active_lord_ids)) goto L6D3B;
     if (!fA_A) goto L6D5B;
     check_castle_msg($D, g?, g_C884);
     if (fA_A) goto L6D5F;
@@ -601,14 +601,14 @@ word handle_retreat() {
   L6D8E:
     g_C7DB = $1;
     g_C7DC = $1;
-    g_C771 = $3;
+    game_state_flag = $3;
     return $3;
 }
 
 word set_outcome_flags() {
     g_C7DB = $1;
     g_C7DC = $2;
-    g_C771 = $3;
+    game_state_flag = $3;
     return $3;
 }
 
@@ -709,7 +709,7 @@ word battle_decision_menu() {
     menu_select($5, $19, $2);
     if ($1) goto L6FAC;
   L6FA7:
-    g_FF00 = $2;
+    battle_grid = $2;
     fA_9 = $0;
   L6FAC:
     if (fA_9) goto L6EF1;
@@ -764,18 +764,18 @@ word calc_battle_odds() {
     goto L7065;
   L7064:
   L7065:
-    g_FF00 = $0;
+    battle_grid = $0;
     return $0;
 }
 
 word battle_decision_loop() {
-    g_FF00 = $FF;
+    battle_grid = $FF;
     if (!g_C7E9) goto $6FFE;  /* out-of-body */
     cursor_move($2);
     (g_C7E9 + $0) = battle_decision_menu();
     goto L709F;
     (g_C7E9 + $0) = calc_battle_odds();
-    if (g_FF00) goto L709A;
+    if (battle_grid) goto L709A;
     if (g_C7EB) goto L709A;
     g_C7EB = chk_c028_c029();
     if (!g_C7EB) goto $7038;  /* out-of-body */
@@ -810,7 +810,7 @@ word prebattle_main() {
     check_side_present(g_C886);
     g_C7EB = mem[g_C7E7];
     name_output($4, (g_C7E5 + $9), $4E30);
-    lord_name_out_b($C773, g_C884);
+    lord_name_out_b(active_lord_ids, g_C884);
     mem[g_C886] = $0;
     /* ldA.b[p] */
     castle_field((g_C886 + $E));

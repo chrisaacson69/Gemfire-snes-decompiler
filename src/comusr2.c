@@ -49,7 +49,7 @@ word build_unit_buffer() {
     fA_8 = $0;
   L64B2:
     fA_9 = $0;
-    fA_B = $C0B1;
+    fA_B = officer_unit_table;
     goto L64E8;
   L64BA:
     /* ldA.b[p] */
@@ -283,7 +283,7 @@ word redistribute_forces() {
     g_FFE8 = (fA_D + $E);
     if (!g_00E0) goto L68E0;
     g_00E6 = $0;
-    fA_6 = $C0B1;
+    fA_6 = officer_unit_table;
     goto L68BC;
   L6877:
     /* ldA.b[p] */
@@ -309,7 +309,7 @@ word redistribute_forces() {
   L68BC:
     if ((g_00E6 >= $40)) goto L6877;
     g_00E6 = $0;
-    fA_9 = $C331;
+    fA_9 = lord_table;
     goto L6932;
     rec_update_bits($8, g?, g?);
     goto L68B1;
@@ -351,8 +351,8 @@ word redistribute_forces() {
 
 word assign_lord_field() {
     /* ldA.b[p] */
-    castle_field((g_FDA4 + $E));
-    fA_A = (g_FDA4 + $E);
+    castle_field((sel_rec_ptr + $E));
+    fA_A = (sel_rec_ptr + $E);
     /* switch2 */
     /* op_99 */
     /* op_FD */
@@ -454,7 +454,7 @@ word draw_officer_detail_b() {
 }
 
 word check_unit_prompt() {
-    rec_valid_chk(g_FDA4);
+    rec_valid_chk(sel_rec_ptr);
     if (arg) goto L6C20;
     show_prompt($7E9F);
     return $1;
@@ -475,8 +475,8 @@ word cmd_alliance() {
     if (!($FF == $FF)) goto L6C9D;
     return $FF;
     /* ldA.b[p] */
-    rec_ptr_c039($0, $C, (g_FDA4 + $E));
-    fA_B = (g_FDA4 + $E);
+    rec_ptr_c039($0, $C, (sel_rec_ptr + $E));
+    fA_B = (sel_rec_ptr + $E);
     if (fA_6) goto L6D76;
     /* ldA.b[p] */
     if (!((fA_B + $2) != $FF)) goto L6CDE;
@@ -484,15 +484,15 @@ word cmd_alliance() {
     rec_ptr_c039($2, $C, (fA_B + $2));
   L6C76:
     fA_9 = $0;
-    fA_8 = g_FDA4;
+    fA_8 = sel_rec_ptr;
   L6C7B:
     show_prompt(ally_with_which_family);
     select_lord(g?);
-    fA_8 = g_FDA4;
-    if (g_FDA4) goto L6C8F;
+    fA_8 = sel_rec_ptr;
+    if (sel_rec_ptr) goto L6C8F;
     return $FF;
   L6C8F:
-    msg_dispatch(g?, g_FDA4);
+    msg_dispatch(g?, sel_rec_ptr);
     if (!$FF) goto $6D14;  /* out-of-body */
     /* ldA.b[p] */
   L6C9D:
@@ -518,7 +518,7 @@ word cmd_alliance() {
     /* ldA.b[p] */
     rec_ptr_lord(((fA_A + 1) + $5));
     fA_8 = ((fA_A + 1) + $5);
-    show_two_lords(g?, g_FDA4, $1);
+    show_two_lords(g?, sel_rec_ptr, $1);
     if (!fA_9) goto L6D0F;
     rec_idx_c039($D, g?);
     province_name_ptr(fA_9);
@@ -564,7 +564,7 @@ word cmd_alliance() {
     rec_ptr_lord(((fA_A + 1) + $5));
     fA_8 = ((fA_A + 1) + $5);
   L6DA5:
-    show_two_lords(g?, g_FDA4, $1);
+    show_two_lords(g?, sel_rec_ptr, $1);
     /* ldA.b[p] */
     province_name_ptr((fA_B + $2));
     show_prompt_str((fA_B + $2), break_alliance_with_the_n_s__7FF9);
@@ -581,30 +581,30 @@ word cmd_alliance() {
 
 word cmd_negotiate() {
     /* ldA.b[p] */
-    rec_ptr_c039((g_FDA4 + $E));
-    fA_B = (g_FDA4 + $E);
+    rec_ptr_c039((sel_rec_ptr + $E));
+    fA_B = (sel_rec_ptr + $E);
     show_prompt(negotiate_what_n_defection_s);
     menu_select($B, $19, $2);
-    fA_4 = (g_FDA4 + $E);
-    if (!((g_FDA4 + $E) == $FF)) goto L6E21;
+    fA_4 = (sel_rec_ptr + $E);
+    if (!((sel_rec_ptr + $E) == $FF)) goto L6E21;
     return $FF;
     /* switch2 */
     fA_1 = fA_0;
     fA_F = fA_0;
     fA_8 = fA_0;
   L6E21:
-    fA_9 = g_FDA4;
+    fA_9 = sel_rec_ptr;
   L6E25:
-    show_two_lords($0, g_FDA4, $1);
+    show_two_lords($0, sel_rec_ptr, $1);
     show_prompt($F, $F, recruit_from_which_nterritor);
     select_lord($E, $E, g?);
-    fA_9 = g_FDA4;
-    if (g_FDA4) goto L6E42;
+    fA_9 = sel_rec_ptr;
+    if (sel_rec_ptr) goto L6E42;
     return $FF;
   L6E42:
-    check_castle_msg($0, g?, g_FDA4);
+    check_castle_msg($0, g?, sel_rec_ptr);
     if ($FF) goto L6E25;
-    show_two_lords(g?, g_FDA4, $1);
+    show_two_lords(g?, sel_rec_ptr, $1);
     rec_field_is_ff($2, g?);
     if ($FF) goto L6E66;
     rec_field_ne_ff(g?);
@@ -637,14 +637,14 @@ word cmd_negotiate() {
     show_prompt(recruit_whom);
     pick_unit_menu($1, g?);
     fA_8 = $0;
-    play_battle_anim(g?, g_FDA4);
+    play_battle_anim(g?, sel_rec_ptr);
     if (!fA_8) goto L6EF9;
     fA_8 = draw_map_c_wrap($E);
     draw_officer_detail_b(g?, g?);
     confirm_dialog(recruit_this_person_n);
     if (!fA_8) goto $6EE6;  /* out-of-body */
     fA_8 = draw_map_panel($E);
-    resolve_defection(g?, g_FDA4);
+    resolve_defection(g?, sel_rec_ptr);
     g_00EB = fA_8;
     if (!g_00EB) goto $6EFE;  /* out-of-body */
   L6EF9:
@@ -662,23 +662,23 @@ word cmd_negotiate() {
 }
 
 word cmd_sabotage() {
-    fA_A = g_FDA4;
+    fA_A = sel_rec_ptr;
     show_prompt(sabotage_which_territory);
     select_lord(g?);
-    fA_A = g_FDA4;
-    if (g_FDA4) goto L6FCA;
+    fA_A = sel_rec_ptr;
+    if (sel_rec_ptr) goto L6FCA;
     return $FF;
   L6FCA:
-    draw_officer_detail(g?, g_FDA4);
+    draw_officer_detail(g?, sel_rec_ptr);
     if (!$FF) goto $6F8A;  /* out-of-body */
-    show_two_lords(g?, g_FDA4, $1);
+    show_two_lords(g?, sel_rec_ptr, $1);
     confirm_dialog($F, g_63A6);
     if ($FF) goto L6FEC;
     return $FF;
   L6FEC:
     /* ldA.b[p] */
-    rec_ptr_c039((g_FDA4 + $E));
-    fA_B = (g_FDA4 + $E);
+    rec_ptr_c039((sel_rec_ptr + $E));
+    fA_B = (sel_rec_ptr + $E);
     /* ldA.b[p] */
     if (!((fA_B + $2) != $FF)) goto L700D;
     /* ldA.b[p] */
@@ -689,15 +689,15 @@ word cmd_sabotage() {
   L7011:
   L7012:
     fA_5 = $1;
-    rec_field_ne_ff(g_FDA4);
+    rec_field_ne_ff(sel_rec_ptr);
     fA_4 = $1;
     rec_field_ne_ff(g?);
     fA_3 = $1;
     if (!fA_4) goto $7056;  /* out-of-body */
     /* ldA.b[p] */
-    castle_field((g_FDA4 + $E));
+    castle_field((sel_rec_ptr + $E));
   L7036:
-    fA_9 = mem[g_FDA4];
+    fA_9 = mem[sel_rec_ptr];
     if (!fA_4) goto L7079;
   L7040:
     /* ldA.b[p] */
@@ -765,16 +765,16 @@ word cmd_sabotage() {
 }
 
 word resolve_annexation() {
-    lord_name_out_b($C773, g?);
+    lord_name_out_b(active_lord_ids, g?);
     fA_B = $0;
   L7146:
     /* ldA.b[p] */
-    if (((fA_B + $C773) == $FF)) goto L7178;
+    if (((fA_B + active_lord_ids) == $FF)) goto L7178;
     /* ldA.b[p] */
-    rec_idx_lord((fA_B + $C773), g?);
-    if (!((fA_B + $C773) == top)) goto $71D2;  /* out-of-body */
+    rec_idx_lord((fA_B + active_lord_ids), g?);
+    if (!((fA_B + active_lord_ids) == top)) goto $71D2;  /* out-of-body */
     msg_dispatch(g?, g?);
-    if (!(((fA_B + $C773) == top) + $1)) goto $71DB;  /* out-of-body */
+    if (!(((fA_B + active_lord_ids) == top) + $1)) goto $71DB;  /* out-of-body */
     return $1;
     fA_B = (fA_B + 1);
     if ((fA_B >= $8)) goto L7146;
@@ -783,24 +783,24 @@ word resolve_annexation() {
 }
 
 word cmd_plunder() {
-    notify_province_lords(g_FDA4);
+    notify_province_lords(sel_rec_ptr);
     if (arg) goto L7194;
     show_prompt($81A4);
     return $FF;
   L7194:
-    fA_B = g_FDA4;
+    fA_B = sel_rec_ptr;
     goto L71A2;
     show_prompt($81E0);
   L71A2:
     show_prompt(plunder_which_territory);
     select_lord(g?);
-    fA_B = g_FDA4;
-    if (g_FDA4) goto L71B6;
+    fA_B = sel_rec_ptr;
+    if (sel_rec_ptr) goto L71B6;
     return $FF;
   L71B6:
-    resolve_annexation(g?, g_FDA4);
+    resolve_annexation(g?, sel_rec_ptr);
     if (!$FF) goto $715B;  /* out-of-body */
-    show_two_lords(g?, g_FDA4, $1);
+    show_two_lords(g?, sel_rec_ptr, $1);
     confirm_dialog(g_63A6);
     if (($FF + $1)) goto L71D8;
     return $FF;
@@ -813,19 +813,19 @@ word cmd_plunder() {
     lord_slot_refresh((fA_B + $E));
     fA_3 = (fA_B + $E);
     /* ldA.b[p] */
-    castle_field((g_FDA4 + $E));
-    fA_A = (g_FDA4 + $E);
-    rec_field_ne_ff(g_FDA4);
-    if (!(g_FDA4 + $E)) goto $721C;  /* out-of-body */
+    castle_field((sel_rec_ptr + $E));
+    fA_A = (sel_rec_ptr + $E);
+    rec_field_ne_ff(sel_rec_ptr);
+    if (!(sel_rec_ptr + $E)) goto $721C;  /* out-of-body */
     /* ldA.b[p] */
-    castle_field((g_FDA4 + $E));
-    fA_9 = (g_FDA4 + $E);
+    castle_field((sel_rec_ptr + $E));
+    fA_9 = (sel_rec_ptr + $E);
   L720E:
     /* ldA.b[p] */
   L7214:
     /* ldA.b[p] */
     goto L7227;
-    fA_9 = mem[g_FDA4];
+    fA_9 = mem[sel_rec_ptr];
     /* ldA.b[p] */
     /* ldA.b[p] */
   L7227:
@@ -848,10 +848,10 @@ word cmd_plunder() {
     if (!(fC_6 + (fA_8 + $3))) goto L7214;
     show_status_msg(((fA_8 + $3) >> $1), $21);
     show_prompt_str(g?, g?, $820C);
-    stat_add_cap_w($3E7, g?, (g_FDA4 + $2));
-    stat_add_cap_w($3E7, g?, (g_FDA4 + $4));
+    stat_add_cap_w($3E7, g?, (sel_rec_ptr + $2));
+    stat_add_cap_w($3E7, g?, (sel_rec_ptr + $4));
     set_flag_51F6($3);
-    field_sub((g_FDA4 + $4), (fA_A + $9));
+    field_sub((sel_rec_ptr + $4), (fA_A + $9));
     sub_439D(g?, (fA_B + $2));
     sub_439D(g?, (fA_B + $4));
     goto L72D5;
@@ -907,7 +907,7 @@ word draw_view_panel_b() {
     g_FFFD = (fA_C + $E);
     g_00F9 = $0;
     g_00FB = $0;
-    fA_B = $C331;
+    fA_B = lord_table;
     goto L7392;
   L7375:
     /* ldA.b[p] */
@@ -931,7 +931,7 @@ word draw_view_panel_b() {
     g_00F9 = $0;
     g_00F7 = $3;
     g_00FB = $0;
-    fA_B = $C331;
+    fA_B = lord_table;
     goto L7499;
   L73F0:
     /* ldA.b[p] */
@@ -1049,7 +1049,7 @@ word view_land_data() {
     pick_unit_menu($1, g?);
     fA_7 = $0;
     if ($0) goto L75E8;
-    play_battle_anim(g?, g_FDA4);
+    play_battle_anim(g?, sel_rec_ptr);
     $0 = draw_map_panel();
     return $0;
   L75E8:
@@ -1078,7 +1078,7 @@ word view_units_map() {
     sub_5595(g?);
     fA_B = $0;
     if ($0) goto L7648;
-    play_battle_anim(g?, g_FDA4);
+    play_battle_anim(g?, sel_rec_ptr);
     $0 = draw_map_panel();
     return $0;
   L7648:
@@ -1088,19 +1088,19 @@ word view_units_map() {
 }
 
 word cmd_view() {
-    fA_B = g_FDA4;
-    fA_A = g_FDA4;
+    fA_B = sel_rec_ptr;
+    fA_A = sel_rec_ptr;
     show_prompt(view_which_territory);
     select_lord(g?);
-    fA_B = g_FDA4;
-    if (g_FDA4) goto L768A;
-    show_two_lords($0, g_FDA4, $1);
-    if (!(fA_A != g_FDA4)) goto $7604;  /* out-of-body */
-    draw_unit_panel(g_FDA4);
+    fA_B = sel_rec_ptr;
+    if (sel_rec_ptr) goto L768A;
+    show_two_lords($0, sel_rec_ptr, $1);
+    if (!(fA_A != sel_rec_ptr)) goto $7604;  /* out-of-body */
+    draw_unit_panel(sel_rec_ptr);
     return $FF;
   L768A:
-    if (!(fC_A != g_FDA4)) goto $762D;  /* out-of-body */
-    show_two_lords(g?, g_FDA4, $1);
+    if (!(fC_A != sel_rec_ptr)) goto $762D;  /* out-of-body */
+    show_two_lords(g?, sel_rec_ptr, $1);
     draw_unit_panel(g?);
     fA_A = fA_B;
   L76A0:
@@ -1128,7 +1128,7 @@ word cmd_view() {
   L76FE:
     show_prompt($836C);
   L7702:
-    show_two_lords(g?, g_FDA4, $1);
+    show_two_lords(g?, sel_rec_ptr, $1);
     goto L76A0;
     rec_field_is_ff(g?);
     if (((fC_E + $7) + $6)) goto L76FB;
@@ -1141,15 +1141,15 @@ word cmd_appoint_ruler() {
     if (!arg) goto L7787;
     return $FF;
     /* ldA.b[p] */
-    g_FFF1 = (g_FDA4 + $E);
+    g_FFF1 = (sel_rec_ptr + $E);
     castle_field(g_FFF1);
     fA_6 = g_FFF1;
     g_00E5 = $0;
     g_00EF = $0;
-    fA_9 = $C331;
+    fA_9 = lord_table;
     goto L778A;
   L7764:
-    if (!(fA_9 != g_FDA4)) goto $77E9;  /* out-of-body */
+    if (!(fA_9 != sel_rec_ptr)) goto $77E9;  /* out-of-body */
     /* ldA.b[p] */
     if (!((fA_9 + $E) == g_FFF1)) goto L77F5;
     g_00E5 = $1;
@@ -1164,9 +1164,9 @@ word cmd_appoint_ruler() {
     show_prompt($83B2);
     return $FF;
   L77A2:
-    fA_B = g_FDA4;
+    fA_B = sel_rec_ptr;
   L77A6:
-    show_two_lords($0, g_FDA4, $1);
+    show_two_lords($0, sel_rec_ptr, $1);
     fA_7 = $0;
     fA_8 = $0;
     show_prompt(which_territory);
@@ -1175,9 +1175,9 @@ word cmd_appoint_ruler() {
     if ($0) goto L77C6;
     return $FF;
   L77C6:
-    check_castle_msg(g?, g_FDA4);
+    check_castle_msg(g?, sel_rec_ptr);
     if (!$FF) goto $7776;  /* out-of-body */
-    if ((fA_B == g_FDA4)) goto L77A6;
+    if ((fA_B == sel_rec_ptr)) goto L77A6;
     draw_unit_panel(g?);
     fA_8 = mem[fA_B];
   L77E1:
@@ -1188,7 +1188,7 @@ word cmd_appoint_ruler() {
     g_00E9 = mem[fA_B];
     if (!(mem[fA_B] == $FF)) goto L780B;
   L7804:
-    draw_unit_panel($3, $0, g_FDA4);
+    draw_unit_panel($3, $0, sel_rec_ptr);
     goto L77A6;
   L780B:
     if (g_00E9) goto L782E;
@@ -1204,7 +1204,7 @@ word cmd_appoint_ruler() {
   L782E:
     if ((g_00E9 == $2)) goto L781A;
   L7835:
-    fA_A = g_FDA4;
+    fA_A = sel_rec_ptr;
     g_00E5 = $0;
     if (!(g_00E9 == $1)) goto $77D4;  /* out-of-body */
     fA_A = fA_B;
@@ -1213,7 +1213,7 @@ word cmd_appoint_ruler() {
     select_lord(g?);
     fA_A = fA_B;
     if (!fA_B) goto $77D8;  /* out-of-body */
-    check_castle_msg(g?, g_FDA4);
+    check_castle_msg(g?, sel_rec_ptr);
     if (!(fA_B + $8)) goto L78A4;
     if (!(fC_A != $1)) goto $78AA;  /* out-of-body */
   L7868:
@@ -1261,7 +1261,7 @@ word cmd_appoint_ruler() {
   L7915:
     lord_name_out(direct_rule, g?);
     show_prompt_str(direct_rule, $84A7);
-    draw_unit_panel(g_FDA4);
+    draw_unit_panel(sel_rec_ptr);
     if (!g_00E5) goto L78D4;
     sub_571A($0);
     return $8;
@@ -1276,15 +1276,15 @@ word cmd_entrust_territory() {
     if (!fA_B) goto $79B9;  /* out-of-body */
   L7960:
     g_FFFB = $2;
-    fA_A = g_FDA4;
+    fA_A = sel_rec_ptr;
   L7967:
     show_prompt($2, $0, which_territory_84F0);
     select_lord(g?);
-    fA_A = g_FDA4;
-    if (g_FDA4) goto L797B;
+    fA_A = sel_rec_ptr;
+    if (sel_rec_ptr) goto L797B;
     return $FF;
   L797B:
-    check_castle_msg(g?, g_FDA4);
+    check_castle_msg(g?, sel_rec_ptr);
     if (!$FF) goto $79EC;  /* out-of-body */
     rec_valid_chk(g?);
   L798B:
@@ -1297,13 +1297,13 @@ word cmd_entrust_territory() {
   L79A8:
   L79A9:
     mem[(fA_A + $F)] = ((fA_A + $F) | $2);
-    if (!(fA_A == g_FDA4)) goto L798B;
+    if (!(fA_A == sel_rec_ptr)) goto L798B;
     draw_cursor_sprite($10, $A, $B);
     goto L79DA;
     /* ldA.b[p] */
   L79C5:
     mem[(fA_A + $F)] = ((fA_A + $F) & $FD);
-    if (!(fA_A == g_FDA4)) goto L79A8;
+    if (!(fA_A == sel_rec_ptr)) goto L79A8;
     sys_vram_write_b($A, $B, $1);
   L79DA:
     if (!g_FFFB) goto L79C5;
@@ -1314,35 +1314,35 @@ word cmd_entrust_territory() {
 }
 
 word cmd_give_or_search() {
-    if (!(mem[(g_FDA4 + $2)] >= $5)) goto L7A50;
+    if (!(mem[(sel_rec_ptr + $2)] >= $5)) goto L7A50;
     show_prompt($862D);
     return $FF;
-    fA_B = g_FDA4;
+    fA_B = sel_rec_ptr;
     show_prompt(send_searcher_where);
     select_lord(g?);
-    fA_B = g_FDA4;
-    if (g_FDA4) goto L7A46;
+    fA_B = sel_rec_ptr;
+    if (sel_rec_ptr) goto L7A46;
     return $FF;
   L7A46:
-    draw_officer_detail(g?, g_FDA4);
+    draw_officer_detail(g?, sel_rec_ptr);
     if (!$FF) goto L7A82;
   L7A50:
-    show_two_lords(g?, g_FDA4, $1);
+    show_two_lords(g?, sel_rec_ptr, $1);
     confirm_dialog(that_will_cost_5_gold_nok);
     if (($FF + $A)) goto L7A68;
     return $FF;
   L7A68:
-    sub_439D($5, (g_FDA4 + $2));
-    (g_FDA4 + $2) = sub_56C6();
-    rec_field_ne_ff(g_FDA4);
-    if (!(g_FDA4 + $2)) goto $7A0A;  /* out-of-body */
+    sub_439D($5, (sel_rec_ptr + $2));
+    (sel_rec_ptr + $2) = sub_56C6();
+    rec_field_ne_ff(sel_rec_ptr);
+    if (!(sel_rec_ptr + $2)) goto $7A0A;  /* out-of-body */
   L7A82:
     /* ldA.b[p] */
-    castle_field((g_FDA4 + $E));
+    castle_field((sel_rec_ptr + $E));
   L7A90:
-    fA_A = mem[g_FDA4];
-    rec_field_ne_ff(g_FDA4);
-    if (!mem[g_FDA4]) goto $7A49;  /* out-of-body */
+    fA_A = mem[sel_rec_ptr];
+    rec_field_ne_ff(sel_rec_ptr);
+    if (!mem[sel_rec_ptr]) goto $7A49;  /* out-of-body */
   L7A9A:
     /* ldA.b[p] */
     /* ldA.b[p] */
@@ -1388,10 +1388,10 @@ word cmd_give_or_search() {
     /* swapAC */
     g_C031 = (g_C031 & $8572);
     /* ldA.b[p] */
-    build_unit_buffer($1A4, $F, (g_FDA4 + $E));
-    g_00E4 = (g_FDA4 + $E);
-    (g_FDA4 + $E) = pack_unit_stats($1, $1A, $1);
-    (g_FDA4 + $E) = start_battle($6, $20);
+    build_unit_buffer($1A4, $F, (sel_rec_ptr + $E));
+    g_00E4 = (sel_rec_ptr + $E);
+    (sel_rec_ptr + $E) = pack_unit_stats($1, $1A, $1);
+    (sel_rec_ptr + $E) = start_battle($6, $20);
     g_FDA2 = $0;
     if (!(g_00E4 <= $8)) goto $7B2F;  /* out-of-body */
     /* udivmod */
@@ -1411,7 +1411,7 @@ word cmd_give_or_search() {
     (fA_A + $5) = yea_nay_menu();
     if (!(fA_A + $5)) goto $7BCE;  /* out-of-body */
     ((fA_A + $5) + $B) = draw_map_panel();
-    play_battle_anim($0, g_FDA4);
+    play_battle_anim($0, sel_rec_ptr);
     /* switch */
     /* op_FF */
     (((((($E + $C) + $C) + $C) + $C) + $E) + $C) = draw_map_panel($1, $6, $B);

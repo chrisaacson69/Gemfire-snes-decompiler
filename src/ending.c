@@ -174,7 +174,7 @@ word render_text_with_names_b() {
     mem[g?] = $0;
     leaf_28AE(g_FFBB);
     fA_B = g_FFBB;
-    g_51F2 = (fC_B - $1);
+    cursor_x = (fC_B - $1);
     fA_A = g_FFBB;
     goto L89A4;
   L882B:
@@ -272,7 +272,7 @@ word render_text_with_names_b() {
 }
 
 word show_victory_message() {
-    c0b1_name_out(g_FF00);
+    c0b1_name_out(battle_grid);
     show_prompt_str(arg, the_victory_of_s_nfinally_en);
     arg = poll_cursor();
     arg = msg_music_stop();
@@ -291,7 +291,7 @@ word show_victory_detail() {
     fA_B = (fA_A + $C02A);
     draw_status_panel((fA_B + $40), $6, $2);
     format_print($0, mem[((fA_B << $C02A) + $977D)], $982E);
-    c0b1_name_out(g_FF00);
+    c0b1_name_out(battle_grid);
     show_prompt_str(mem[((fA_B << $C02A) + $977D)], the_victory_of_s_nfinally_en_9838);
     mem[((fA_B << $C02A) + $977D)] = poll_cursor();
     mem[((fA_B << $C02A) + $977D)] = msg_music_stop();
@@ -550,12 +550,12 @@ word play_narrative_scene() {
     color_math_fade($2, $1, $84);
     sys_vram_write_b($A, $1, $3);
     sys_color_math($E0, $0, $0);
-    draw_unit_status(g_FF00, $3, $1);
+    draw_unit_status(battle_grid, $3, $1);
     sys_ptr_setup_a($3, $1, $1);
     sys_vram_set_addr($1E, $1, $2);
     sys_vram_write_b($3, $1, $1);
     set_word_51F2($5, $7, $7);
-    c0b1_name_out($0, $6, g_FF00);
+    c0b1_name_out($0, $6, battle_grid);
     format_print($5, g_FFC2, $99FF);
     set_word_51F2($6, $A, $1);
     print_string($7E, g_FFC2, $9A08);
@@ -757,7 +757,7 @@ word play_ending_sequence() {
     fA_B = arg;
     /* ldA.b[p] */
     castle_field((fA_B + $E));
-    g_FF00 = (fA_B + $E);
+    battle_grid = (fA_B + $E);
     /* ldA.b[p] */
     lord_slot_refresh((fA_B + $E));
     if ((fA_B + $E)) goto L9685;
@@ -789,14 +789,14 @@ word prompt_play_again() {
     confirm_dialog(will_you_play_again_n);
     if (!arg) goto $96C2;  /* out-of-body */
     /* op_96 */
-    g_C771 = $6;
+    game_state_flag = $6;
     goto L9703;
     $6 = msg_music_stop();
     show_two_lords($0, $0, $0);
     $6 = show_titled_scene();
   L96F2:
     goto L96F2;
-    g_C771 = $0;
+    game_state_flag = $0;
     $0 = classify_c007($1);
     show_msg_465c(($0 + $2));
   L9703:
