@@ -1,0 +1,568 @@
+SnesWorkRam:2003:entry:root | module entry trampoline; body = call >main / ret [high]
+SnesWorkRam:200C:gfx_config_bg:root | load two BG gfx configs ($368E/$378E) via sys $1A/$1D into $4510 [med]
+SnesWorkRam:2050:build_hdma_tbl:root | fill $FEFE param table (scroll/HDMA row values) then sys [med]
+SnesWorkRam:20C2:load_bdata_bgmap:root | load 'bdata' + 'bg_map' resources (sys $18) -> $450E/$4510 [high] | rot3k2 twin $2381 (load_cbmdata)
+SnesWorkRam:20E0:tile_fill_loop:root | repeated sys $15 draw over a range [med]
+SnesWorkRam:2116:clear_two_regions:root | two >tile_fill_loop over two regions [med]
+SnesWorkRam:2130:setup_oam_sprites:root | init OAM sprite table (sys $1B x N with $FDxx/$FCxx coords) + clear + sys $30/$17/$11 [med]
+SnesWorkRam:2205:root_init:root | module init: >build_hdma_tbl + screen on + >load_bdata_bgmap + >setup_oam_sprites [high]
+SnesWorkRam:221A:chk_c028_c029:root | predicate on globals $C028/$C029 vs $FF -> 0/1 [med] [body $221F]
+SnesWorkRam:2239:lord_slot_refresh:root | if lord slot $C028/$C029 present, screen off/sound/on/wait refresh [med]
+SnesWorkRam:2266:find_officer:root | scan the $C028 record list for a matching officer id [med]
+SnesWorkRam:228B:load_check:root | load via >call_overlay, gate on $C771 [med]
+SnesWorkRam:22AA:screen_flip:root | screen off (sys $22) / sound $41 / screen on $23 / wait $10 [high]
+SnesWorkRam:22CD:main:root | root main/boot: >root_init >screen_flip >call_overlay >gfx_config_bg >load_scene_gfx ... top turn loop [high]
+SnesWorkRam:22F4:show_record_text:root | display a record's text via sys $24 [med]
+SnesWorkRam:2317:print_field:root | print one field via sys $24 [med] | rot3k2 twin $23F6
+SnesWorkRam:232B:parse_num:root | parse ASCII digits ($30-$39) to a number (mul16 accumulate) [med]
+SnesWorkRam:2391:shift_bytes:root | byte shift/rotate loop over a buffer [low] [body $2396] | rot3k2 twin $240A (byte-identical)
+SnesWorkRam:23A8:parse_num_b:root | parse-number variant (loop over field) [low]
+SnesWorkRam:23CA:scan_bytes:root | scan/compare loop over a buffer [low] [body $23CF]
+SnesWorkRam:23E0:clamp_idx_0B:root | clamp $61/$7A against the g[$0B] bound [med] [body $23E5] | rot3k2 twin $2459 (identical; rot3k2 mislabeled 'calc32')
+SnesWorkRam:2405:min_u:root | unsigned min/clamp of two values [med] [body $240A]
+SnesWorkRam:2416:stat_add_cap:root | add then unsigned-cap a byte stat (>min_u) [med]
+SnesWorkRam:2427:stat_add_cap_w:root | add then cap a word stat (>min_u) [med]
+SnesWorkRam:2439:field_add_cap:root | add to record field [$0F/$0D] capped (>min_u) [med]
+SnesWorkRam:2452:field_sub:root | subtract from record field [$0D] (>min_u clamp) [med]
+SnesWorkRam:246A:calc_stat_capped:root | stat calc: >stat_add_cap + >min_u (cap via $44BC) [med]
+SnesWorkRam:2493:calc_power_cap:root | 32-bit weighted sum (>calc32_weighted-like) capped at $64 [med] | rot3k2 twin $247E
+SnesWorkRam:24DD:calc32_weighted:root | 32-bit weighted sum a*b + c*d (mul32/add32) [med] [body $24E2]
+SnesWorkRam:2521:set_flag_51F6:root | conditional set of $51F6 (bounds-checked) [med] [body $2526]
+SnesWorkRam:2537:check_flag_ge:root | >set_flag_51F6 then ge.u test [low]
+SnesWorkRam:2545:set_word_51F2:root | store two words to $51F2 / $51F4 [med] [body $254A]
+SnesWorkRam:2553:set_byte_51F6:root | $51F6 = a & const [med] [body $2558]
+SnesWorkRam:255F:set_word_4516:root | $4516 = a & $7F [med] [body $2564]
+SnesWorkRam:256C:set_cursor_bounds:root | clamp+store cursor bounds $4512/$4514/$4516 ($7F cap), sys $10 wait [med]
+SnesWorkRam:2597:query_a:root | paired syscall query (tentative) [low]
+SnesWorkRam:25B2:check_query_ne:root | >query_a then ne test [low]
+SnesWorkRam:25BD:cursor_move:root | cursor move: >check_query_ne + $C02E*$18 calc + wait [low]
+SnesWorkRam:25F8:print_string:root | text/print engine (270 insns): render a string with a 12-way control-code switch (color/pos/newline), VRAM via sys $17, cursor $51F2/$51F4 [high]
+SnesWorkRam:288C:tbl_lookup_d0:root | table index -> value + $D0 offset [low] [body $2891]
+SnesWorkRam:28AE:leaf_28AE:root | TENTATIVE: body starts push $32/op_FC (dead) -> may be a spurious trampoline match [low] [body $28B3]
+SnesWorkRam:2939:minmax32:root | 32-bit compare/accumulate (lt.s32 + add32) [med]
+SnesWorkRam:298F:expand_ctrl_string:root | copy/expand a string handling $80-$FC control bytes into $FFFF buffer [med]
+SnesWorkRam:2B78:format_print:root | build a formatted string (>expand_ctrl_string) for print_string [med]
+SnesWorkRam:2B8B:flag_or:root | OR of two syscall-returned flags [low]
+SnesWorkRam:2BA0:cursor_blink:root | blink loop on $51FC/$51FE (>flag_or, sys $10 wait) [med]
+SnesWorkRam:2BDC:poll_cursor:root | cursor/input poll loop ($3003 coords, >query_a, sys $10 wait) [med]
+SnesWorkRam:2C17:fill_ascii_zero:root | write '0' ($30) fill chars (numeric pad) [med] [body $2C1C]
+SnesWorkRam:2C37:num_to_string:root | format a number to display via 32-bit math (mul32/smul32) + >fill_ascii_zero + sys $3A [med]
+SnesWorkRam:2C91:num_to_string_b:root | num_to_string variant (shares the 32-bit format body) [low]
+SnesWorkRam:2FAF:prompt_range:root | print '%s(%d-%d)?' range prompt (>num_to_string_b) [med]
+SnesWorkRam:2FC5:menu_select:root | cursor menu selection ($5202/$5204/$5206 coords, >check_query_ne) [high]
+SnesWorkRam:310E:menu_select_wrap:root | wrapper -> >menu_select [low]
+SnesWorkRam:311F:yea_nay_menu:root | Yea/Nay menu (>print_string 'yea_nay' + >menu_select) [high]
+SnesWorkRam:3143:confirm_dialog:root | >show_prompt + >yea_nay_menu [med]
+SnesWorkRam:3151:select_lord:root | lord-portrait cursor select (>lord_altname_ptr + >cursor_blink) [med]
+SnesWorkRam:328B:syscall_bridge:root | the bytecode->syscall gateway (JSL $8003); idiom: push <id> [params] call.n here [high]
+SnesWorkRam:3297:draw_two:root | two draw syscall sequences [low]
+SnesWorkRam:32B3:draw_obj:root | draw an object: config ($4510,sys $1A) + sys $1C [med]
+SnesWorkRam:32D8:draw_obj_decomp:root | draw object with decompress (sys $4C) [med]
+SnesWorkRam:3305:anim_step:root | animation step: sys $13, decrement $0B/$0D counters [low]
+SnesWorkRam:3330:draw_window:root | draw a window/frame (sys $1A + sys $1E) [med]
+SnesWorkRam:3357:draw_status_panel:root | draw status panel (tile *$3C0 + sys $1E/$1F + >draw_window) [med]
+SnesWorkRam:33A9:draw_map_cell:root | draw a map cell (tile calc *$3C0 + sys $1E/$1F) [med]
+SnesWorkRam:33EC:draw_unit_status:root | >rec_idx_c0b1 -> >draw_status_panel [med]
+SnesWorkRam:33FF:draw_prompt_box:root | draw a prompt box + >print_string ($451C) [med]
+SnesWorkRam:3419:show_prompt:root | >draw_prompt_box + >print_string [med]
+SnesWorkRam:3427:show_prompt_str:root | >draw_prompt_box + >expand_ctrl_string [med]
+SnesWorkRam:343D:classify_c007:root | udivmod $C007 -> switch to a category code [med] [body $3442]
+SnesWorkRam:3460:show_date:root | print the date using the month-abbrev table ($C007 + eaef... table) [high]
+SnesWorkRam:347C:show_lord_info:root | >lord_altname_ptr fields $13/$14 + >rec_field_is_ff -> draw lord info ($4588) [med]
+SnesWorkRam:34CE:list_lords:root | loop over lord table $C331 (stride $24) calling >show_lord_info [high]
+SnesWorkRam:3503:draw_status_bar:root | >show_date + >list_lords [med]
+SnesWorkRam:350F:load_scene_gfx:root | decompress+load many sprite sheets (sys $4C x N; ROM $BE42.. addrs) [high]
+SnesWorkRam:3602:draw_main_screen:root | compose the main map/status screen (6x >draw_window + >draw_status_bar) [high]
+SnesWorkRam:365B:draw_panel_a:root | >draw_window at tile *$180 ($0098/$0394) [med]
+SnesWorkRam:3682:draw_province_info:root | province info panel (>province_name_ptr, >lord_name_out, >rec_idx_lord) [high]
+SnesWorkRam:36DC:show_ruler_title:root | show ruler title 'prince'/'princess' with >count_by_type [med]
+SnesWorkRam:370D:draw_two_wrap:root | wrapper around >draw_two [low]
+SnesWorkRam:371B:draw_cursor_sprite:root | draw a cursor sprite ($8D60) + >draw_window [med]
+SnesWorkRam:375F:draw_unit_panel:root | unit/lord list panel (>draw_unit_status, >c0b1_name_out, 'lord'/'lady') [high]
+SnesWorkRam:3886:draw_scaled:root | draw scaled sprite (shifts + sys $1F) [low]
+SnesWorkRam:38CA:load_draw_gfx_a:root | decompress $BAC1 (sys $4C) then >draw_window [med]
+SnesWorkRam:3919:draw_panel_b:root | >draw_window at tile *$280 ($03C8/$143C) [med]
+SnesWorkRam:3941:draw_icon:root | draw icon from table $4627 (gfx $AE80) + >draw_window [med]
+SnesWorkRam:396F:show_two_lords:root | >show_lord_info x2 ($4518/$451A) + name output + sys $37 sprites [med]
+SnesWorkRam:3AE8:draw_battlefield:root | draw battle field ($2000 tilemap, sys $26/$30) [med]
+SnesWorkRam:3B3D:draw_battle_screen:root | compose battle screen: >draw_window x2 + >draw_battlefield + syscalls [med]
+SnesWorkRam:3B86:load_event_gfx:root | load event gfx from $C93A/$C9EE/$CAA2 (sys $10) [med]
+SnesWorkRam:3BC6:start_battle_screen:root | >load_event_gfx + >draw_battle_screen [high]
+SnesWorkRam:3BD4:battle_anim_seq:root | >anim_step + syscalls + >load_event_gfx (battle animation sequence) [med]
+SnesWorkRam:3C04:draw_map_units_a:root | draw map unit markers ($C93A/$D83A tables, stride $34) [med]
+SnesWorkRam:3C30:draw_map_units_b:root | draw map units (variant of draw_map_units_a) [low]
+SnesWorkRam:3C78:draw_map_units_c:root | draw map units (variant) [low]
+SnesWorkRam:3CC9:draw_map_c_wrap:root | wrapper -> >draw_map_units_c [low]
+SnesWorkRam:3CD4:draw_map_panel:root | >draw_window ($0BF0) + >draw_map_units_c [med]
+SnesWorkRam:3CEC:load_draw_map_gfx:root | decompress $B680 (sys $4C) + >draw_window [med]
+SnesWorkRam:3D1A:draw_map_layers:root | draw map layers ($01C0 stride: $D83A/$D0BA/$C93A) [med]
+SnesWorkRam:3D82:draw_layers_wrap_a:root | wrapper -> >draw_map_layers [low]
+SnesWorkRam:3D8D:draw_layers_wrap_b:root | wrapper -> >draw_map_layers [low]
+SnesWorkRam:3D98:rec_ptr_lord:root | record ptr: $C331 + g[$0B]*$24 (stride 36) -- table $C331 [high] [body $3D9D] | rot3k2 twin $281C = rec_ptr_provinces stride 25 (mine stride 36 = distinct table)
+SnesWorkRam:3DA8:rec_idx_lord:root | inverse of rec_ptr_lord: (ptr-$C331)/$24 -> index [high] [body $3DAD] | rot3k2 twin $2800 (identical; rot3k2 mislabeled 'rec_ptr')
+SnesWorkRam:3DB6:deref_ptr:root | load word at [ptr] (dereference); 3 insns [high] [body $3DBB]
+SnesWorkRam:3DBE:calc_c_loop:root | udivmod + masked accumulate loop (tentative) [low] [body $3DC3]
+SnesWorkRam:3DED:lord_altname_ptr:root | rec_idx_lord -> alt-name table (base 'dunmoor', stride $15) [high]
+SnesWorkRam:3DFF:lord_name_out:root | >lord_altname_ptr -> name output via $4372 ($5209) [med]
+SnesWorkRam:3E16:lord_name_out_b:root | >lord_altname_ptr -> name output via $4372 [med]
+SnesWorkRam:3E29:rec_ptr_c0b1:root | record ptr: $C0B1 + g[$0B]*stride [high] [body $3E2E]
+SnesWorkRam:3E38:rec_idx_c0b1:root | inverse of rec_ptr_c0b1: (ptr-$C0B1)/stride [high] [body $3E3D]
+SnesWorkRam:3E45:rec_iter_c0b1:root | iterate/advance over $C0B1 records (tentative) [low] [body $3E4A]
+SnesWorkRam:3E5C:c0b1_name_ptr:root | rec_idx_c0b1 -> name table (base 'ander') [high]
+SnesWorkRam:3E6D:c0b1_name_out:root | >c0b1_name_ptr -> name output via $4372 ($5218) [med]
+SnesWorkRam:3E84:c0b1_name_out_b:root | >c0b1_name_ptr -> name output via $4372 (+$C006) [med]
+SnesWorkRam:3E9F:rec_ptr_unit:root | record ptr: unit/monster table (base at 'ogre' string) + g[$0B]*$12 (stride 18) [high] [body $3EA4]
+SnesWorkRam:3EAF:unit_field_get:root | rec_ptr_unit field via helper $4372 (param $5227) [med]
+SnesWorkRam:3EC8:unit_field_set:root | rec_ptr_unit set field ($FFFF) via $4372 [med]
+SnesWorkRam:3EE4:unit_field_get2:root | rec_ptr_unit get field ($FFFE) via $4372 [med]
+SnesWorkRam:3EFE:unit_field_get3:root | rec_ptr_unit get field ($FFFF) via $4372 [med]
+SnesWorkRam:3F1A:unit_class:root | classify unit stat (bounds $14/$16 checks) [med]
+SnesWorkRam:3F4D:rec_idx_c039:root | inverse of rec_ptr_c039: (ptr-$C039)>>n -> index [high] [body $3F52]
+SnesWorkRam:3F5A:rec_ptr_c039:root | record ptr: $C039 + g[$0B]*4 (stride 4) [high] [body $3F5F]
+SnesWorkRam:3F69:castle_field:root | rec_ptr_c039 + rec_ptr_c0b1 (castle/province field) [low]
+SnesWorkRam:3F80:c0b1_field_get:root | rec_ptr_c0b1 field read [med]
+SnesWorkRam:3F92:province_name_ptr:root | rec_ptr_c039 -> name table (base 'lankshire') via $4372 [high]
+SnesWorkRam:3FB5:set_rec_bits:root | record bit-field: clear (AND $F0) then set (OR field $0D) [med] [body $3FBA]
+SnesWorkRam:3FCF:rec_field_get:root | read a record field via the $0D descriptor [med] [body $3FD4]
+SnesWorkRam:3FE7:rec_update_bits:root | >set_rec_bits record update loop [med]
+SnesWorkRam:4018:rec_pair_get:root | read two record fields into a pair [med] [body $401D]
+SnesWorkRam:4037:is_special_unit:root | rec_idx_c0b1 in {$22,$23,$3D,$3E} -> 0/1 [med]
+SnesWorkRam:406E:counter_switch:root | increment one of several $FFFF-based counters via switch [med] [body $4073]
+SnesWorkRam:40A6:count_by_type:root | >counter_switch tally over c0b1 records [low]
+SnesWorkRam:40C6:build_unit_label:root | >counter_switch + >is_special_unit + >c0b1_name_out + >parse_num_b (unit list line) [med]
+SnesWorkRam:4111:rec_field_is_ff:root | record byte == $FF ? (empty-slot test) -> 0/1 [med] [body $4116]
+SnesWorkRam:412B:rec_field_ne_ff:root | record byte != $FF ? -> 0/1 [med] [body $4130]
+SnesWorkRam:4145:check_castle_msg:root | province/castle validity + >msg_dispatch + >rec_ptr_c039 checks [low]
+SnesWorkRam:4166:msg_dispatch:root | conditional message display (sys $3F/$3D/$3C/$41 + tables) [med]
+SnesWorkRam:4187:rec_valid_chk:root | combines rec_field_ne_ff with a field/bit check -> validity [med] [body $418C]
+SnesWorkRam:41A1:check_castle_msg_b:root | check_castle_msg variant [low]
+SnesWorkRam:41DD:msg_music_stop:root | sys $3D (music stop) message [high]
+SnesWorkRam:41E9:msg_play_sfx:root | sys $3F (sfx) message [high]
+SnesWorkRam:41F6:show_status_msg:root | show status message (checks $C02F, table $4670) [med]
+SnesWorkRam:4216:show_msg_465c:root | show message from table $465C [med]
+SnesWorkRam:4241:show_msg_4696:root | show message from table $4696 [med]
+SnesWorkRam:4276:show_msg_465c_b:root | show message ($465C) variant [low]
+SnesWorkRam:4299:yes_no_prompt:root | >check_query_ne + >show_msg_465c_b + sys $3D (Yea/Nay confirm) [med]
+SnesWorkRam:42CA:load_module_file:root | load a module/file via sys $18; 'can_t_open_s' on failure; sys $1B/$19 [high]
+SnesWorkRam:4303:call_overlay:root | overlay dispatcher: index $5102 table, >load_module_file, indirect-call the module [high]
+SnesWorkRam:4372:name_output:root | output/copy a name string from a record name-pointer (used by all *_name_out) [med]
+SnesWorkRam:44EA:bdata:root | bdata
+SnesWorkRam:44F0:bg_map:root | bg_map
+SnesWorkRam:44F8:s_d_d:root | %s(%d-%d)? 
+SnesWorkRam:4504:yea_nay:root |  Yea  Nay
+SnesWorkRam:4524:eaefekepeueze_edeienesejan:root | <EAEFEKEPEUEZE_EdEiEnEsEJan 
+SnesWorkRam:4541:feb:root | Feb 
+SnesWorkRam:4546:mar:root | Mar 
+SnesWorkRam:454B:apr:root | Apr 
+SnesWorkRam:4550:may:root | May 
+SnesWorkRam:4555:june:root | June
+SnesWorkRam:455A:july:root | July
+SnesWorkRam:455F:aug:root | Aug 
+SnesWorkRam:4564:sept:root | Sept
+SnesWorkRam:4569:oct:root | Oct 
+SnesWorkRam:456E:nov:root | Nov 
+SnesWorkRam:4573:dec:root | Dec 
+SnesWorkRam:4579:2year_3d_s:root | =!2Year %-3d%s
+SnesWorkRam:458B:vacant:root | =!&(Vacant)
+SnesWorkRam:4598:s:root | =!&%s
+SnesWorkRam:459F:d_s:root | =#&%d:%s
+SnesWorkRam:45A9:king:root | =&(King
+SnesWorkRam:45B2:s_45B2:root | =&'%s
+SnesWorkRam:45B8:princess:root | Princess
+SnesWorkRam:45C1:prince:root |  Prince
+SnesWorkRam:45CA:s_45CA:root | =((%s
+SnesWorkRam:45D1:s_45D1:root | =&(%s
+SnesWorkRam:45D7:lady:root | Lady
+SnesWorkRam:45DC:lord:root | Lord
+SnesWorkRam:45E2:s_45E2:root | =((%s
+SnesWorkRam:45EB:3d:root | =,%%%3d
+SnesWorkRam:45F6:3d_45F6:root | =.%%%3d
+SnesWorkRam:4601:0_3d:root | =0%%%3d
+SnesWorkRam:460C:3d_460C:root | =,,%3d
+SnesWorkRam:4616:3d_4616:root | =.,%3d
+SnesWorkRam:4620:0_3d_4620:root | =0,%3d
+SnesWorkRam:462C:f_fdfifjfkftfyf:root | <F=FDFIFJFKFTFYF
+SnesWorkRam:463D:prince_463D:root | Prince
+SnesWorkRam:4644:lord_4644:root | Lord
+SnesWorkRam:464B:princess_464B:root | Princess
+SnesWorkRam:4654:lady_4654:root | Lady
+SnesWorkRam:469C:ander:root | Ander
+SnesWorkRam:46AA:colin:root | Colin
+SnesWorkRam:46B8:loryn:root | Loryn
+SnesWorkRam:46C6:bryan:root | Bryan
+SnesWorkRam:46D4:erin:root | Erin
+SnesWorkRam:46E2:hubert:root | Hubert
+SnesWorkRam:46EF:geoff:root | !Geoff
+SnesWorkRam:46FD:roland:root | !Roland
+SnesWorkRam:470C:terian:root | Terian
+SnesWorkRam:471A:seth:root | Seth
+SnesWorkRam:4728:erik:root | Erik
+SnesWorkRam:4735:regis:root | !Regis
+SnesWorkRam:4743:oswald:root | !Oswald
+SnesWorkRam:4751:griff:root |  Griff
+SnesWorkRam:475F:adryl:root | !Adryl
+SnesWorkRam:476D:3eadric:root | 3Eadric
+SnesWorkRam:477C:karl:root | Karl
+SnesWorkRam:4789:carlyle:root | !Carlyle
+SnesWorkRam:4797:0erven:root | 0Erven
+SnesWorkRam:47A5:pender:root |  Pender
+SnesWorkRam:47B4:geolug:root | Geolug
+SnesWorkRam:47C2:owen:root | Owen
+SnesWorkRam:47CF:1leander:root | 1Leander
+SnesWorkRam:47DD:1elgis:root | 1Elgis
+SnesWorkRam:47EB:jerras:root
+SnesWorkRam:47F9:2garth:root | 2Garth
+SnesWorkRam:4807:kelvin:root
+SnesWorkRam:4815:2lars:root | 2Lars
+SnesWorkRam:4823:1alain:root | 1Alain
+SnesWorkRam:4831:3eselred:root | 3Eselred
+SnesWorkRam:4840:wolfen:root | Wolfen
+SnesWorkRam:484D:elford:root | !Elford
+SnesWorkRam:485B:alex:root |  Alex
+SnesWorkRam:486A:gerard:root | Gerard
+SnesWorkRam:4877:1karla:root | 1Karla
+SnesWorkRam:4886:anise:root | Anise
+SnesWorkRam:4894:shabard:root | Shabard
+SnesWorkRam:48A1:sven:root |  Sven
+SnesWorkRam:48AF:fuster:root | #Fuster
+SnesWorkRam:48BD:2anselm:root | 2Anselm
+SnesWorkRam:48CB:galford:root |  Galford
+SnesWorkRam:48D9:cairn:root | #Cairn
+SnesWorkRam:48E7:2esok:root | 2Esok
+SnesWorkRam:48F5:eustace:root
+SnesWorkRam:4903:aiden:root | !Aiden
+SnesWorkRam:4911:3veen:root | 3Veen
+SnesWorkRam:491F:1lenne:root | 1Lenne
+SnesWorkRam:492D:2aigle:root | 2Aigle
+SnesWorkRam:493B:raith:root | !Raith
+SnesWorkRam:494A:walther:root | Walther
+SnesWorkRam:4957:2elias:root | 2Elias
+SnesWorkRam:4965:1nicolay:root | 1Nicolay
+SnesWorkRam:4973:2bradley:root | 2Bradley
+SnesWorkRam:4981:3sarthe:root | 3Sarthe
+SnesWorkRam:498F:1randal:root | 1Randal
+SnesWorkRam:499D:2melgan:root | 2Melgan
+SnesWorkRam:49AB:francis:root | !Francis
+SnesWorkRam:49B9:2seagal:root | 2Seagal
+SnesWorkRam:49C7:2andrew:root | 2Andrew
+SnesWorkRam:49D5:2kneulf:root | 2Kneulf
+SnesWorkRam:49E3:1arkin:root | 1Arkin
+SnesWorkRam:49F1:3keyla:root | 3Keyla
+SnesWorkRam:4A00:gweyn:root | Gweyn
+SnesWorkRam:4A0E:geran:root | Geran
+SnesWorkRam:4A1C:dunmoor:root | Dunmoor
+SnesWorkRam:4A31:carveti:root | Carveti
+SnesWorkRam:4A46:cobrige:root | Cobrige
+SnesWorkRam:4A5B:banshea:root | Banshea
+SnesWorkRam:4A70:petaria:root | Petaria
+SnesWorkRam:4A85:hyland:root | Hyland
+SnesWorkRam:4A9A:norwood:root | Norwood
+SnesWorkRam:4AAF:lisle:root | Lisle
+SnesWorkRam:4AC4:erewood:root | Erewood
+SnesWorkRam:4AD9:rodale:root | Rodale
+SnesWorkRam:4AEE:hermet:root | Hermet
+SnesWorkRam:4B03:ostlan:root | Ostlan
+SnesWorkRam:4B18:powice:root | Powice
+SnesWorkRam:4B2D:cardyf:root | Cardyf
+SnesWorkRam:4B42:eljing:root | Eljing
+SnesWorkRam:4B57:centra:root | Centra
+SnesWorkRam:4B6B:nculver:root | \nCulver
+SnesWorkRam:4B80:nlindum:root | \nLindum
+SnesWorkRam:4B96:caster:root | Caster
+SnesWorkRam:4BAB:anglia:root | Anglia
+SnesWorkRam:4BC0:oldlyn:root | Oldlyn
+SnesWorkRam:4BD5:londre:root | Londre
+SnesWorkRam:4BEA:attley:root | Attley
+SnesWorkRam:4BFF:linden:root | Linden
+SnesWorkRam:4C14:ashlan:root | Ashlan
+SnesWorkRam:4C29:penzan:root | Penzan
+SnesWorkRam:4C3E:belgam:root | Belgam
+SnesWorkRam:4C53:celsea:root | Celsea
+SnesWorkRam:4C68:cambry:root | Cambry
+SnesWorkRam:4C7D:farlan:root | Farlan
+SnesWorkRam:4C92:ogre:root | Ogre
+SnesWorkRam:4CA4:orks:root | Orks
+SnesWorkRam:4CB6:olog_hais:root | Olog-hais
+SnesWorkRam:4CC8:gargoyles:root | Gargoyles
+SnesWorkRam:4CDA:lizards:root | Lizards
+SnesWorkRam:4CEC:skeletons:root | Skeletons
+SnesWorkRam:4CFE:bugbear:root | Bugbear
+SnesWorkRam:4D10:fachan:root | Fachan
+SnesWorkRam:4D22:wyvern:root | Wyvern
+SnesWorkRam:4D34:gunners:root | Gunners
+SnesWorkRam:4D46:shooters:root | Shooters
+SnesWorkRam:4D58:spearmen:root | Spearmen
+SnesWorkRam:4D6A:pikemen:root | Pikemen
+SnesWorkRam:4D7C:lancers:root | Lancers
+SnesWorkRam:4D8E:warriors:root | Warriors
+SnesWorkRam:4DA0:pluvius:root | Pluvius
+SnesWorkRam:4DB0:n_nzendor:root | \n\nZendor
+SnesWorkRam:4DC3:nskulryk:root | \nSkulryk
+SnesWorkRam:4DD5:nempyron:root | \nEmpyron
+SnesWorkRam:4DE7:nscylla:root | \nScylla
+SnesWorkRam:4DF9:nchylla:root | \nChylla
+SnesWorkRam:4E0B:npastha:root | \nPastha
+SnesWorkRam:4E1E:dragon:root | Dragon
+SnesWorkRam:4E34:lankshire:root | Lankshire
+SnesWorkRam:4E3F:blanche:root | Blanche
+SnesWorkRam:4E4A:lyle:root | Lyle
+SnesWorkRam:4E55:coryll:root | Coryll
+SnesWorkRam:4E60:chrysalis:root | Chrysalis
+SnesWorkRam:4E6B:flax:root | Flax
+SnesWorkRam:4E76:molbrew:root | Molbrew
+SnesWorkRam:4E81:tate:root | Tate
+SnesWorkRam:4E8C:tordin:root | Tordin
+SnesWorkRam:4E97:tudoria:root | Tudoria
+SnesWorkRam:4EA2:divas:root | Divas
+SnesWorkRam:4EAD:holly:root | Holly
+SnesWorkRam:4EB8:harold:root | Harold
+SnesWorkRam:4EC3:la_forte:root | La Forte
+SnesWorkRam:4ECE:fouche:root | Fouche
+SnesWorkRam:4ED9:woode:root | Woode
+SnesWorkRam:4EE4:halford:root | Halford
+SnesWorkRam:4EEF:randall:root | Randall
+SnesWorkRam:4EFA:barkeley:root | Barkeley
+SnesWorkRam:4F05:roos:root | Roos
+SnesWorkRam:4F10:schoffe:root | Schoffe
+SnesWorkRam:4F1B:harwood:root | Harwood
+SnesWorkRam:4F26:greystoke:root | Greystoke
+SnesWorkRam:4F31:aslea:root | Aslea
+SnesWorkRam:4F3C:penbroke:root | Penbroke
+SnesWorkRam:4F47:harris:root | Harris
+SnesWorkRam:4F52:nale:root | Nale
+SnesWorkRam:4F5D:douglas:root | Douglas
+SnesWorkRam:4F68:branford:root | Branford
+SnesWorkRam:4F73:wenrock:root | Wenrock
+SnesWorkRam:4F7E:ashley:root | Ashley
+SnesWorkRam:4F89:burgundy:root | Burgundy
+SnesWorkRam:4F94:audley:root | Audley
+SnesWorkRam:4F9F:bourchier:root | Bourchier
+SnesWorkRam:4FAA:cromwell:root | Cromwell
+SnesWorkRam:4FB5:markham:root | Markham
+SnesWorkRam:4FC0:rivers:root | Rivers
+SnesWorkRam:4FCB:astley:root | Astley
+SnesWorkRam:4FD6:hamilton:root | Hamilton
+SnesWorkRam:4FE1:ferris:root | Ferris
+SnesWorkRam:4FEC:lynotte:root | Lynotte
+SnesWorkRam:5168:settei:root | settei
+SnesWorkRam:516F:command:root | command
+SnesWorkRam:5177:event:root | event
+SnesWorkRam:517D:comusr1:root | comusr1
+SnesWorkRam:5185:comusr2:root | comusr2
+SnesWorkRam:518D:comcmp:root | comcmp
+SnesWorkRam:5194:senzen:root | senzen
+SnesWorkRam:519B:sensou:root | sensou
+SnesWorkRam:51A2:sengo:root | sengo
+SnesWorkRam:51A8:sendisp:root | sendisp
+SnesWorkRam:51B0:sntanm1:root | sntanm1
+SnesWorkRam:51B8:sntanm2:root | sntanm2
+SnesWorkRam:51C0:sntanm3:root | sntanm3
+SnesWorkRam:51C8:sntanm4:root | sntanm4
+SnesWorkRam:51D0:sntanm5:root | sntanm5
+SnesWorkRam:51D8:open:root | open
+SnesWorkRam:51DD:ending:root | ending
+SnesWorkRam:51E4:can_t_open_s:root | can't open %s
+SnesWorkRam:5303:entry:command | module entry -> >command_main [high]
+SnesWorkRam:530C:draw_gauge_bar:command | draw a gauge/bar (sys $1B sprite + $4510 tile calc + sys $1F) [med]
+SnesWorkRam:5352:build_castle_unit_list:command | build castle unit list (>call_overlay, >name_output, >rec_ptr_c039, >unit_field_get2) [med]
+SnesWorkRam:537A:build_castle_unit_list_b:command | variant of build_castle_unit_list [low]
+SnesWorkRam:544B:list_units_paged:command | paged unit list (>set_word_51F2 + 'page_d_d' + >c0b1_name_out + >format_print) [med]
+SnesWorkRam:54CB:unit_stat_screen:command | unit stats screen (>unit_class, >draw_scaled, >unit_field_get, >menu_select) [med]
+SnesWorkRam:5595:unit_stat_screen_b:command | variant of unit_stat_screen [low]
+SnesWorkRam:5611:draw_unit_detail:command | unit detail panel (>rec_ptr_unit, >name_output, >draw_status_panel, >draw_icon, >draw_panel_b) [med]
+SnesWorkRam:56C6:print_unit_stats:command | print 6 unit stat fields of $FDA4 (>format_print x6, tables $6127..$615C) [med]
+SnesWorkRam:571A:inc_unit_field:command | increment a $FDA4 unit field [med]
+SnesWorkRam:5732:list_castle_officers:command | iterate castle officers ($C77B table + >name_output + >$439D) [med]
+SnesWorkRam:5767:list_castle_officers_b:command | variant of list_castle_officers [low]
+SnesWorkRam:57F8:list_names:command | name list loop (>name_output) [med]
+SnesWorkRam:5832:show_lord_stats:command | show lord stats (>$439D field getter + >stat_add_cap_w x3) [med]
+SnesWorkRam:58B3:adjust_lord_stat:command | >castle_field + >field_add_cap + >show_lord_info (adjust a lord stat) [med]
+SnesWorkRam:58DF:show_message_prompt:command | >build_unit_label + 'we have received a message' + >show_prompt_str + >poll_cursor [high]
+SnesWorkRam:58F5:show_province_msg:command | >show_message_prompt + >province_name_ptr prompt [med]
+SnesWorkRam:5912:check_castle_owner:command | castle owner lookup (>rec_ptr_c039, >lord_slot_refresh, >rec_ptr_c0b1) [med]
+SnesWorkRam:5AB0:scan_lords:command | iterate lord table $C331 stride $24 (like root list_lords) [med]
+SnesWorkRam:5AE1:build_battle_units:command | build battle unit list (>draw_map_c_wrap, >unit_field_get2) [med]
+SnesWorkRam:5B7C:is_lord_active:command | >rec_field_is_ff + >lord_slot_refresh predicate [med]
+SnesWorkRam:5BA0:check_flag_c771:command | test $C771 flag [low]
+SnesWorkRam:5BE7:show_indexed_msg:command | indexed message via $6279 table + >format_print [med]
+SnesWorkRam:5C16:prompt_choice_window:command | draw window + >show_indexed_msg + >check_query_ne choice loop [med]
+SnesWorkRam:5D17:command_menu:command | 'what is your command' menu (>build_unit_label, >show_prompt_str, >confirm_dialog) [high]
+SnesWorkRam:5DD5:draw_command_screen:command | >show_two_lords + >draw_unit_panel + >print_unit_stats + >draw_prompt_box [high]
+SnesWorkRam:5E07:dispatch_command:command | >call_overlay dispatch (stores $FDA6 selector) [high]
+SnesWorkRam:5E17:command_main:command | command loop: >rec_ptr_lord + >dispatch_command + >call_overlay, gated on $C771 [high]
+SnesWorkRam:5EA0:page_d_d:command | (Page %d/%d)
+SnesWorkRam:5EAD:7s_2d:command | %-7s %2d
+SnesWorkRam:5EB6:page_d_d_5EB6:command | (Page %d/%d)
+SnesWorkRam:5EC3:7s_d:command | %-7s %d
+SnesWorkRam:5EFE:club_swinging_ngiant:command | `Club-swinging\ngiant
+SnesWorkRam:5F13:axe_wielding_nbrutes:command | Axe-wielding\nbrutes
+SnesWorkRam:5F27:sharp_clawed_nsavages:command | Sharp-clawed\nsavages
+SnesWorkRam:5F3C:winged_nmonsters:command | Winged\nmonsters
+SnesWorkRam:5F4C:legendary_nfire_beasts:command | Legendary\nfire beasts
+SnesWorkRam:5F62:sword_bearing_nskeletons:command | Sword-bearing\nskeletons
+SnesWorkRam:5F7A:throws_enemy_ninto_a_panic:command | Throws enemy\ninto a panic
+SnesWorkRam:5F94:rock_heaving_ncyclops:command | Rock-heaving\ncyclops
+SnesWorkRam:5FA9:dragon_with_ndeadly_wings:command | Dragon with\ndeadly wings
+SnesWorkRam:5FC2:expert_ncannoneers:command | Expert\ncannoneers
+SnesWorkRam:5FD4:sharpshooting_nmercenaries:command | Sharpshooting\nmercenaries
+SnesWorkRam:5FEE:spear_heaving_nmercenaries:command | Spear-heaving\nmercenaries
+SnesWorkRam:6008:zealous_ncrusaders:command | Zealous\ncrusaders
+SnesWorkRam:601A:fearless_nfootsoldiers:command | Fearless\nfootsoldiers
+SnesWorkRam:6030:elite_nhighlanders:command | Elite\nHighlanders
+SnesWorkRam:6042:the_supreme_nsorcerer:command | The supreme\nsorcerer
+SnesWorkRam:6057:master_of_nlightning:command | Master of\nlightning
+SnesWorkRam:606B:blows_a_cloud_nof_poison:command | Blows a cloud\nof poison
+SnesWorkRam:6083:shoots_jets_nof_blue_fire:command | Shoots jets\nof blue fire
+SnesWorkRam:609C:sets_the_nwinds_free:command | Sets the\nwinds free
+SnesWorkRam:60B0:unleashes_a_ndeadly_chill:command | Unleashes a\ndeadly chill
+SnesWorkRam:60C9:fights_for_nmoral_rulers:command | Fights for\nmoral rulers
+SnesWorkRam:60E1:protector_of_nthe_crown:command | Protector of\nthe Crown
+SnesWorkRam:60F9:8s:command | =&'%.8s
+SnesWorkRam:6104:3d:command | =(+%3d
+SnesWorkRam:610C:str_610C:command | =(+???
+SnesWorkRam:6116:3d_6116:command | =*+%3d
+SnesWorkRam:6121:2_s:command | =2
+SnesWorkRam:612A:3d_612A:command | =,%%%3d
+SnesWorkRam:6135:3d_6135:command | =.%%%3d
+SnesWorkRam:6140:0_3d:command | =0%%%3d
+SnesWorkRam:614B:3d_614B:command | =,,%3d
+SnesWorkRam:6155:3d_6155:command | =.,%3d
+SnesWorkRam:615F:0_3d_615F:command | =0,%3d
+SnesWorkRam:6166:s_we_have_nreceived_a_messag:command | %s, we have\nreceived a message
+SnesWorkRam:61AE:the_s_family_seeks_nan_allia:command | The %s family seeks\nan alliance with us
+SnesWorkRam:61D6:what_shall_we_do_n_refuse_ac:command | What shall we do?\n Refuse  Accept
+SnesWorkRam:61F8:renounce_alliance_with_the_n:command | Renounce alliance with the\n%s family?
+SnesWorkRam:625F:s_we_gained_n_s_s:command | %s, we gained\n%s%s!
+SnesWorkRam:6273:the:command | the 
+SnesWorkRam:6298:cattack:command | cAttack
+SnesWorkRam:62A0:recruit:command | Recruit
+SnesWorkRam:62A8:move_troops:command | Move Troops
+SnesWorkRam:62B4:hire_monster:command | Hire Monster
+SnesWorkRam:62C1:develop:command | Develop
+SnesWorkRam:62C9:trade:command | Trade
+SnesWorkRam:62CF:give_food:command | Give Food
+SnesWorkRam:62D9:transport:command | Transport
+SnesWorkRam:62E3:ally:command | Ally
+SnesWorkRam:62E8:negotiate:command | Negotiate
+SnesWorkRam:62F2:sabotage:command | Sabotage
+SnesWorkRam:62FB:plunder:command | Plunder
+SnesWorkRam:6303:view:command | View
+SnesWorkRam:6308:change_lord:command | Change Lord
+SnesWorkRam:6314:entrust:command | Entrust
+SnesWorkRam:631C:search:command | Search
+SnesWorkRam:6323:s:command | <%s>
+SnesWorkRam:6328:0c_cdcoc_military:command | 0c:cDcOc military
+SnesWorkRam:633A:domestic:command |  domestic
+SnesWorkRam:6344:diplomacy:command |  diplomacy
+SnesWorkRam:6350:s_what_is_nyour_command:command | %s, what is\nyour command?
+SnesWorkRam:636A:all_done_n:command | All done?\n
+SnesWorkRam:6375:choose_a_s_command:command | Choose a%s command
+SnesWorkRam:6389:7_2d_2d_plotting_strategy:command | =7
+SnesWorkRam:63A7:cis_this_ok_n:command | cIs this OK?\n
+SnesWorkRam:6403:entry:comcmp | module entry -> >ai_turn_main [high]
+SnesWorkRam:640C:compute_c771_flag:comcmp | read officer field $13 (>list_castle_officers_b x2) -> set the $C771 AI-active gate [med]
+SnesWorkRam:6435:field_accum_cap999:comcmp | accumulate an indexed unit field (load*2, >$439D) capped at $03E7=999 (>stat_add_cap_w) [med]
+SnesWorkRam:6454:apply_field_growth:comcmp | grow a castle field by a % increment: >rec_field_ne_ff/>castle_field, compute ($64*x)/$1E+1 (udivmod), >field_add_cap, >$439D [med]
+SnesWorkRam:64A3:apply_field_growth_b:comcmp | variant of apply_field_growth (op_FD signed path; same $64/$1E growth + >field_add_cap) [low]
+SnesWorkRam:64F2:scale_stat_ratio7568:comcmp | scale a stat by a ratio: mul16 * table $7568[$C008] / divisor, udivmod, cap (>stat_add_cap_w) [med]
+SnesWorkRam:653A:develop_castle_stat:comcmp | castle stat growth: ratio-scale (tbl $7568), >check_flag_ge($5A) threshold, >field_add_cap, tbl $7574 [med]
+SnesWorkRam:65C0:accum_two_fields_cap999:comcmp | sum two record fields (>$439D x2) each capped $03E7=999 (>stat_add_cap_w x2) [med]
+SnesWorkRam:65EC:castle_field_cmp:comcmp | read two castle records (>rec_ptr_c039), field, halve (shr), gt.u -> castle-strength predicate [med]
+SnesWorkRam:67A5:ai_muster_and_allocate:comcmp | big AI routine: province-name prompts ($75B0/$75D0), udivmod split, >unit_field_set distribute across units ($FFFA[i]<$4B), score lords (>calc_c_loop,>msg_dispatch,>rec_ptr_lord) -> result $FDD0 [low]
+SnesWorkRam:682F:ai_score_and_select_max:comcmp | select-max tail: ge.u compares -> $FDD0, distribute over $FFFA[] under $4B cap, then score lord loop (>rec_ptr_lord,>msg_dispatch,>calc_c_loop) storing best $FDD0 [med]
+SnesWorkRam:6899:ai_eval_lord_list:comcmp | iterate lord list $C773 (bound $012C=300), >lord_name_out_b, >rec_ptr_lord, >msg_dispatch, >calc_c_loop score -> best to $FDD0 [med]
+SnesWorkRam:693C:ai_select_lord_min:comcmp | select lord by min: >$44BC cap getter, le.u compares, iterate $C773 with >rec_field_is_ff/>msg_dispatch -> two results $FDD0/$FDD2 [med]
+SnesWorkRam:6A34:ai_select_and_muster:comcmp | master lord-select: scan $C773 for min via >$44BC cap + le.u (best->$E4/$FDD0/$FDD2), filter >rec_field_is_ff, then >ai_muster_and_allocate [med]
+SnesWorkRam:6AA7:ai_execute_and_announce:comcmp | >ai_select_and_muster, >find_officer, >start_battle_screen, switch on action id $C02A, read result table $75EE[$FDD0], announce (msg $801C[$C02A]/$8042) + >show_prompt/>poll_cursor/>battle_anim_seq, then per-action jump tables $7817/$7A70/$7CF0[$FDD0] [med]
+SnesWorkRam:6B74:ai_battle_and_update:comcmp | largest routine: message ($801C[$C02A]/$8042) + >battle_anim_seq/>show_prompt/>poll_cursor, then stat calc (>scale_stat_ratio7568), pick strongest allied lord in $C331 by $FDAA + ge.u, >rec_field_get/>set_rec_bits record update [low]
+SnesWorkRam:6C56:ai_update_lord_relations:comcmp | scan $C331 allied lords ($FDAA + ge.u max, >accum_two_fields_cap999), build $FFD8[] list (>rec_field_ne_ff), then >rec_iter_c0b1/>rec_idx_lord/>rec_field_get/>set_rec_bits update each lord's relation bits [med]
+SnesWorkRam:6CF5:ai_score_lords_w8056:comcmp | filter lords by $FDAA allegiance, >check_castle_msg_b, score via ROM weight table $8056 (mul16), lt.u keep-min -> best [med]
+SnesWorkRam:6E9F:build_allied_lord_list:comcmp | gather lords passing the $FDAA allegiance test into the $FFF2[] candidate array (>set_flag_51F6,>rec_ptr_lord) [med]
+SnesWorkRam:6F07:ai_allocate_development:comcmp | >build_allied_lord_list then split a value 3 ways (udivmod x3) into stat slots -> >$5832 show or >develop_castle_stat [med]
+SnesWorkRam:6F41:ai_pick_lord_w8056:comcmp | thin wrapper: >ai_score_lords_w8056; if a lord found -> >$571A [low]
+SnesWorkRam:6F52:ai_dispatch_develop:comcmp | gate on stat thresholds (field>=$64, field<$14) -> >develop_castle_stat, then INDIRECT jump-table dispatch via ROM table $8066 (>*regA) [med]
+SnesWorkRam:6F7B:ai_develop_field:comcmp | AI internal-affairs action: udivmod split -> >$5832 show or >develop_castle_stat, then threshold-gated (field>=$64 && field<x) >apply_field_growth [med]
+SnesWorkRam:6FA1:ai_develop_field_b:comcmp | variant of ai_develop_field (two gated branches -> >apply_field_growth / >apply_field_growth_b) [low]
+SnesWorkRam:6FC7:ai_dispatch_action:comcmp | INDIRECT: bounds-check two $FDA4 fields (gt.u), then jump-table dispatch via ROM table $8066 (load*2 -> >*regA) = pick AI action handler [med]
+SnesWorkRam:701F:ai_assign_best_unit:comcmp | iterate units: cap check ($03E7), >min_u, score via >calc_c_loop keep-min (lt.u) with >unit_field_set/>unit_field_get3, >rec_ptr_unit/>name_output the chosen unit [med]
+SnesWorkRam:7066:ai_assign_unit_b:comcmp | variant of ai_assign_best_unit (shares the >calc_c_loop unit-selection tail) [low]
+SnesWorkRam:7100:ai_distribute_resource:comcmp | recursive distribution over owned lords: iterate $C773 filtered by $FDAA (==1/==2), split a $03E7=999 pool via >min_u, >rec_ptr_lord/>lord_name_out_b, >show_lord_stats; recurses for the $FDAA==2 tier [med]
+SnesWorkRam:71B4:ai_assign_units:comcmp | dispatch unit-assignment on the >set_flag_51F6($2521) flag: >ai_assign_best_unit / >ai_distribute_resource($7100) / >ai_assign_unit_b [med]
+SnesWorkRam:71D5:find_lord_min_castles:comcmp | iterate lords $C773 filtered by $FDAA, inner >rec_ptr_c039 + >scan_lords($5AB0) counting castles, track min ($CD) via le.u; >print_field draws [med]
+SnesWorkRam:729F:ai_choose_target_lord:comcmp | filter lords by $FDAA, build $FFD3[] list, count each lord's castles (>rec_ptr_c039 + >scan_lords) tracking min, then >find_lord_min_castles + >check_castle_owner -> pick weakest attack target [med]
+SnesWorkRam:72E4:ai_decide_attack:comcmp | own vs neighbor castle strength: >rec_ptr_c039 both, >scan_lords castle counts, le.u compare, >find_lord_min_castles, >check_castle_owner; 2nd stage masks a $C0B1 field (switch2), >castle_field_cmp, >ai_choose_target_lord -> invade decision [med]
+SnesWorkRam:7351:ai_decide_attack_b:comcmp | variant of ai_decide_attack (shares the >find_lord_min_castles / >ai_choose_target_lord tail) [low]
+SnesWorkRam:73B7:ai_choose_target_wrap:comcmp | small tail: field accumulate (op_9D/op_9B) + $FDC8 gate -> >ai_choose_target_lord [low]
+SnesWorkRam:73DC:ai_pick_lord_wrap:comcmp | wrapper -> >ai_pick_lord_w8056 [low]
+SnesWorkRam:73F3:ai_invoke_dispatch:comcmp | trivial wrapper -> >ai_dispatch_action [low]
+SnesWorkRam:740A:ai_build_allegiance_table:comcmp | assessment pass: iterate $C331 lord table (stride $24, $1E), >check_castle_msg -> WRITE the $FDAA[lord] allegiance/relation table (+count $FDCC), >rec_valid_chk->$FDC8, >rec_field_ne_ff->$FDCA, >castle_field snapshot $FDCD/$FDCE/$FDCF that the other AI routines read [med]
+SnesWorkRam:7421:snapshot_lord_state:comcmp | iterate $C331 lord table (stride $24, $1E=30), >rec_valid_chk->$FDC8, >rec_field_ne_ff->$FDCA, >castle_field -> $FDCD/$FDCE/$FDCF snapshot, >lord_name_out_b [med]
+SnesWorkRam:74ED:ai_process_lord_turn:comcmp | CORE per-lord AI decision orchestrator: >snapshot_lord_state, >ai_battle_and_update, >ai_update_lord_relations, compare snapshot fields $FDCE/$FDCD, gate on >check_flag_ge($2537)/>set_flag_51F6($2521), then >ai_invoke_dispatch(->ai_dispatch_action $8066) / >ai_pick_lord_wrap / >ai_build_allegiance_table [high]
+SnesWorkRam:7531:ai_turn_main:comcmp | AI turn driver (>entry->here). REAL body is short: on selector $FDA6 set -> >ai_execute_and_announce($6AA7); else validate current record (>rec_field_is_ff $4111, >rec_valid_chk $4187, $221A, $375F) then recurse into >ai_process_lord_turn($74ED). NOTE: tool's 2191-insn count is a disassembler overrun into the following data blob (refs $AB76/$AE7A/$BE7C/$CC79, >$D078); ignore it [high]
+SnesWorkRam:757B:2_s:comcmp | 2%s, 
+SnesWorkRam:7581:s_has_ndefected:comcmp | %s has\ndefected!
+SnesWorkRam:7609:wwe_are_poor_nin_gold_and_nf:comcmp | wWe are poor\nin gold and\nfood
+SnesWorkRam:7627:find_a_means_nto_earn_gold:comcmp | Find a means\nto earn gold
+SnesWorkRam:7641:your_people_nwill_starve_nbe:comcmp | Your people\nwill starve\nbefore long
+SnesWorkRam:7665:a_wise_ruler_nis_generous_nt:comcmp | A wise ruler\nis generous\nto the\npeople
+SnesWorkRam:768C:the_fields_nrequire_ncultiva:comcmp | The fields\nrequire\ncultivation
+SnesWorkRam:76AB:our_security_ndepends_on_nth:comcmp | Our security\ndepends on\nthe size of\nour army
+SnesWorkRam:76D8:a_wise_ruler_nprepares_for_n:comcmp | A wise ruler\nprepares for\nsudden\ndisasters
+SnesWorkRam:7703:monsters_are_ndangerous_nbut:comcmp | Monsters are\ndangerous,\nbut can help\nwin wars
+SnesWorkRam:7731:hire_ncrusaders_to_ndefy_you:comcmp | Hire\ncrusaders to\ndefy your\nenemies
+SnesWorkRam:7755:the_time_has_ncome_to_nattac:comcmp | The time has\ncome to\nattack\nprovince %d
+SnesWorkRam:777D:province_d_nis_without_an_nr:comcmp | Province %d\nis without an\nruler
+SnesWorkRam:779D:the_people_nrejoice_in_nyour:comcmp | The people\nrejoice in\nyour success
+SnesWorkRam:77C0:consider_all_noptions_nbefor:comcmp | Consider all\noptions\nbefore\nchoosing\nyour pa
+SnesWorkRam:77EF:foolish_is_nthe_ruler_nwho_l:comcmp | Foolish is\nthe ruler\nwho lacks\npatience
+SnesWorkRam:7830:z_zyou_must_nearn_more_ngold:comcmp | z@zYou must\nearn more\ngold and\nharvest more\n
+SnesWorkRam:7861:we_cannot_nwage_war_nwithout:comcmp | We cannot\nwage war\nwithout gold
+SnesWorkRam:7881:our_soldiers_ncannot_fight_n:comcmp | Our soldiers\ncannot fight\non empty\nbellies
+SnesWorkRam:78AC:the_people_nhave_little_nfai:comcmp | The people\nhave little\nfaith in you
+SnesWorkRam:78D0:cultivate_nthe_fields_nor_th:comcmp | Cultivate\nthe fields\nor the crops\nwill die ou
+SnesWorkRam:78FF:recruit_more_nsoldiers_for_n:comcmp | Recruit more\nsoldiers for\nour army
+SnesWorkRam:7922:invest_to_nprotect_our_ntroo:comcmp | Invest to\nprotect our\ntroops from\nnatural\ndi
+SnesWorkRam:7956:hire_nmonsters_to_nfight_in_:comcmp | Hire\nmonsters to\nfight in the\ncoming wars
+SnesWorkRam:7980:let_s_add_nmercenaries_nto_o:comcmp | Let's add\nmercenaries\nto our\nforces
+SnesWorkRam:79A4:seize_nprovince_d_nbefore_it:comcmp | Seize\nprovince %d\nbefore it's\ntoo late!
+SnesWorkRam:79CC:province_d_nis_ready_for_nth:comcmp | Province %d\nis ready for\nthe taking
+SnesWorkRam:79F0:the_best_ndefense_is_a_ngood:comcmp | The best\ndefense is a\ngood offense
+SnesWorkRam:7A13:our_nneighbors_nare_always_n:comcmp | Our\nneighbors\nare always\nplotting\nagainst us
+SnesWorkRam:7A40:you_must_nseize_the_ninitiat:comcmp | You must\nseize the\ninitiative\nagainst your\nf
+SnesWorkRam:7A8B:we_lack_nsupplies_of_nfood_a:comcmp | |We lack\nsupplies of\nfood and\ngold
+SnesWorkRam:7AAE:we_need_more_ngold_to_nmaint:comcmp | We need more\ngold to\nmaintain\nour stance
+SnesWorkRam:7AD7:we_must_nprovide_more_nfood_:comcmp | We must\nprovide more\nfood for the\npeople
+SnesWorkRam:7B00:share_your_nwealth_with_nthe:comcmp | Share your\nwealth with\nthe people
+SnesWorkRam:7B22:you_have_nneglected_nthe_cro:comcmp | You have\nneglected\nthe crops\nfor too\nlong
+SnesWorkRam:7B4C:perhaps_a_nfew_more_nsoldier:comcmp | Perhaps a\nfew more\nsoldiers\nwould be in\norde
+SnesWorkRam:7B7A:natural_ndisasters_nare_as_n:comcmp | Natural\ndisasters\nare as\nharmful as\nwar
+SnesWorkRam:7BA2:if_treated_nproperly_nmonste:comcmp | If treated\nproperly,\nmonsters\nwill fight\nwel
+SnesWorkRam:7BD7:a_band_of_nmercenaries_ncoul:comcmp | A band of\nmercenaries\ncould be\nuseful in\nbat
+SnesWorkRam:7C07:province_d_nwill_fall_to_nyo:comcmp | Province %d\nwill fall to\nyou with\nlittle\ndam
+SnesWorkRam:7C37:province_d_ncan_be_taken_npe:comcmp | Province %d\ncan be taken\npeacefully
+SnesWorkRam:7C5B:be_kind_to_nyour_people_nand:comcmp | Be kind to\nyour people\nand they\nwill always\n
+SnesWorkRam:7C90:your_good_nintentions_nwill_:comcmp | Your good\nintentions\nwill be\nrealized in\ntim
+SnesWorkRam:7CBE:cooperate_nwith_our_nneighbo:comcmp | Cooperate\nwith our\nneighbors\nand we shall\npr
+SnesWorkRam:7D0C:our_position_nisn_t_funny_nr:comcmp | Our position\nisn't funny-\nrunning low\non gold
+SnesWorkRam:7D43:until_we_get_nsufficient_ngo:comcmp | Until we get\nsufficient\ngold all our\nplans ca
+SnesWorkRam:7D7C:at_the_risk_nof_being_nrude_:comcmp | At the risk\nof being\nrude, I must\npoint to ou
+SnesWorkRam:7DB8:to_protect_nyour_royalty_nim:comcmp | To protect\nyour royalty\nimprove\nthe people's\
+SnesWorkRam:7DED:bad_harvests_nare_at_hand_nu:comcmp | Bad harvests\nare at hand\nunless we\nimprove th
+SnesWorkRam:7E21:the_thing_to_ndo_of_course_n:comcmp | The thing to\ndo of course\nis build our\nfighti
+SnesWorkRam:7E57:investing_to_nprevent_dis_na:comcmp | Investing to\nprevent dis-\naster helps\nour pow
+SnesWorkRam:7E96:employing_nmonsters_for_ndef:comcmp | Employing\nmonsters for\ndefence\nis an act of\n
+SnesWorkRam:7ECF:mercenaries_nfight_with_nski:comcmp | Mercenaries\nfight with\nskill; hire\nthem, or\n
+SnesWorkRam:7F07:province_d_nwe_must_nattack_:comcmp | Province %d\nwe must\nattack; it's\ntoo weak to\
+SnesWorkRam:7F41:d_is_empty_nso_they_say_nlet:comcmp | %d is empty,\nso they say;\nlet's move\nin witho
+SnesWorkRam:7F77:you_ask_for_nme_to_help_nyou:comcmp | You ask for\nme to help\nyou rule?\nI'm a joker,
+SnesWorkRam:7FB1:this_i_know_nis_true_nhe_who:comcmp | This I know\nis true:\nhe who\nhesitates\nis thr
+SnesWorkRam:7FE2:heed_the_nwisdom_in_my_nrhym:comcmp | Heed the\nwisdom in my\nrhyme: all\ngood things\
+SnesWorkRam:8024:eldrow:comcmp | Eldrow
+SnesWorkRam:802B:zorax:comcmp |  Zorax
+SnesWorkRam:8032:jade:comcmp |  Jade
+SnesWorkRam:8038:jasper:comcmp | Jasper
+SnesWorkRam:8046:push_any_button:comcmp | Push any button
+SnesPrgRom:1A8F:vm_interp_loop:native VM
+SnesPrgRom:1A4C:vm_run_entry:native VM
+SnesPrgRom:C1D:syscall_dispatch:native VM
+SnesPrgRom:1636:resource_loader:native VM

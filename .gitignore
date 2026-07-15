@@ -1,0 +1,10 @@
+# ROM + copyrighted material are never committed (immutable input, not source)
+*.sfc
+*.smc
+*.swc
+*.fig
+*.pdf
+*.jpg
+*.png
+__pycache__/
+*.pyc

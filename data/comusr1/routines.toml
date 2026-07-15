@@ -1,0 +1,57 @@
+# Gemfire comusr1 overlay -- bytecode routine names (WRAM $7E, base $6403).
+# Keyed by the routine's CALL TARGET (native trampoline addr); bytecode body = addr + 5.
+# comusr1 = command/user-action processing: the interactive handlers behind each field
+# command (hire, develop, transport, trade, battle, save/load, settings). Delegates heavily
+# to root + command overlays (>name = call to a routine named there). Derived by reading
+# bytecode via vm_callgraph (--dump-frontier). Strings in strings.toml; syscalls in enums.py.
+
+# ---- entry ----
+0x6403 = "entry"   # "module entry -> command action dispatch [high]"
+
+# ---- top-level command dispatcher ----
+0x7694 = "command_dispatch"   # "route selected command: switch on $FD82, index $800E/$8016 jump tables by $FDA8 -> call.ind ($FD80), else >settings_menu_dispatch [high]"
+
+# ---- leaf / helpers ----
+0x640C = "fmt_num_ascii"   # "format a number to ASCII decimal digits (udivmod + addA $30 loop) [low]"
+
+# ---- battle thunks ----
+0x648A = "do_start_battle"   # "thunk -> start_battle_screen [med]"
+0x6493 = "do_battle_anim"   # "thunk -> battle_anim_seq [med]"
+
+# ---- numeric amount entry ----
+0x649C = "input_quantity"   # "amount widget: Some/Half/Most/All presets (caps $64/$32/$4B) + manual entry via parse_num/print_field/check_query_ne, 'n_some_half_most_all_input' [high]"
+0x6448 = "input_quantity_msg"   # "numeric-entry engine variant with a lord-name/message header (>lord_name_out_b, >msg_dispatch) then same amount loop [med]"
+0x698C = "apply_transfer_amount"   # "apply an entered amount to a record field (udivmod + >field_add_cap + >$439D) [low]"
+
+# ---- lord/field stat adjusters ----
+0x67D5 = "add_lord_stat_capped"   # "add to a lord stat capped at $03E7=999 (>$439D + >stat_add_cap_w) [med]"
+0x6960 = "add_two_stats_capped"   # "add to two lord stats, each capped at 999 (>$439D x2 + >stat_add_cap_w x2) [med]"
+0x67F4 = "add_field_ratio"   # "compute value/$1E(30) and add capped into a castle/unit field (>castle_field, >field_add_cap, >$439D) [low]"
+0x6843 = "calc_field_from_table"   # "field stat from $76FA/$7706 table lookups + $C008 (>check_flag_ge, >stat_add_cap_w, >field_add_cap) [low]"
+0x6892 = "calc_field_from_table_b"   # "secondary entry into calc_field_from_table (shared tail) [low]"
+0x68DA = "calc_field_from_table_c"   # "secondary entry into calc_field_from_table (field==$64 / check_flag_ge $5A branch) [low]"
+0x67AC = "refresh_officer_list"   # "rebuild castle officer list (>$5767 x2) and set $C771 flag [low]"
+
+# ---- command handlers ----
+0x6E51 = "hire_dismiss_officer"   # "'Which one? Hire Dismiss' menu -> unit_field_set/get + confirm_dialog [high]"
+0x6FD1 = "develop_menu"   # "'Which one? Cultivation Protection' develop-land menu (>show_prompt, >menu_select) [high]"
+0x7065 = "check_develop_limit"   # "validate develop precond: $72FD table + $FDA4 field >= $14(20), prompts $7B30/$7BC2 [med]"
+0x7209 = "market_precheck"   # "trade/market precondition: field maxed ($03E7) check + price prompt ($7D2A 'Sell/Buy') [low]"
+
+# ---- save / load / settings ----
+0x72E9 = "save_game"   # "'Save which? Game 1 Game 2' menu -> >syscall_bridge write -> confirm ($7D7D) [high]"
+0x7336 = "load_game"   # "'Load which game?' menu -> reload map/screen (>draw_main_screen, >show_two_lords) [high]"
+0x740E = "set_message_speed"   # "'Change message speed to' -> pick 0-9 -> store $C02E, echo via format_print [high]"
+0x744C = "reload_screen_gfx"   # "DMA/decompress screen graphics reload ($7E VRAM writes, sys decompress) [med]"
+
+# ---- multi-step field command handlers ----
+0x69F1 = "attack_territory"   # "'Attack which territory?' -> >input_quantity_msg + >select_lord target + >apply_transfer_amount + >province_name_ptr prompt [med]"
+0x6C3A = "send_command"   # "Send to another lord: 'send_how_many' troops / 'send_which_5th_unit' / 'how_much_gold' / 'how_much_food' via >input_quantity, >show_two_lords, >confirm_dialog, >do_battle_anim [high]"
+0x6C9A = "send_command_b"   # "send_command variant entered with a lord-name header ($C773, >lord_name_out_b) then shared send flow [low]"
+0x70D8 = "transport_castle"   # "transport gold/food between own $C331 castles: iterate castles, >check_castle_msg, 'how_much_gold_7C99'/'how_much_food_7CA7' via >input_quantity [med]"
+0x75AF = "render_settings_menu"   # "render config menu items: message speed $C02E + sound $C02F via $7FAC string table (>format_print/>print_string, switch2) [med]"
+0x7610 = "settings_menu_dispatch"   # "system/config menu: >render_settings_menu + 'twhich_one' prompt + >menu_select, dispatch pick via $800E jump table (call.ind -> $FD80) [high]"
+
+# ---- lord/officer removal + toggle ----
+0x74C5 = "remove_officer_records"   # "clear an officer id ($00FF) from all $C331 lord rosters/$C028; confirm dialogs; set $C771 [low]"
+0x7566 = "toggle_flag_c02f"   # "toggle the $C02F flag and echo state via format_print ($7FA5/$7FA8) [low]"

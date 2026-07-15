@@ -1,0 +1,128 @@
+# Gemfire (USA) — native kernel routines, bank $00 (65C816 PRG ROM).
+# Format: 0xADDR = "name"   # "comment"   (consumed by ../../koei-snes gen_mlb.py)
+# All addresses are $00:xxxx. Derived by reading the handlers from the ROM (see docs/00-recon.md
+# and data/syscall_names.toml). The VM spine (interpreter/tables/dispatch/loader/fetch helpers)
+# is also declared in koei-snes/tools/games.toml [gemfire]; repeated here with confirmed comments.
+
+# ---- VM interpreter core ----
+0xA340 = "vm_interpreter"       # "main fetch-decode-dispatch: LDA [$06],Y / INC $06 / index $A996 / JMP ($00)"
+0xA996 = "vm_primary_table"     # "256 word handler pointers ($A996..$AB95)"
+0xA932 = "vm_invalid_op"        # "shared invalid/nop handler (38 dead opcodes point here)"
+0xA35B = "vm_op_hostcall"       # "opcode $00 handler: hostcall stub ladder ($FFE9..$FFFF)"
+0xAB96 = "vm_ext_interpreter"   # "$B7-prefix extended interpreter: reads next byte, indexes $ABAE"
+0xABAE = "vm_extended_table"    # "48 word handler pointers for extended ops ($ABAE..$AC0D)"
+0xA93E = "vm_fetch_i8"          # "operand fetch: LDA [$06],Y sign-extended, +1 byte"
+0xA96C = "vm_fetch_u16"         # "operand fetch: 16-bit word, +2 bytes"
+0xA974 = "vm_fetch_u16_d0"      # "operand fetch: 16-bit word into $00, +2 bytes"
+
+# ---- syscall dispatch ----
+0x8E64 = "syscall_dispatch"     # "LDA $0052 (syscall#) / ASL / JSR ($9A82,X); saves/restores regs+DBR"
+0x8E8B = "syscall_dispatch_alt" # "twin wrapper (5th ABI trampoline target, $00:800C)"
+0x9A82 = "syscall_table"        # "82 word handler pointers (sys $00..$51)"
+
+# ---- module loader / resource archive ----
+0x9B56 = "find_module"          # "archive name lookup: scan $F800 dir for module named at [$40]; JSR module_slot_find; = sys $18 body (games.toml loader=$9B64 is a mid-label here)"
+0x9D14 = "module_slot_find"     # "scan the $1E00 runtime module table (20 x 14 bytes) for a free/matching slot"
+0x9D57 = "block_copy"           # "bank-boundary-aware block copy; splits at $8000, calls mvn_copy per segment"
+0x9D93 = "mvn_copy"             # "program MVN banks ($6D/$6E from $42/$46), then JSR the $006C MVN trampoline"
+0x006C = "mvn_trampoline"       # "self-modified MVN in direct page (KOEI signature; the actual block move)"
+
+# ---- graphics decompressor ----
+0x9885 = "gfx_decompress"       # "bitstream decompressor: control-byte ASL loop copying [$0E]->[$0A]; = sys $4C worker"
+0x997B = "decompress_getbits"   # "variable-length bit reader (bit buffer $0E5F-$0E65, mask table $970E, JSR ($99EE,X))"
+
+# ---- effect / animation helpers ----
+0x9CD5 = "coord_transform"      # "fixed-point add: 15-bit magnitude + $8000 sign, add to base [$40],Y; = sys $4D worker"
+0x93C8 = "oam_write_entry"      # "write a sprite into the OAM shadow $0900,Y (Y = slot*4); = sys $0A worker"
+
+# ============================================================================
+# Kernel helper subs — named from hardware-register + WRAM fingerprints (native_walk)
+# plus targeted body reads. HW-fingerprinted = high confidence; register-less logic
+# helpers marked (tentative). Opcode-handler bodies in $A35B-$AF12 are covered by the
+# opcode table (koei-snes/data/vm_opcode_names.toml), not repeated here.
+# ============================================================================
+
+# ---- graphics: PPU DMA transfer family (read $0B20-$0B25 descriptor -> flush) ----
+0x90DF = "dma_descriptor_setup" # "builds the $0B20-$0B25 DMA descriptor (src/dst/len) that gpu_dma_transfer consumes; called x8"
+0x854E = "gpu_dma_transfer"     # "core PPU DMA flush (CGRAM/VRAM via MDMAEN); reads $0B20-$0B25 descriptor; called x18"
+0x85F1 = "cgram_vram_write"     # "CGDATA/VMDATA writer (worker of gpu_dma_transfer)"
+0x8E0B = "vram_dma_a"           # "VRAM DMA setup (MDMAEN/VMADDL/VMAIN) -> gpu_dma_transfer"
+0x874F = "vram_dma_b"           # "VRAM DMA setup (143 insns)"
+0x8500 = "vram_dma_c"           # "VRAM DMA (MDMAEN)"
+0x84C4 = "vram_dma_d"           # "VRAM DMA setup"
+0x87EC = "vram_dma_e"           # "VRAM DMA setup"
+0x846C = "oam_dma"              # "OAM DMA (OAMADDL) -> gpu_dma_transfer"
+0x8DA5 = "oam_dma_b"            # "OAM DMA (MDMAEN/OAMADDL)"
+0x8493 = "palette_dma"          # "CGRAM DMA (CGADD/MDMAEN) -> gpu_dma_transfer"
+0x8DD3 = "palette_dma_b"        # "CGRAM DMA (CGADD/MDMAEN)"
+0x88AC = "load_scene_gfx"       # "374-insn full scene gfx load (CGRAM+VRAM DMA)"
+
+# ---- DMA channels ----
+0x82EF = "dma_ch0_a"            # "DMA channel 0 setup (A1B0/A1TH0/A1TL0/BBAD0)"
+0x831F = "dma_ch0_b"            # "DMA channel 0 setup"
+0x8350 = "dma_ch_kick"          # "DMA trigger ($0B00)"
+0x8672 = "dma_ch1_a"            # "DMA channel 1 (A1B1/A1TL1/DASL1/DMAP1); calls gpu_dma_transfer + ch1 workers"
+0x869A = "dma_ch1_b"            # "DMA channel 1 setup"
+0x86E6 = "dma_ch1_c"            # "DMA channel 1 setup"
+0x8C31 = "hdma_anim_setup"      # "HDMA channels 5-7 (A1B5-7) for the anim region ($0DEA/$0E10/$0E24)"
+
+# ---- PPU config / effects ----
+0x80A9 = "bg_config"            # "BG tilemap/scroll config (BG12NBA/BG1HOFS/BG1SC); calls $8D21"
+0x8D21 = "bg_config_worker"     # "BG config worker"
+0x8D1E = "mode7_matrix"         # "compute Mode7 matrix (M7A-D)"
+0x8B94 = "mosaic_fx"            # "mosaic + BG scroll effect (MOSAIC/BG1HOFS + $0E4F active-effect slot)"
+0x8B5C = "layer_toggle_fx"      # "TM layer enable for effect ($0DD8/$0DE1)"
+0x8D59 = "brightness_set"       # "INIDISP screen brightness ($0B3E)"
+0x8D00 = "vram_write_coords"    # "VRAM write for anim coords (VMDATAL + $0E3C)"
+
+# ---- math ----
+0x8D71 = "divide16"             # "WRDIVB/WRDIVL 16-bit divide ($0B58/$0B5A); worker of oam_write_entry + div_calc"
+0xB6EC = "multiply_accum"       # "WRMPYA multiply ($0B94/$0B95, $0BD9/$0BDF)"
+0xB5A3 = "div_calc"             # "WRDIVB/WRDIVL calc; calls divide16 + $92B2"
+
+# ---- sound ----
+0xBA54 = "apu_send"             # "APUIO0-3 command send (113 insns)"
+0xBA3C = "apu_cmd"              # "APU command ($0E46 sound state); called x6"
+0x92B2 = "sound_mark_pending"   # "set $0E46 high bit (pending flag) + $3D/$3F; called x9"
+
+# ---- VM operand helpers (in the pre-table $A9xx band, not opcode bodies) ----
+0xA939 = "vm_fetch_s8"          # "fetch signed byte operand from PC ($06), sign-extend to 16-bit; +1. called x9"
+0xA94B = "vm_operand_addr_b"    # "operand address helper (frame/pointer resolve)"
+0xA97E = "vm_frame_operand"     # "resolve frame-relative operand addr into $00 (frame $04 + signed offset); +2. called x14"
+
+# ---- effect/draw dispatcher + handler family ----
+0xB150 = "fx_dispatch_a"        # "480-insn dispatcher over the $B067-$B120 fx handler family"
+0xB192 = "fx_dispatch_b"        # "482-insn dispatcher (sibling of fx_dispatch_a)"
+0xB067 = "fx_op_0"              # "effect/draw op handler (dispatched by fx_dispatch)"
+0xB08C = "fx_op_1"              # "effect/draw op handler"
+0xB0B1 = "fx_op_2"              # "effect/draw op handler"
+0xB0CF = "fx_op_3"              # "effect/draw op handler"
+0xB0ED = "fx_op_4"              # "effect/draw op handler"
+0xB0FC = "fx_op_5"              # "effect/draw op handler"
+0xB10B = "fx_op_6"              # "effect/draw op handler"
+0xB120 = "fx_op_7"              # "effect/draw op handler"
+
+# ---- state / game-record helpers ----
+0x8190 = "init_game_state"      # "init game-state block ($0B27/$0B4A-$0B4D); 122 insns"
+0x91B3 = "scroll_state_setup"   # "scroll state ($0B75/$0B77/$0B7B)"
+0x9440 = "state_init_b"         # "init $0B6D-$0B72"
+0x9462 = "state_helper"         # "$0B57/$0B6D/$0B72"
+0x921A = "vram_scroll_write"    # "VRAM write + scroll state ($0B74-$0B7B)"
+0x929C = "flag_0B56_rmw"        # "RMW flag $0B56; called x5"
+0x8865 = "sprite_state"         # "sprite/OAM state ($0B56/$0B62-6C)"
+0x8D8E = "set_0B51"             # "$0B51/$0B53 setter"
+0x8EB6 = "read_record"          # "reads game record $0B29-$0B31 (tentative)"
+0xB515 = "counter_0B94"         # "$0B94 counter RMW"
+
+# ---- ALU / calc residue (tentative — register-less logic, pending runtime trace) ----
+0xAF92 = "alu_helper_a"         # "(tentative) small ALU helper"
+0xAF19 = "alu_helper_b"         # "(tentative) calls alu_helper_a"
+0xAF48 = "alu_helper_c"         # "(tentative)"
+0xAF60 = "alu_helper_d"         # "(tentative) calls alu_helper_a"
+0xB3C3 = "calc_a"               # "(tentative) called x5"
+0xB41D = "calc_b"               # "(tentative)"
+0xB135 = "calc_c"               # "(tentative) calls calc_b"
+0xB3FB = "calc_d"               # "(tentative)"
+0xB3D6 = "calc_e"               # "(tentative)"
+0xB74E = "mem_helper"           # "(tentative) $0C9F"
+0xB79A = "fx_state"             # "(tentative) $0B92/$0B93/$0BD9 effect state"

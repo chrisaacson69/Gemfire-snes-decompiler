@@ -1,0 +1,197 @@
+# Gemfire "sensou" (war) overlay -- the BATTLE ENGINE. WRAM $7E, base $7E:6403.
+# Keyed by the routine's CALL TARGET (native trampoline addr); bytecode body = addr + 5.
+# Walk: --start 05:943D --base 7E:6403 --scan 0xAE98. Delegates to root/command (already named).
+#
+# Battlefield model (from grounded reads + strings):
+#   * $C795 = battlefield grid / troop-slot table (per-cell records).
+#   * $7E:FF00-page = working tile grid (cell byte: hi-nibble $F0 = terrain/occupancy).
+#   * $C7EF = attacker unit id, $C7F0 = defender unit id; $C7F1/$C7F5 = their strengths.
+#   * $FF72 = current/selected unit index; $FF50/$FF52 = cursor x/y; $FF6C = direction.
+#   * Commands (strings): Attack, Move, Fence (build), Break (fence), Wait, Retreat.
+#   * Attack angle: Frontal / Flanking / Rear.
+#   * $A73C = unit-class name table; $A862 = per-unit strength table; $A847 = class attr table.
+
+# ---- leaves / low-level accessors ----
+0x640C = "rec_ptr_c795"   # "record ptr: $C795 + g[$0B]*stride (battlefield troop-slot table) [high]"
+0x641B = "rec_idx_c795"   # "inverse of rec_ptr_c795: (ptr-$C795)/stride -> index [high]"
+0x6446 = "bf_cell_field"   # "read battlefield cell field: base $FF00 + g[$0B] + g[$0D]*stride, byte & mask [med]"
+0x654A = "bf_tile_at_offset"   # "apply $AACE/$AAD3 dx/dy offset to cursor, bounds-check, read grid tile hi-nibble [med]"
+0x66C1 = "byte_field_mask"   # "load byte at [ptr+const] & mask [low]"
+0x66CC = "byte_field_shr"   # "load byte at [ptr+const] & mask, then shr (extract bitfield) [low]"
+0x66D9 = "bf_cell_at"   # "read battlefield grid cell (row,col): row*stride+col +$FF00, byte & $00F0 hi-nibble [med]"
+0x66ED = "draw_grid_window"   # "read grid cell -> tile idx from $1B00 tbl, pixel coords (shl3), >draw_window [low]"
+0x6855 = "nop_ret"   # "empty routine (bare ret) [high]"
+0x6921 = "validate_show_msg"   # "loop over $FF54 tbl; on match show_prompt_str $A58F, set $C7DB [low]"
+0x6A1C = "clear_grid_flags"   # "loop AND-masking each entry of $C795 table (reset per-cell flags) [med]"
+0x6A42 = "build_lord_list"   # "iterate $C773 tbl -> lord names (>lord_name_out_b,>rec_ptr_lord,>msg_dispatch) [med]"
+0x6C15 = "tbl_a5c6_lookup"   # "2-field lookup into $A5C6 tbl (f1 + f2*4) -- terrain/interaction table [low]"
+0x706B = "set_cell_bit7"   # "OR $80 into a byte field (mark cell flag) [med]"
+0x7678 = "bf_neighbor_check"   # "compute neighbor cell via $FF58/$FF5C dx/dy by dir $FF6C, bounds+grid check [med]"
+
+# ---- graphics / drawing ----
+0x73A7 = "load_battle_bg"   # "load two BG gfx configs ($3A8E/$3BCE) via sys $1A/$1D, then sys $1E/$10 [med]"
+0x73F9 = "print_unit_name"   # ">c0b1_name_out + shift/scan for length + set_word_51F2 + print_string [med]"
+0x74E1 = "draw_day_counter"   # "draw sprite ($FF72*$C0+$E600, sys $1B) + window, format_print $C7DE '=!+Day %d' [med]"
+0x8BE4 = "draw_sys51"   # ">draw_two + sys $51 [low]"
+0x8C16 = "draw_anim_27"   # ">draw_two + sprite anim (sys $30) + sys $27 [low]"
+0x8C36 = "draw_battle_matchup"   # "full pre-battle screen: unit sprites ($3F0E/$3F8E/$400E gfx), gauges, windows ($25DC..) [med]"
+0x8EEC = "draw_stat_labels"   # "4 labeled stat rows (sys $17 text $A960/$AB3B/$ABB7/$AC5E, sys $4C + $24/$25/$2E/$34) [med]"
+0x9068 = "draw_d83a"   # "draw tiles/string from $D83A via syscall [low]"
+0x92D6 = "draw_combat_unit"   # "if class attr ($C7EF->$A847) set, draw unit sprite at battle pos ($FFF6,$D92A) [low]"
+0x9674 = "draw_defender_sprite"   # "gfx config $418E indexed by defender $C7F0, sys $1A/$1D sprite draw [low]"
+
+# ---- combat setup / resolution ----
+0x8AA6 = "print_assault_msg"   # "combat announce: unit-class names ($A73C[$C7EF/$C7F0]) + '...assault by the %ss' ($A93A..) [med]"
+0x8F52 = "combat_resolve_loop"   # "core combat sim/anim: stat rows + regA-dispatch + $D602 tbl + per-hit sys $24 loop [low]"
+0x907D = "combat_resolve_loop_b"   # "variant of combat_resolve_loop (shared body from $8FBB) [low]"
+0x950C = "setup_combat_params"   # "prompt attacker/defender ids + strengths (>prompt_range, str attacker/defender/strength) -> $C7EF/$C7F0/$C7F1/$C7F5 [high]"
+0x9580 = "setup_combat_params_b"   # "cont. of setup_combat_params: strength prompt + draw combatant (show_lord_info, sys $1F) [med]"
+0x9612 = "play_combat_anim"   # "combat animation seq: sys $37 setup (9 params) + >anim_step loop (sys $28) + sys $22 [med]"
+0x9A63 = "confirm_prompt"   # ">show_prompt_str + >yea_nay_menu (yes/no confirm) [med]"
+0xA20A = "find_lord_by_name"   # ">rec_idx_lord + name scan/compare against $C884 tbl, $CF41 [low]"
+
+# ---- battlefield grid / slot mapping ----
+0x6428 = "c795_idx_valid"   # ">rec_idx_c795 <= const validity test [low]"
+0x6484 = "bf_cell_to_slot"   # "read grid cell; if occupied -> >rec_ptr_c795 of (cell_val-1) troop slot [med]"
+0x68D7 = "check_placement"   # "scan c795 slots/$FF54; on empty cell show_prompt_str $A576, set $C7DB [low]"
+0x6BCF = "build_slot_coords"   # "loop $FF54 tbl + >rec_ptr_c795 -> store (x,y) word pairs per slot [low]"
+0x71DB = "classify_c795_slot"   # ">rec_idx_c795 / const -> switch to slot category [low]"
+0x71F8 = "find_target_adjacent"   # "scan direction offsets (>bf_tile_at_offset) for matching adjacent tile/lord [low]"
+0x7283 = "find_target_adjacent_b"   # "variant of find_target_adjacent (shared body) [low]"
+0x758D = "mark_active_slots"   # "loop c795 slots; OR $C7DD flag per non-$FF slot [low]"
+0x80F1 = "flash_cursor_cells"   # "XOR $00C0 into cells at $FFF8/$FFFC region, sys $10 wait (cursor/selection blink) [med]"
+0xA0D7 = "mark_cell"   # ">set_cell_bit7 wrapper [low]"
+
+# ---- combat resolution / damage ----
+0x9386 = "calc_combat_damage"   # "DAMAGE CALC: str tbls $A862/$A87D, class $A847, udivmod+min_u cap, subtract from $C7F1/$C7F3, >draw_obj+>combat_resolve_loop [high]"
+0x95C6 = "draw_both_combatants"   # "inc/dec $FFEC, >draw_d83a + >setup_combat_params_b for each side [low]"
+0x96BB = "run_combat_round"   # "draw combatants ($3D0E/$3E0E bg, $418E gfx) + stat labels + load combat params ($A8B3/$A898/$A8E9 by $C7EF) + >combat_resolve_loop_b x2 [med]"
+
+# ---- slot/target scanning (level up) ----
+0x6435 = "rec_ptr_c77b"   # "record ptr: $C77B + idx*stride (per-lord/officer battle table) [med]"
+0x64B0 = "slots_differ"   # "compare two c795 slot indices for inequality [low]"
+0x64C3 = "chk_slot_flag"   # "rec_ptr_c795 + compare two slot idxs + test field bit $80 [low]"
+0x695A = "validate_target"   # "neighbor scan ($FF58/$FF5C) + slot match; show_prompt_str $A5A9/$A58F on invalid [low]"
+0x69D1 = "scan_slots_around"   # "loop dir $FFFD -> >bf_cell_to_slot + >c795_idx_valid to find a slot [low]"
+0x6A9C = "move_toward_target"   # "build $C77B ptrs, coords, >find_target_adjacent_b, $FF60/$FF64 step tbls (move/pathfind) [low]"
+0x7277 = "find_target"   # ">find_target_adjacent wrapper [low]"
+
+# ---- slot stats / range templates ----
+0x64DD = "slot_owner"   # ">rec_idx_c795/const then >rec_ptr_c77b field -> owner id or $FF [low]"
+0x65B4 = "scan_range_template"   # "scan $AAD8 range template (stride $19=25) for target cells, bounds+grid+>slots_differ [med]"
+0x6C5B = "update_slot_44bc"   # ">rec_ptr_c77b fields + push $32 >$44BC (root) slot update [low]"
+0x6F7F = "add_slot_stat_cap"   # ">rec_ptr_c77b field /$14 + add, >min_u cap at $64 (100) [low]"
+0x6FA2 = "apply_stat_change"   # "add_slot_stat_cap + animated display (>check_query_ne,>show_status_msg,sys $10,>msg_play_sfx) [low]"
+0x83CF = "collect_flagged_slots"   # "loop c795 slots by $FF6C, >chk_slot_flag -> build list at $FFCA [low]"
+0x88E4 = "ai_move_dispatch"   # ">move_toward_target then dispatch via $A6A3 jump tbl ($FF64[dir]) -> *regA (AI action) [med]"
+
+# ---- targeting / owner classification / range scan ----
+0x6511 = "slot_tile_probe"   # ">slot_owner + $AAD3 offset + bounds -> read grid tile hi-nibble [low]"
+0x6642 = "classify_owner"   # ">slot_owner then eq-compare to consts (friend/foe/empty classify) [low]"
+0x6663 = "scan_target_enemy"   # "range-template scan + >slot_owner in lord range $13..$1A (find enemy) [low]"
+0x6686 = "scan_target_filtered"   # "range-template scan + >slot_owner multi-range filter (target select) [low]"
+0x6716 = "draw_bf_unit"   # "draw a unit on battlefield: grid tile ($1B00), sprite ($1BE4/$4510 sys $1F), strength [med]"
+0x6FE2 = "stat_change_check"   # ">add_slot_stat_cap + >check_flag_ge [low]"
+0x76EC = "trace_line_targets"   # "trace tiles in dir line (>bf_tile_at_offset), collect slots by owner range (line/range attack) [low]"
+0x774E = "trace_line_targets_b"   # "variant of trace_line_targets (shared body) [low]"
+
+0x67C2 = "draw_bf_unit_at"   # ">draw_bf_unit with scaled cell coords (field*2*const) [low]"
+0x7621 = "count_flagged_cells"   # ">classify_owner + scan $FF00 grid counting $00C0-flagged cells into $FF76 [low]"
+
+# ---- unit movement / rendering ----
+0x67E1 = "draw_all_bf_units"   # "loop $C795 slots -> >draw_bf_unit_at each (render whole battlefield) [med]"
+0x6F38 = "place_unit_tile"   # "read $000D/$000F dx,dy, bounds, write $AB3C grid tbl, >draw_bf_unit_at [low]"
+0x707B = "animate_unit_move"   # "move unit across grid: clear old cell/set new ($00C0 flag), $A5EE/$A5F8/$A602 anim tbls, >draw_bf_unit + sys $10 + >msg_play_sfx [med]"
+0x780B = "calc_move_range"   # "print $FF76, >count_flagged_cells, compute reachable cells via >bf_tile_at_offset [low]"
+0x8B12 = "update_cell_display"   # ">rec_idx_c795, read grid cell &$F0, >print_field $FF68, >draw_bf_unit_at [low]"
+0x8B6F = "update_cell_display_b"   # "variant of update_cell_display + line-draw syscall ($89) [low]"
+
+# ---- fence/obstacle placement + movement-range flood fill ----
+0x6FF2 = "build_fence"   # "place tile (>place_unit_tile), set cell bit $80, >apply_stat_change + sfx, >stat_change_check, >draw_grid_window (Build fence cmd) [med]"
+0x702F = "build_fence_b"   # "variant of build_fence (shared flood-fill tail) [low]"
+0x7BE4 = "calc_reach_map"   # "flood-fill reachable cells for move/attack range: $AACE/$AAD3 dir offsets + $AADA range template (stride $19), cost buffer $FF76, dir buffer $FF68 [med]"
+0x7C0E = "calc_reach_map_b"   # "variant/entry of calc_reach_map (shared flood-fill body) [low]"
+0x7C41 = "calc_reach_map_c"   # "variant/entry of calc_reach_map (shared flood-fill body) [low]"
+0x7C71 = "calc_reach_map_d"   # "variant/entry of calc_reach_map (shared flood-fill body) [low]"
+0x7D59 = "calc_reach_map_e"   # "variant/entry of calc_reach_map (shared flood-fill body) [low]"
+
+# ---- cell info display ----
+0x8BB8 = "show_cell_info"   # "draw_window $24A4 + sys $4F + >update_cell_display_b + print_string $A94E [low]"
+0x8BF9 = "draw_cell_panel"   # "draw_window $2384 + >update_cell_display_b (cell detail panel) [low]"
+
+# ---- battle orchestration / AI ----
+0x7B96 = "auto_fence"   # "loop directions (>find_target, >bf_tile_at_offset) placing fence tiles ($60) via >build_fence_b [low]"
+0x97E6 = "resolve_battle"   # "MAIN COMBAT SEQ: gate $C7ED, >setup_combat_params, >play_combat_anim, >run_combat_round, >draw_battle_matchup, >setup_combat_params_b, result windows ($A9AC/$A9B0) [high]"
+0x9A71 = "execute_ai_attack"   # "AI attack turn: >scan_target_enemy, >rec_ptr_c77b, >unit_field_get2, damage/threshold check, >update_cell_display, >show_cell_info [med]"
+
+0x75D2 = "check_and_resolve_battle"   # ">mark_active_slots tail; if $C7ED set -> >resolve_battle [low]"
+0x9A94 = "move_cursor"   # "battlefield cursor move: dir input (>check_query_ne), adjust pos fields $0F/$11 (>field_sub/>field_add_cap), >cursor_blink, sys $AB6C [med]"
+
+# ---- entry / top-level input loop ----
+0x6403 = "entry"   # "module entry -> >check_and_resolve_battle [high]"
+0x645E = "dispatch_battle"   # "prologue setup + >check_and_resolve_battle + grid read [low]"
+0x9C25 = "battle_input_loop_b"   # "cursor/AI turn loop entry (shared body w/ move_cursor): dpad move, >cursor_blink, >execute_ai_attack, $51FC result [med]"
+0x9CA9 = "battle_input_loop_c"   # "cursor/AI turn loop entry variant (shared body) [med]"
+
+# ---- player command handlers ----
+0x9FBE = "cmd_build_fence"   # "'Build fence where?' prompt -> >battle_input_loop_c cursor pick -> validate cell -> >build_fence (err $AC26/$AC42) [high]"
+0xA046 = "cmd_break_fence"   # "'Break which fence?' prompt -> cursor pick fence tile ($60) -> >build_fence/break (shares cmd_build_fence body) [high]"
+
+# ---- indirect/jump-table cluster (reached via switch tables & regA calls) ----
+# cell-swap movement animation
+0x680C = "anim_swap_cells"   # "recursive: draw two cells (>draw_bf_unit_at), sys $10 wait, swap-animate; udivmod tail [low]"
+0x685B = "anim_swap_wrap"    # "thin wrapper around >anim_swap_cells [low]"
+0x6873 = "move_swap_accum"   # ">anim_swap_cells tail + $FF54/>rec_ptr_c795 accumulate strength on swap [low]"
+0x68AB = "iter_unit_moves"   # "loop $C77B unit table -> >move_swap_accum + >$439D (root) [low]"
+
+# combat odds / damage prediction (terrain $A5C6/$A5D6, formation $AAB4/$AA9A, math >$44BC)
+0x6C2B = "calc_attack_odds"      # ">scan_target_enemy, terrain/formation tbls ($A5C6/$AAB4/$AA9A) + >$44BC math -> predicted value [med]"
+0x6C41 = "calc_attack_odds_b"    # "variant/tail of calc_attack_odds (shared body) [low]"
+0x6C77 = "calc_odds_core"        # "core odds math: $AAB4/$AA9A/$A5D6 tbls + >tbl_a5c6_lookup + >$44BC [med]"
+0x6CD3 = "predict_combat"        # ">calc_odds_core + >calc_attack_odds x2 + >build_slot_coords (predict a melee) [med]"
+0x6D5B = "predict_combat_full"   # "predict both sides' outcome ($A5E2/$A5E8 tbls) via >tbl_a5c6_lookup + >$44BC + >$439D [med]"
+0x6E5E = "predict_combat_tail"   # "tail of predict_combat_full + write target tile to $AB3C grid [low]"
+
+# initiate melee between two adjacent slots
+0x6EA0 = "initiate_combat"    # "set attacker/defender ($C7EF/$C7F0) + strengths ($C7F1/$C7F5) from 2 slots, >predict_combat_full, >resolve_battle, mark $80 [med]"
+0x6EEC = "initiate_combat_b"  # "variant of initiate_combat using >predict_combat [med]"
+
+# turn / battle setup + drive
+0x7261 = "start_player_turn"  # "'%c%s's Turn' banner ($A612) + 'push any button to assume control', cursor (>cursor_move), $FF60/$FF6E tbls [med]"
+0x72BE = "begin_turn"         # ">clear_grid_flags + >draw_all_bf_units + turn banner (shares start_player_turn body) [med]"
+0x742A = "draw_battle_armies" # "draw both armies' info ($C7E7/$C7E5 ids): >print_unit_name + >move_swap_accum + >min_u + format_print $A64D/$A65E [med]"
+0x7514 = "run_battle_turns"   # "battle driver: day counter ($C7DE, $A66F), >iter_unit_moves, >draw_battle_armies, >load_battle_bg (by $FF72), >begin_turn loop [high]"
+
+# attack range collection + execution
+0x7945 = "collect_range_slots"  # "gather slots inside $AAD8 range template (stride $19) via >rec_ptr_c795 + >slots_differ [med]"
+0x7A26 = "attack_all_in_range"  # "mark $40, >initiate_combat, then attack every target in range template (shares collect_range_slots) [med]"
+0x7B07 = "auto_place_fence"     # ">start_player_turn + >bf_tile_at_offset + >build_fence/>build_fence_b (AI fence placement) [low]"
+0x7B50 = "ai_combat_action"     # "mark $10, >initiate_combat_b + >start_player_turn + >build_fence + >find_target (AI action) [low]"
+
+# movement cost / reachability evaluation
+0x8131 = "eval_move_cost"    # ">calc_move_range + $AADA cost template + $CF40 flag (evaluate a move step) [low]"
+0x8213 = "trace_move_dir"    # "trace movement in dir $FF6C: >calc_move_range, >chk_slot_flag, >calc_reach_map_d, >eval_move_cost [low]"
+0x82BC = "show_move_range"   # ">print_field + >calc_reach_map_b + >eval_move_cost + >calc_move_range + >calc_reach_map_d (display reachable cells) [low]"
+0x837A = "dispatch_unit_action" # ">scan_range_template then dispatch >collect_range_slots / >attack_all_in_range + >set_cell_bit7 + >draw_bf_unit_at [med]"
+
+# path animation (large; share anim_swap tail)
+0x8410 = "animate_move_path"   # "animate a unit along its move path ($FF58/$FF5C dir steps); shares anim_swap tail [low]"
+0x85E1 = "move_and_engage"     # "move unit + engage: $FF60/$FF6C, >find_target_adjacent_b, >build_lord_list [low]"
+0x8665 = "animate_move_wrap_a" # ">animate_move_path wrapper [low]"
+0x866E = "animate_move_wrap_b" # ">animate_move_path wrapper [low]"
+0x8677 = "animate_move_wrap_c" # ">animate_move_path_b wrapper [low]"
+0x8680 = "animate_move_path_b" # "variant of animate_move_path [low]"
+
+# battle hit/attack effect animation (draw_obj $351A/$A6D6/$A738 sprite banks)
+0x8900 = "draw_battle_effect"  # "recursive effect draw: $A6D6 sprite tbl + >set_flag_51F6 + >draw_obj_decomp $351A + >show_status_msg [med]"
+0x893A = "play_hit_effect"     # ">draw_battle_effect sequence ($A6D6/$351A, $A738 by unit class) [med]"
+0x8976 = "play_attack_effect"  # "attack animation: >draw_obj_decomp $3526/$3528/$351A + >draw_battle_effect x8 [med]"
+
+# player command handlers (cursor-driven, top of the command menu)
+0x9CF1 = "cmd_move"           # "MOVE cmd: >classify_owner, 'Move where? (%d left)' ($ABE2/$ABEF), cursor (>cursor_blink) loop [high]"
+0x9D4E = "move_cursor_input"  # "movement cursor input core: $300A-$300D + sys $AB6C + 'move_where' prompt + >cursor_blink switch [med]"
+0x9F27 = "move_cursor_input_b" # "variant of move_cursor_input (shared body, sys $AB8C) [low]"
+0xA0E3 = "cmd_unit_menu"      # "'Command which unit?': pick unit, >move_cursor_input, >animate_unit_move, 'Which command?' ($ACE2) menu [high]"
+0xA140 = "cmd_unit_menu_b"    # "variant of cmd_unit_menu: >scan_range_template + >start_player_turn + $ACB8 cmd table [med]"
+0xA24E = "cmd_retreat"        # "RETREAT cmd: >find_lord_by_name, castle/lord lookup, 'Retreat to which province?' ($AD0B) + >menu_select [high]"
+0xA361 = "execute_retreat"    # "'Must leave behind supplies / OK to retreat?' ($AD95/$ADC1) confirm, then move units off via >bf_cell_to_slot + >cmd_unit_menu [high]"

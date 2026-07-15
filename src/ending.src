@@ -1,0 +1,5215 @@
+; ==== Gemfire-snes-decompiler\data\ending source (derived) - base $7E:8503, 400 symbols ====
+
+entry:   ; $8503 (native trampoline; body +5)
+  $8508  call.n                  ; -> ending_main
+  $850B  ret                   
+
+screen_fade_loop:   ; $850C (native trampoline; body +5)
+  $8511  load    fA[D]         
+  $8512  brz                     ; -> $8546
+  $8514  stA    g8             
+  $8516  store   fA[B]         
+  $8517  push    f[B]          
+  $8518  push   #i8            
+  $851A  hostcall                ; -> syscall_bridge
+  $851E  push    f[C]          
+  $851F  push   #i8            
+  $8521  hostcall                ; -> syscall_bridge
+  $8525  load    fA[B]         
+  $8526  inc                   
+  $8527  store   fA[B]         
+  $8528  load    fA[B]         
+  $8529  ldC    #i8            
+  $852B  ge.u                  
+  $852C  skipnz                
+  $852F  jmp                   
+  $8532  ldA    #i8            
+  $8534  store   fA[B]         
+  $8535  load    fA[B]         
+  $8536  dec                   
+  $8537  pushA                 
+  $8538  push   #i8            
+  $853A  hostcall                ; -> syscall_bridge
+  $853E  push    f[C]          
+  $853F  push   #i8            
+  $8541  hostcall                ; -> syscall_bridge
+  $8545  load    fA[B]         
+  $8546  dec                   
+  $8547  store   fA[B]         
+  $8548  load    fA[B]         
+  $8549  skipnz                
+  $854C  ret                   
+
+color_math_fade:   ; $854D (native trampoline; body +5)
+  $8552  load    fA[D]         
+  $8553  brz                     ; -> $84E0
+  $8555  stA    g8             
+  $8557  mul32  #              
+  $855A  load    fA[B]         
+  $855B  load    fA[0]         
+  $855C  pushA                 
+  $855D  loadc   0             
+  $855E  push   #i8            
+  $8560  hostcall                ; -> syscall_bridge
+  $8564  loadc   0             
+  $8565  store   fA[B]         
+  $8566  load    fA[B]         
+  $8567  ldC    #i16           
+  $856A  or                    
+  $856B  pushA                 
+  $856C  ldA.b  L              
+  $856F  pushA                 
+  $8570  loadc   0             
+  $8571  push   #i8            
+  $8573  hostcall                ; -> syscall_bridge
+  $8577  push    f[E]          
+  $8578  push   #i8            
+  $857A  hostcall                ; -> syscall_bridge
+  $857E  load    fA[B]         
+  $857F  inc                   
+  $8580  store   fA[B]         
+  $8581  load    fA[B]         
+  $8582  ldC    #i8            
+  $8584  gt.u                  
+  $8585  skipnz                
+  $8588  jmp                   
+  $858B  ldA    #i8            
+  $858D  store   fA[B]         
+  $858E  load    fA[B]         
+  $858F  dec                   
+  $8590  ldC    #i16           
+  $8593  or                    
+  $8594  pushA                 
+  $8595  ldA.b  L              
+  $8598  pushA                 
+  $8599  loadc   0             
+  $859A  push   #i8            
+  $859C  hostcall                ; -> syscall_bridge
+  $85A0  push    f[E]          
+  $85A1  push   #i8            
+  $85A3  hostcall                ; -> syscall_bridge
+  $85A7  load    fA[B]         
+  $85A8  dec                   
+  $85A9  store   fA[B]         
+  $85AA  load    fA[B]         
+  $85AB  loadc   1             
+  $85AC  ne                    
+  $85AD  skipnz                
+  $85B0  push   #i16           
+  $85B3  loadc   0             
+  $85B4  loadc   0             
+  $85B5  push   #i8            
+  $85B7  hostcall                ; -> syscall_bridge
+  $85BB  ret                   
+
+show_titled_scene:   ; $85BC (native trampoline; body +5)
+  $85C1  loadc   0             
+  $85C2  push   #i8            
+  $85C4  hostcall                ; -> syscall_bridge
+  $85C8  push   #i16           
+  $85CB  loadc   0             
+  $85CC  loadc   0             
+  $85CD  push   #i8            
+  $85CF  hostcall                ; -> syscall_bridge
+  $85D3  push   #i8            
+  $85D5  hostcall                ; -> syscall_bridge
+  $85D9  loadc   0             
+  $85DA  loadc   0             
+  $85DB  loadc   1             
+  $85DC  push   #i8            
+  $85DE  hostcall                ; -> syscall_bridge
+  $85E2  loadc   0             
+  $85E3  loadc   0             
+  $85E4  loadc   1             
+  $85E5  loadc   4             
+  $85E6  hostcall                ; -> syscall_bridge
+  $85EA  loadc   0             
+  $85EB  loadc   0             
+  $85EC  loadc   2             
+  $85ED  loadc   4             
+  $85EE  hostcall                ; -> syscall_bridge
+  $85F2  loadc   0             
+  $85F3  loadc   0             
+  $85F4  loadc   3             
+  $85F5  loadc   4             
+  $85F6  hostcall                ; -> syscall_bridge
+  $85FA  loadc   0             
+  $85FB  loadc   1             
+  $85FC  loadc   1             
+  $85FD  loadc   4             
+  $85FE  hostcall                ; -> syscall_bridge
+  $8602  loadc   0             
+  $8603  loadc   1             
+  $8604  loadc   2             
+  $8605  loadc   4             
+  $8606  hostcall                ; -> syscall_bridge
+  $860A  loadc   0             
+  $860B  loadc   1             
+  $860C  loadc   3             
+  $860D  loadc   4             
+  $860E  hostcall                ; -> syscall_bridge
+  $8612  push   #i8            
+  $8614  push   #i16           
+  $8617  loadc   0             
+  $8618  push   #i8            
+  $861A  hostcall                ; -> syscall_bridge
+  $861E  loadc   1             
+  $861F  push   #i8            
+  $8621  loadc   0             
+  $8622  push   #i16           
+  $8625  loadc   1             
+  $8626  loadc   11            
+  $8627  hostcall                ; -> syscall_bridge
+  $862B  loadc   1             
+  $862C  push   #i16           
+  $862F  loadc   6             
+  $8630  loadc   10            
+  $8631  loadc   7             
+  $8632  loadc   11            
+  $8633  hostcall                ; -> draw_window
+  $8637  push   #i8            
+  $8639  loadc   0             
+  $863A  push   #i8            
+  $863C  push   #i16           
+  $863F  loadc   3             
+  $8640  hostcall                ; -> syscall_bridge
+  $8644  loadc   1             
+  $8645  loadc   3             
+  $8646  hostcall                ; -> screen_fade_loop
+  $864A  loadc   10            
+  $864B  push   #i8            
+  $864D  hostcall                ; -> syscall_bridge
+  $8651  loadc   1             
+  $8652  push   #i16             ; = cobrige
+  $8655  loadc   3             
+  $8656  push   #i8            
+  $8658  loadc   14            
+  $8659  loadc   5             
+  $865A  hostcall                ; -> draw_window
+  $865E  ret                   
+
+render_text_with_names:   ; $865F (native trampoline; body +5)
+  $8664  loadc   0             
+  $8665  stA.b  L              
+  $8668  jmp                   
+  $866B  loadc   0             
+  $866C  stA.b  L              
+  $866F  jmp                   
+  $8672  load    fA[C]         
+  $8673  inc                   
+  $8674  ldA.b[p]              
+  $8675  switch2               
+  $8678  push    f[D]          
+  $8679  load    fA[0]         
+  $867A  op_9D                 
+  $867B  stA    g16            
+  $867E  udiv                  
+  $867F  stA    g16            
+  $8682  udiv                  
+  $8683  stA    g16            
+  $8686  op_92                 
+  $8687  stA    g16            
+  $868A  op_99                 
+  $868B  stA    g16            
+  $868E  udiv                  
+  $868F  stA    g16            
+  $8692  loadc   0             
+  $8693  stA.b  L              
+  $8696  jmp                   
+  $8699  loadc   1             
+  $869A  jmp                   
+  $869D  loadc   4             
+  $869E  ldA    g16'           
+  $86A1  pushA                 
+  $86A2  ldA.b  L              
+  $86A5  popC                  
+  $86A6  add                   
+  $86A7  pushA                 
+  $86A8  push    f[C]          
+  $86A9  hostcall                ; -> name_output
+  $86AD  loadc   4             
+  $86AE  swapAC                
+  $86AF  ldA.b  L              
+  $86B2  add                   
+  $86B3  stA.b  L              
+  $86B6  loadc   4             
+  $86B7  jmp                   
+  $86BA  loadc   3             
+  $86BB  ldA    g16'           
+  $86BE  pushA                 
+  $86BF  ldA.b  L              
+  $86C2  popC                  
+  $86C3  add                   
+  $86C4  pushA                 
+  $86C5  push    f[C]          
+  $86C6  hostcall                ; -> name_output
+  $86CA  loadc   3             
+  $86CB  swapAC                
+  $86CC  ldA.b  L              
+  $86CF  add                   
+  $86D0  stA.b  L              
+  $86D3  loadc   3             
+  $86D4  jmp                   
+  $86D7  loadc   2             
+  $86D8  ldA    g16'           
+  $86DB  pushA                 
+  $86DC  ldA.b  L              
+  $86DF  popC                  
+  $86E0  add                   
+  $86E1  pushA                 
+  $86E2  push    f[C]          
+  $86E3  hostcall                ; -> name_output
+  $86E7  loadc   2             
+  $86E8  swapAC                
+  $86E9  ldA.b  L              
+  $86EC  add                   
+  $86ED  stA.b  L              
+  $86F0  loadc   2             
+  $86F1  swapAC                
+  $86F2  load    fA[C]         
+  $86F3  add                   
+  $86F4  store   fA[C]         
+  $86F5  load    fA[C]         
+  $86F6  ldA.b[p]              
+  $86F7  stA.b  L              
+  $86FA  ldC    #i8            
+  $86FC  eq                    
+  $86FD  skipnz                
+  $8700  ldA.b  L              
+  $8703  brz                     ; -> $86D3
+  $8705  push   g8             
+  $8707  call.ind                ; -> *regA
+  $8708  op_FF                 
+  $8709  shl                   
+  $870A  ldC    #i16           
+  $870D  add                   
+  $870E  ldA.mem               
+  $870F  pushA                 
+  $8710  ldA    g16'           
+  $8713  pushA                 
+  $8714  ldA.b  L              
+  $8717  popC                  
+  $8718  add                   
+  $8719  pushA                 
+  $871A  hostcall                ; -> shift_bytes
+  $871E  loadc   2             
+  $871F  swapAC                
+  $8720  ldA.b  L              
+  $8723  add                   
+  $8724  stA.b  L              
+  $8727  ldA.b  L              
+  $872A  ldC    #i16           
+  $872D  lt.u                  
+  $872E  brz                     ; -> $876B
+  $8730  push   g8             
+  $8732  op_FF                 
+  $8733  op_FF                 
+  $8734  ldC    #i16           
+  $8737  gt.u                  
+  $8738  skipnz                
+  $873B  ldA.b  L              
+  $873E  ldC    #i16           
+  $8741  lt.u                  
+  $8742  brz                     ; -> $87B4
+  $8744  push   g8             
+  $8746  op_FF                 
+  $8747  op_FF                 
+  $8748  ldC    #i16           
+  $874B  gt.u                  
+  $874C  brz                     ; -> $87BE
+  $874E  push   g8             
+  $8750  ldA    g16'           
+  $8753  pushA                 
+  $8754  ldA.b  L              
+  $8757  popC                  
+  $8758  add                   
+  $8759  pushA                 
+  $875A  push    f[C]          
+  $875B  hostcall                ; -> name_output
+  $875F  loadc   2             
+  $8760  swapAC                
+  $8761  ldA.b  L              
+  $8764  add                   
+  $8765  stA.b  L              
+  $8768  loadc   2             
+  $8769  swapAC                
+  $876A  load    fA[C]         
+  $876B  add                   
+  $876C  store   fA[C]         
+  $876D  jmp                   
+  $8770  ldA    g16'           
+  $8773  pushA                 
+  $8774  ldA.b  L              
+  $8777  inc                   
+  $8778  stA.b  L              
+  $877B  dec                   
+  $877C  popC                  
+  $877D  add                   
+  $877E  pushA                 
+  $877F  load    fA[C]         
+  $8780  inc                   
+  $8781  store   fA[C]         
+  $8782  dec                   
+  $8783  ldA.b[p]              
+  $8784  stA.b[pop]            
+  $8785  load    fA[C]         
+  $8786  ldA.b[p]              
+  $8787  ldC    #i16           
+  $878A  eq                    
+  $878B  skipnz                
+  $878E  load    fA[C]         
+  $878F  ldA.b[p]              
+  $8790  ldC    #i16           
+  $8793  eq                    
+  $8794  brz                     ; -> $8742
+  $8796  push   g8             
+  $8798  ldC    g16'           
+  $879B  ldA.b  L              
+  $879E  inc                   
+  $879F  stA.b  L              
+  $87A2  dec                   
+  $87A3  popC                  
+  $87A4  add                   
+  $87A5  pushA                 
+  $87A6  load    fA[C]         
+  $87A7  inc                   
+  $87A8  store   fA[C]         
+  $87A9  dec                   
+  $87AA  ldA.b[p]              
+  $87AB  stA.b[pop]            
+  $87AC  ldA    g16'           
+  $87AF  pushA                 
+  $87B0  ldA.b  L              
+  $87B3  popC                  
+  $87B4  add                   
+  $87B5  pushA                 
+  $87B6  loadc   0             
+  $87B7  stA.b[pop]            
+  $87B8  ldA    g16'           
+  $87BB  pushA                 
+  $87BC  hostcall                ; -> print_string
+  $87C0  load    fA[D]         
+  $87C1  brz                     ; -> $87AB
+  $87C3  push   g8             
+  $87C5  push   #i8            
+  $87C7  hostcall                ; -> syscall_bridge
+  $87CB  jmp                   
+  $87CE  ldA.b  L              
+  $87D1  brz                     ; -> $87BB
+  $87D3  push   g8             
+  $87D5  ldC    g16'           
+  $87D8  ldA.b  L              
+  $87DB  popC                  
+  $87DC  add                   
+  $87DD  pushA                 
+  $87DE  loadc   0             
+  $87DF  stA.b[pop]            
+  $87E0  ldA    g16'           
+  $87E3  pushA                 
+  $87E4  hostcall                ; -> print_string
+  $87E8  load    fA[C]         
+  $87E9  ldA.b[p]              
+  $87EA  skipnz                
+  $87ED  ret                   
+
+render_text_with_names_b:   ; $87EE (native trampoline; body +5)
+  $87F3  loadc   0             
+  $87F4  stA.b  L              
+  $87F7  ldA    g16'           
+  $87FA  store   fA[A]         
+  $87FB  load    fA[C]         
+  $87FC  ldA.b[p]              
+  $87FD  stA.b  L              
+  $8800  ldA.b  L              
+  $8803  loadc   10            
+  $8804  eq                    
+  $8805  skipnz                
+  $8808  ldA.b  L              
+  $880B  skipnz                
+  $880E  push    f[A]          
+  $880F  loadc   0             
+  $8810  stA.b[pop]            
+  $8811  ldA    g16'           
+  $8814  pushA                 
+  $8815  hostcall                ; -> leaf_28AE
+  $8819  store   fA[B]         
+  $881A  load    fA[B]         
+  $881B  loadc   1             
+  $881C  shr                   
+  $881D  load    fC[E]         
+  $881E  add                   
+  $881F  load    fC[B]         
+  $8820  sub                   
+  $8821  stA.w  L              
+  $8824  ldA    g16'           
+  $8827  store   fA[A]         
+  $8828  jmp                   
+  $882B  loadc   0             
+  $882C  stA.b  L              
+  $882F  jmp                   
+  $8832  load    fA[A]         
+  $8833  inc                   
+  $8834  ldA.b[p]              
+  $8835  switch2               
+  $8838  push    f[D]          
+  $8839  load    fA[0]         
+  $883A  loadc   13            
+  $883B  push   g16            
+  $883E  loadc   10            
+  $883F  push   g16            
+  $8842  loadc   10            
+  $8843  push   g16            
+  $8846  loadc   2             
+  $8847  push   g16            
+  $884A  loadc   9             
+  $884B  push   g16            
+  $884E  loadc   10            
+  $884F  push   g16            
+  $8852  loadc   0             
+  $8853  stA.b  L              
+  $8856  jmp                   
+  $8859  loadc   1             
+  $885A  jmp                   
+  $885D  loadc   4             
+  $885E  ldA    g16'           
+  $8861  pushA                 
+  $8862  ldA.b  L              
+  $8865  popC                  
+  $8866  add                   
+  $8867  pushA                 
+  $8868  push    f[A]          
+  $8869  hostcall                ; -> name_output
+  $886D  loadc   4             
+  $886E  swapAC                
+  $886F  ldA.b  L              
+  $8872  add                   
+  $8873  stA.b  L              
+  $8876  loadc   4             
+  $8877  jmp                   
+  $887A  loadc   3             
+  $887B  ldA    g16'           
+  $887E  pushA                 
+  $887F  ldA.b  L              
+  $8882  popC                  
+  $8883  add                   
+  $8884  pushA                 
+  $8885  push    f[A]          
+  $8886  hostcall                ; -> name_output
+  $888A  loadc   3             
+  $888B  swapAC                
+  $888C  ldA.b  L              
+  $888F  add                   
+  $8890  stA.b  L              
+  $8893  loadc   3             
+  $8894  jmp                   
+  $8897  loadc   2             
+  $8898  ldA    g16'           
+  $889B  pushA                 
+  $889C  ldA.b  L              
+  $889F  popC                  
+  $88A0  add                   
+  $88A1  pushA                 
+  $88A2  push    f[A]          
+  $88A3  hostcall                ; -> name_output
+  $88A7  loadc   2             
+  $88A8  swapAC                
+  $88A9  ldA.b  L              
+  $88AC  add                   
+  $88AD  stA.b  L              
+  $88B0  loadc   2             
+  $88B1  swapAC                
+  $88B2  load    fA[A]         
+  $88B3  add                   
+  $88B4  store   fA[A]         
+  $88B5  load    fA[A]         
+  $88B6  ldA.b[p]              
+  $88B7  stA.b  L              
+  $88BA  ldC    #i8            
+  $88BC  eq                    
+  $88BD  skipnz                
+  $88C0  ldA.b  L              
+  $88C3  brz                     ; -> $884F
+  $88C5  ldA    #i8            
+  $88C7  op_99                 
+  $88C8  op_FF                 
+  $88C9  shl                   
+  $88CA  ldC    #i16           
+  $88CD  add                   
+  $88CE  ldA.mem               
+  $88CF  pushA                 
+  $88D0  ldA    g16'           
+  $88D3  pushA                 
+  $88D4  ldA.b  L              
+  $88D7  popC                  
+  $88D8  add                   
+  $88D9  pushA                 
+  $88DA  hostcall                ; -> shift_bytes
+  $88DE  loadc   2             
+  $88DF  swapAC                
+  $88E0  ldA.b  L              
+  $88E3  add                   
+  $88E4  stA.b  L              
+  $88E7  ldA.b  L              
+  $88EA  ldC    #i16           
+  $88ED  lt.u                  
+  $88EE  brz                     ; -> $88EB
+  $88F0  push   g16            
+  $88F3  op_FF                 
+  $88F4  ldC    #i16           
+  $88F7  gt.u                  
+  $88F8  skipnz                
+  $88FB  ldA.b  L              
+  $88FE  ldC    #i16           
+  $8901  lt.u                  
+  $8902  brz                     ; -> $8934
+  $8904  ldA    #i8            
+  $8906  op_FB                 
+  $8907  op_FF                 
+  $8908  ldC    #i16           
+  $890B  gt.u                  
+  $890C  brz                     ; -> $893E
+  $890E  ldA    #i8            
+  $8910  ldA    g16'           
+  $8913  pushA                 
+  $8914  ldA.b  L              
+  $8917  popC                  
+  $8918  add                   
+  $8919  pushA                 
+  $891A  push    f[A]          
+  $891B  hostcall                ; -> name_output
+  $891F  loadc   2             
+  $8920  swapAC                
+  $8921  ldA.b  L              
+  $8924  add                   
+  $8925  stA.b  L              
+  $8928  loadc   2             
+  $8929  swapAC                
+  $892A  load    fA[A]         
+  $892B  add                   
+  $892C  store   fA[A]         
+  $892D  jmp                   
+  $8930  ldA    g16'           
+  $8933  pushA                 
+  $8934  ldA.b  L              
+  $8937  inc                   
+  $8938  stA.b  L              
+  $893B  dec                   
+  $893C  popC                  
+  $893D  add                   
+  $893E  pushA                 
+  $893F  load    fA[A]         
+  $8940  inc                   
+  $8941  store   fA[A]         
+  $8942  dec                   
+  $8943  ldA.b[p]              
+  $8944  stA.b[pop]            
+  $8945  load    fA[A]         
+  $8946  ldA.b[p]              
+  $8947  ldC    #i16           
+  $894A  eq                    
+  $894B  skipnz                
+  $894E  load    fA[A]         
+  $894F  ldA.b[p]              
+  $8950  ldC    #i16           
+  $8953  eq                    
+  $8954  brz                     ; -> $89C2
+  $8956  ldA    #i8            
+  $8958  op_9B                 
+  $8959  op_FF                 
+  $895A  pushA                 
+  $895B  ldA.b  L              
+  $895E  inc                   
+  $895F  stA.b  L              
+  $8962  dec                   
+  $8963  popC                  
+  $8964  add                   
+  $8965  pushA                 
+  $8966  load    fA[A]         
+  $8967  inc                   
+  $8968  store   fA[A]         
+  $8969  dec                   
+  $896A  ldA.b[p]              
+  $896B  stA.b[pop]            
+  $896C  ldA    g16'           
+  $896F  pushA                 
+  $8970  ldA.b  L              
+  $8973  popC                  
+  $8974  add                   
+  $8975  pushA                 
+  $8976  loadc   0             
+  $8977  stA.b[pop]            
+  $8978  ldA    g16'           
+  $897B  pushA                 
+  $897C  hostcall                ; -> print_string
+  $8980  push    f[D]          
+  $8981  push   #i8            
+  $8983  hostcall                ; -> syscall_bridge
+  $8987  jmp                   
+  $898A  ldA.b  L              
+  $898D  brz                     ; -> $8933
+  $898F  ldA    #i8            
+  $8991  op_9B                 
+  $8992  op_FF                 
+  $8993  pushA                 
+  $8994  ldA.b  L              
+  $8997  popC                  
+  $8998  add                   
+  $8999  pushA                 
+  $899A  loadc   0             
+  $899B  stA.b[pop]            
+  $899C  ldA    g16'           
+  $899F  pushA                 
+  $89A0  hostcall                ; -> print_string
+  $89A4  load    fA[A]         
+  $89A5  ldA.b[p]              
+  $89A6  skipnz                
+  $89A9  push   #i16           
+  $89AC  hostcall                ; -> print_string
+  $89B0  ldA    g16'           
+  $89B3  store   fA[A]         
+  $89B4  jmp                   
+  $89B7  load    fA[A]         
+  $89B8  inc                   
+  $89B9  store   fA[A]         
+  $89BA  dec                   
+  $89BB  pushA                 
+  $89BC  ldA.b  L              
+  $89BF  stA.b[pop]            
+  $89C0  load    fA[C]         
+  $89C1  ldA.b[p]              
+  $89C2  brz                     ; -> $898F
+  $89C4  ldA    #i8            
+  $89C6  inc                   
+  $89C7  store   fA[C]         
+  $89C8  jmp                   
+  $89CB  ret                   
+
+show_victory_message:   ; $89CC (native trampoline; body +5)
+  $89D1  push.w L              
+  $89D4  hostcall                ; -> c0b1_name_out
+  $89D8  pushA                 
+  $89D9  push   #i16             ; = the_victory_of_s_nfinally_en
+  $89DC  hostcall                ; -> show_prompt_str
+  $89E0  call.n                  ; -> poll_cursor
+  $89E3  call.n                  ; -> msg_music_stop
+  $89E6  loadc   0             
+  $89E7  loadc   3             
+  $89E8  hostcall                ; -> screen_fade_loop
+  $89EC  ret                   
+
+show_victory_detail:   ; $89ED (native trampoline; body +5)
+  $89F2  loadc   1             
+  $89F3  push   #i16           
+  $89F6  loadc   1             
+  $89F7  loadc   13            
+  $89F8  loadc   5             
+  $89F9  loadc   2             
+  $89FA  hostcall                ; -> draw_window
+  $89FE  push   #i8            
+  $8A00  loadc   13            
+  $8A01  loadc   6             
+  $8A02  loadc   2             
+  $8A03  hostcall                ; -> draw_two
+  $8A07  loadc   0             
+  $8A08  hostcall                ; -> rec_ptr_lord
+  $8A0C  loadc   14            
+  $8A0D  ldA.b[p]              
+  $8A0E  pushA                 
+  $8A0F  hostcall                ; -> find_officer
+  $8A13  store   fA[A]         
+  $8A14  load    fA[A]         
+  $8A15  ldC    #i16           
+  $8A18  add                   
+  $8A19  ldA.b[p]              
+  $8A1A  store   fA[B]         
+  $8A1B  loadc   0             
+  $8A1C  load    fA[B]         
+  $8A1D  addA   #i8            
+  $8A1F  pushA                 
+  $8A20  loadc   6             
+  $8A21  loadc   2             
+  $8A22  hostcall                ; -> draw_status_panel
+  $8A26  load    fA[B]         
+  $8A27  shl                   
+  $8A28  ldC    #i16           
+  $8A2B  add                   
+  $8A2C  ldA.mem               
+  $8A2D  pushA                 
+  $8A2E  push   #i16           
+  $8A31  hostcall                ; -> format_print
+  $8A35  push.w L              
+  $8A38  hostcall                ; -> c0b1_name_out
+  $8A3C  pushA                 
+  $8A3D  push   #i16             ; = the_victory_of_s_nfinally_en_9838
+  $8A40  hostcall                ; -> show_prompt_str
+  $8A44  call.n                  ; -> poll_cursor
+  $8A47  call.n                  ; -> msg_music_stop
+  $8A4A  loadc   0             
+  $8A4B  loadc   3             
+  $8A4C  hostcall                ; -> screen_fade_loop
+  $8A50  ret                   
+
+show_titled_scene_wrap:   ; $8A51 (native trampoline; body +5)
+  $8A56  call.n                  ; -> show_titled_scene
+  $8A59  jmp                   
+
+setup_scene_regs:   ; $8A5C (native trampoline; body +5)
+  $8A61  loadc   0             
+  $8A62  loadc   0             
+  $8A63  loadc   1             
+  $8A64  loadc   4             
+  $8A65  hostcall                ; -> syscall_bridge
+  $8A69  loadc   0             
+  $8A6A  loadc   1             
+  $8A6B  loadc   1             
+  $8A6C  loadc   4             
+  $8A6D  hostcall                ; -> syscall_bridge
+  $8A71  loadc   0             
+  $8A72  loadc   0             
+  $8A73  loadc   2             
+  $8A74  loadc   4             
+  $8A75  hostcall                ; -> syscall_bridge
+  $8A79  loadc   0             
+  $8A7A  loadc   1             
+  $8A7B  loadc   2             
+  $8A7C  loadc   4             
+  $8A7D  hostcall                ; -> syscall_bridge
+  $8A81  loadc   0             
+  $8A82  loadc   0             
+  $8A83  loadc   3             
+  $8A84  loadc   4             
+  $8A85  hostcall                ; -> syscall_bridge
+  $8A89  loadc   0             
+  $8A8A  loadc   1             
+  $8A8B  loadc   3             
+  $8A8C  loadc   4             
+  $8A8D  hostcall                ; -> syscall_bridge
+  $8A91  loadc   8             
+  $8A92  hostcall                ; -> syscall_bridge
+  $8A96  loadc   0             
+  $8A97  loadc   0             
+  $8A98  loadc   1             
+  $8A99  push   #i8            
+  $8A9B  hostcall                ; -> syscall_bridge
+  $8A9F  loadc   0             
+  $8AA0  loadc   0             
+  $8AA1  loadc   2             
+  $8AA2  push   #i8            
+  $8AA4  hostcall                ; -> syscall_bridge
+  $8AA8  loadc   0             
+  $8AA9  loadc   0             
+  $8AAA  loadc   3             
+  $8AAB  push   #i8            
+  $8AAD  hostcall                ; -> syscall_bridge
+  $8AB1  ret                   
+
+calc_scaled_pos:   ; $8AB2 (native trampoline; body +5)
+  $8AB7  ldA    g8             
+  $8AB9  op_B7                 
+  $8ABB  op_B7                 
+  $8ABD  ldA    g8             
+  $8ABF  shl                   
+  $8AC0  shl                   
+  $8AC1  ldC    #i16           
+  $8AC4  add                   
+  $8AC5  ldA.mem               
+  $8AC6  op_B7                 
+  $8AC8  op_B7                 
+  $8ACA  op_B7                 
+  $8ACC  op_B7                 
+  $8ACE  load    fC[0]         
+  $8ACF  store   fA[7]         
+  $8AD0  load    fA[0]         
+  $8AD1  load    fA[0]         
+  $8AD2  op_B7                 
+  $8AD4  op_B7                 
+  $8AD8  ldA    g8             
+  $8ADA  op_B7                 
+  $8ADC  op_B7                 
+  $8ADE  ldA    g8             
+  $8AE0  shl                   
+  $8AE1  shl                   
+  $8AE2  ldC    #i16           
+  $8AE5  add                   
+  $8AE6  ldA.mem               
+  $8AE7  op_B7                 
+  $8AE9  op_B7                 
+  $8AEB  op_B7                 
+  $8AED  op_B7                 
+  $8AEF  load    fC[0]         
+  $8AF0  store   fA[7]         
+  $8AF1  load    fA[0]         
+  $8AF2  load    fA[0]         
+  $8AF3  op_B7                 
+  $8AF5  op_B7                 
+  $8AF9  push    f[C]          
+  $8AFA  op_B7                 
+  $8AFE  op_B7                 
+  $8B00  load    fC[E]         
+  $8B01  add                   
+  $8B02  stA.w[pop]            
+  $8B03  push    f[D]          
+  $8B04  op_B7                 
+  $8B08  op_B7                 
+  $8B0A  load    fC[F]         
+  $8B0B  add                   
+  $8B0C  stA.w[pop]            
+  $8B0D  ret                   
+
+play_ending_scene_a:   ; $8B0E (native trampoline; body +5)
+  $8B13  loadc   0             
+  $8B14  push   #i8            
+  $8B16  hostcall                ; -> syscall_bridge
+  $8B1A  call.n                  ; -> setup_scene_regs
+  $8B1D  push   #i8            
+  $8B1F  loadc   1             
+  $8B20  push   #i8            
+  $8B22  hostcall                ; -> syscall_bridge
+  $8B26  push   #i8            
+  $8B28  loadc   2             
+  $8B29  push   #i8            
+  $8B2B  hostcall                ; -> syscall_bridge
+  $8B2F  loadc   8             
+  $8B30  push.w L              
+  $8B33  loadc   0             
+  $8B34  push   #i8            
+  $8B36  hostcall                ; -> syscall_bridge
+  $8B3A  loadc   2             
+  $8B3B  push   #i8            
+  $8B3D  loadc   0             
+  $8B3E  push   #i8            
+  $8B40  push   #i8            
+  $8B42  loadc   11            
+  $8B43  hostcall                ; -> syscall_bridge
+  $8B47  loadc   0             
+  $8B48  store   fA[A]         
+  $8B49  push   #i8            
+  $8B4B  load    fA[A]         
+  $8B4C  ldC    #i16           
+  $8B4F  mul16                 
+  $8B50  addA   #i16           
+  $8B53  pushA                 
+  $8B54  loadc   4             
+  $8B55  load    fA[A]         
+  $8B56  shl                   
+  $8B57  shl                   
+  $8B58  pushA                 
+  $8B59  loadc   13            
+  $8B5A  hostcall                ; -> syscall_bridge
+  $8B5E  load    fA[A]         
+  $8B5F  inc                   
+  $8B60  store   fA[A]         
+  $8B61  load    fA[A]         
+  $8B62  loadc   6             
+  $8B63  ge.s                  
+  $8B64  skipnz                
+  $8B67  loadc   2             
+  $8B68  push   #i16           
+  $8B6B  push   #i8            
+  $8B6D  push   #i8            
+  $8B6F  loadc   0             
+  $8B70  loadc   0             
+  $8B71  hostcall                ; -> draw_window
+  $8B75  loadc   2             
+  $8B76  push   #i16           
+  $8B79  push   #i8            
+  $8B7B  push   #i8            
+  $8B7D  push   #i8            
+  $8B7F  loadc   0             
+  $8B80  hostcall                ; -> draw_window
+  $8B84  push   #i8            
+  $8B86  push   #i8            
+  $8B88  push   #i8            
+  $8B8A  push   #i16           
+  $8B8D  loadc   3             
+  $8B8E  hostcall                ; -> syscall_bridge
+  $8B92  push   #i8            
+  $8B94  push   #i16           
+  $8B97  push   #i8            
+  $8B99  push   #i16           
+  $8B9C  loadc   3             
+  $8B9D  hostcall                ; -> syscall_bridge
+  $8BA1  push   #i8            
+  $8BA3  push   #i16           
+  $8BA6  loadc   1             
+  $8BA7  loadc   15            
+  $8BA8  loadc   3             
+  $8BA9  loadc   1             
+  $8BAA  push   #i8            
+  $8BAC  push   #i8            
+  $8BAE  push   #i8            
+  $8BB0  hostcall                ; -> syscall_bridge
+  $8BB4  loadc   1             
+  $8BB5  loadc   4             
+  $8BB6  hostcall                ; -> screen_fade_loop
+  $8BBA  push   #i8            
+  $8BBC  push   #i8            
+  $8BBE  hostcall                ; -> syscall_bridge
+  $8BC2  ldA    #i8            
+  $8BC4  store   fA[7]         
+  $8BC5  ldA    #i8            
+  $8BC7  store   fA[6]         
+  $8BC8  ldA    #i8            
+  $8BCA  store   fA[5]         
+  $8BCB  loadc   0             
+  $8BCC  store   fA[A]         
+  $8BCD  push   #i16           
+  $8BD0  push   #i16           
+  $8BD3  loadc   0             
+  $8BD4  push   #i8            
+  $8BD6  hostcall                ; -> syscall_bridge
+  $8BDA  load    fA[A]         
+  $8BDB  shl                   
+  $8BDC  ldC    #i16           
+  $8BDF  add                   
+  $8BE0  ldA.mem               
+  $8BE1  addA   #i8            
+  $8BE3  shl                   
+  $8BE4  ldC    #i16           
+  $8BE7  add                   
+  $8BE8  pushA                 
+  $8BE9  hostcall                ; -> draw_obj
+  $8BED  store   fA[1]         
+  $8BEE  loadc   1             
+  $8BEF  load    fA[A]         
+  $8BF0  shl                   
+  $8BF1  ldC    #i16           
+  $8BF4  add                   
+  $8BF5  ldA.mem               
+  $8BF6  loadc   5             
+  $8BF7  eq                    
+  $8BF8  brz                     ; -> $8BFA
+  $8BFA  ldC    #i16           
+  $8BFD  jmp                   
+  $8C00  ldA    #i8            
+  $8C02  pushA                 
+  $8C03  push    f[1]          
+  $8C04  push   #i8            
+  $8C06  loadc   1             
+  $8C07  loadc   11            
+  $8C08  hostcall                ; -> syscall_bridge
+  $8C0C  loadc   1             
+  $8C0D  push   #i16           
+  $8C10  loadc   6             
+  $8C11  loadc   5             
+  $8C12  load    fA[A]         
+  $8C13  shl                   
+  $8C14  shl                   
+  $8C15  ldC    #i16           
+  $8C18  add                   
+  $8C19  ldA.mem               
+  $8C1A  pushA                 
+  $8C1B  load    fA[A]         
+  $8C1C  shl                   
+  $8C1D  shl                   
+  $8C1E  ldC    #i16           
+  $8C21  add                   
+  $8C22  ldA.mem               
+  $8C23  pushA                 
+  $8C24  hostcall                ; -> draw_window
+  $8C28  loadc   0             
+  $8C29  load    fA[A]         
+  $8C2A  shl                   
+  $8C2B  ldC    #i16           
+  $8C2E  add                   
+  $8C2F  ldA.mem               
+  $8C30  addA   #i8            
+  $8C32  shl                   
+  $8C33  loadc   5             
+  $8C34  mul                   
+  $8C35  ldC    #i16           
+  $8C38  add                   
+  $8C39  op_B7                 
+  $8C3B  op_B7                 
+  $8C3D  push.w L              
+  $8C40  push   #i8            
+  $8C42  hostcall                ; -> syscall_bridge
+  $8C46  push   #i8            
+  $8C48  push   #i8            
+  $8C4A  push.w L              
+  $8C4D  push   #i8            
+  $8C4F  hostcall                ; -> syscall_bridge
+  $8C53  loadc   2             
+  $8C54  loadc   0             
+  $8C55  push   #i16           
+  $8C58  hostcall                ; -> color_math_fade
+  $8C5C  loadc   15            
+  $8C5D  push   #i8            
+  $8C5F  hostcall                ; -> syscall_bridge
+  $8C63  load    fA[1]         
+  $8C64  addA   #i16           
+  $8C67  store   fA[1]         
+  $8C68  loadc   1             
+  $8C69  load    fA[A]         
+  $8C6A  shl                   
+  $8C6B  ldC    #i16           
+  $8C6E  add                   
+  $8C6F  ldA.mem               
+  $8C70  loadc   5             
+  $8C71  eq                    
+  $8C72  brz                     ; -> $8CEE
+  $8C74  ldC    #i16           
+  $8C77  jmp                   
+  $8C7A  ldA    #i8            
+  $8C7C  pushA                 
+  $8C7D  push    f[1]          
+  $8C7E  push   #i8            
+  $8C80  loadc   1             
+  $8C81  loadc   11            
+  $8C82  hostcall                ; -> syscall_bridge
+  $8C86  loadc   1             
+  $8C87  push   #i16           
+  $8C8A  loadc   6             
+  $8C8B  loadc   5             
+  $8C8C  load    fA[A]         
+  $8C8D  shl                   
+  $8C8E  shl                   
+  $8C8F  ldC    #i16           
+  $8C92  add                   
+  $8C93  ldA.mem               
+  $8C94  pushA                 
+  $8C95  load    fA[A]         
+  $8C96  shl                   
+  $8C97  shl                   
+  $8C98  ldC    #i16           
+  $8C9B  add                   
+  $8C9C  ldA.mem               
+  $8C9D  pushA                 
+  $8C9E  hostcall                ; -> draw_window
+  $8CA2  loadc   5             
+  $8CA3  push   #i8            
+  $8CA5  hostcall                ; -> syscall_bridge
+  $8CA9  load    fA[1]         
+  $8CAA  addA   #i16           
+  $8CAD  store   fA[1]         
+  $8CAE  loadc   1             
+  $8CAF  load    fA[A]         
+  $8CB0  shl                   
+  $8CB1  ldC    #i16           
+  $8CB4  add                   
+  $8CB5  ldA.mem               
+  $8CB6  loadc   5             
+  $8CB7  eq                    
+  $8CB8  brz                     ; -> $8C7A
+  $8CBA  ldC    #i16           
+  $8CBD  jmp                   
+  $8CC0  ldA    #i8            
+  $8CC2  pushA                 
+  $8CC3  push    f[1]          
+  $8CC4  push   #i8            
+  $8CC6  loadc   1             
+  $8CC7  loadc   11            
+  $8CC8  hostcall                ; -> syscall_bridge
+  $8CCC  loadc   1             
+  $8CCD  push   #i16           
+  $8CD0  loadc   6             
+  $8CD1  loadc   5             
+  $8CD2  load    fA[A]         
+  $8CD3  shl                   
+  $8CD4  shl                   
+  $8CD5  ldC    #i16           
+  $8CD8  add                   
+  $8CD9  ldA.mem               
+  $8CDA  pushA                 
+  $8CDB  load    fA[A]         
+  $8CDC  shl                   
+  $8CDD  shl                   
+  $8CDE  ldC    #i16           
+  $8CE1  add                   
+  $8CE2  ldA.mem               
+  $8CE3  pushA                 
+  $8CE4  hostcall                ; -> draw_window
+  $8CE8  loadc   15            
+  $8CE9  push   #i8            
+  $8CEB  hostcall                ; -> syscall_bridge
+  $8CEF  loadc   3             
+  $8CF0  loadc   1             
+  $8CF1  push   #i16           
+  $8CF4  hostcall                ; -> color_math_fade
+  $8CF8  loadc   0             
+  $8CF9  loadc   6             
+  $8CFA  loadc   5             
+  $8CFB  load    fA[A]         
+  $8CFC  shl                   
+  $8CFD  shl                   
+  $8CFE  ldC    #i16           
+  $8D01  add                   
+  $8D02  ldA.mem               
+  $8D03  pushA                 
+  $8D04  load    fA[A]         
+  $8D05  shl                   
+  $8D06  shl                   
+  $8D07  ldC    #i16           
+  $8D0A  add                   
+  $8D0B  ldA.mem               
+  $8D0C  pushA                 
+  $8D0D  loadc   1             
+  $8D0E  loadc   5             
+  $8D0F  hostcall                ; -> syscall_bridge
+  $8D13  push    f[5]          
+  $8D14  load    fA[A]         
+  $8D15  shl                   
+  $8D16  ldC    #i16           
+  $8D19  add                   
+  $8D1A  ldA.mem               
+  $8D1B  pushA                 
+  $8D1C  push    f[6]          
+  $8D1D  push    f[7]          
+  $8D1E  ldA    g16'           
+  $8D21  pushA                 
+  $8D22  ldA    g16'           
+  $8D25  pushA                 
+  $8D26  hostcall                ; -> calc_scaled_pos
+  $8D2A  push   #i8            
+  $8D2C  loadc   0             
+  $8D2D  load    fA[A]         
+  $8D2E  shl                   
+  $8D2F  ldC    #i16           
+  $8D32  add                   
+  $8D33  ldA.mem               
+  $8D34  loadc   3             
+  $8D35  mul                   
+  $8D36  ldC    #i16           
+  $8D39  add                   
+  $8D3A  pushA                 
+  $8D3B  loadc   2             
+  $8D3C  loadc   2             
+  $8D3D  push   g8             
+  $8D3F  push    f[0]          
+  $8D40  load    fA[A]         
+  $8D41  shl                   
+  $8D42  shl                   
+  $8D43  pushA                 
+  $8D44  loadc   9             
+  $8D45  hostcall                ; -> syscall_bridge
+  $8D49  load    fA[A]         
+  $8D4A  inc                   
+  $8D4B  store   fA[A]         
+  $8D4C  load    fA[A]         
+  $8D4D  loadc   6             
+  $8D4E  ge.s                  
+  $8D4F  skipnz                
+  $8D52  push   #i16           
+  $8D55  loadc   0             
+  $8D56  loadc   0             
+  $8D57  push   #i8            
+  $8D59  hostcall                ; -> syscall_bridge
+  $8D5D  ldA    #i16           
+  $8D60  store   fA[3]         
+  $8D61  loadc   0             
+  $8D62  store   fA[2]         
+  $8D63  loadc   0             
+  $8D64  store   fA[9]         
+  $8D65  loadc   4             
+  $8D66  store   fA[8]         
+  $8D67  jmp                   
+  $8D6A  load    fA[9]         
+  $8D6B  ldC    #i16           
+  $8D6E  le.s                  
+  $8D6F  brz                     ; -> $8D16
+  $8D71  push   #i8            
+  $8D73  ldC    #i16           
+  $8D76  eq                    
+  $8D77  brz                     ; -> $8D06
+  $8D79  push   #i8            
+  $8D7B  push   #i8            
+  $8D7D  push   #i16           
+  $8D80  push   #i16           
+  $8D83  loadc   0             
+  $8D84  push   #i16           
+  $8D87  push   #i8            
+  $8D89  hostcall                ; -> syscall_bridge
+  $8D8D  ldA    #i8            
+  $8D8F  swapAC                
+  $8D90  load    fA[7]         
+  $8D91  sub                   
+  $8D92  store   fA[7]         
+  $8D93  ldA    #i8            
+  $8D95  swapAC                
+  $8D96  load    fA[6]         
+  $8D97  add                   
+  $8D98  store   fA[6]         
+  $8D99  loadc   10            
+  $8D9A  swapAC                
+  $8D9B  load    fA[3]         
+  $8D9C  sub                   
+  $8D9D  store   fA[3]         
+  $8D9E  loadc   6             
+  $8D9F  swapAC                
+  $8DA0  load    fA[2]         
+  $8DA1  add                   
+  $8DA2  store   fA[2]         
+  $8DA3  loadc   0             
+  $8DA4  store   fA[8]         
+  $8DA5  load    fA[9]         
+  $8DA6  loadc   6             
+  $8DA7  sdiv                  
+  $8DA8  skipnz                
+  $8DAB  load    fA[8]         
+  $8DAC  skipnz                
+  $8DAF  loadc   0             
+  $8DB0  jmp                   
+  $8DB3  load    fA[8]         
+  $8DB4  dec                   
+  $8DB5  store   fA[8]         
+  $8DB6  load    fA[9]         
+  $8DB7  loadc   6             
+  $8DB8  sdiv                  
+  $8DB9  skipnz                
+  $8DBC  load    fA[5]         
+  $8DBD  ldC    #i8            
+  $8DBF  le.s                  
+  $8DC0  brz                     ; -> $8D8A
+  $8DC2  push   #i8            
+  $8DC4  dec                   
+  $8DC5  jmp                   
+  $8DC8  ldA    #i8            
+  $8DCA  store   fA[5]         
+  $8DCB  load    fA[5]         
+  $8DCC  addA   #i8            
+  $8DCE  loadc   12            
+  $8DCF  sdivmod               
+  $8DD0  pushA                 
+  $8DD1  loadc   3             
+  $8DD2  popC                  
+  $8DD3  sub                   
+  $8DD4  store   fA[4]         
+  $8DD5  loadc   0             
+  $8DD6  store   fA[A]         
+  $8DD7  loadc   0             
+  $8DD8  store   fA[B]         
+  $8DD9  push    f[5]          
+  $8DDA  load    fA[A]         
+  $8DDB  shl                   
+  $8DDC  ldC    #i16           
+  $8DDF  add                   
+  $8DE0  ldA.mem               
+  $8DE1  load    fC[9]         
+  $8DE2  add                   
+  $8DE3  ldC    #i8            
+  $8DE5  udiv                  
+  $8DE6  pushA                 
+  $8DE7  push    f[6]          
+  $8DE8  push    f[7]          
+  $8DE9  ldA    g16'           
+  $8DEC  pushA                 
+  $8DED  ldA    g16'           
+  $8DF0  pushA                 
+  $8DF1  hostcall                ; -> calc_scaled_pos
+  $8DF5  load    fA[4]         
+  $8DF6  switch                
+  $8DF7  load    fA[0]         
+  $8DF8  load    fA[0]         
+  $8DF9  load    fA[4]         
+  $8DFA  load    fA[0]         
+  $8DFB  op_98                 
+  $8DFC  push   #i16           
+  $8DFF  push    f[F]          
+  $8E00  push   #i16           
+  $8E03  push   #i8            
+  $8E05  load    fA[9]         
+  $8E06  loadc   3             
+  $8E07  sdiv                  
+  $8E08  switch2               
+  $8E0B  load    fA[0]         
+  $8E0C  load    fA[0]         
+  $8E0D  load    fC[9]         
+  $8E0E  push   #i16           
+  $8E11  store   fA[9]         
+  $8E12  push   #i16           
+  $8E15  push    f[4]          
+  $8E16  push   #i16           
+  $8E19  load    fA[A]         
+  $8E1A  ldC    #i16           
+  $8E1D  mul16                 
+  $8E1E  addA   #i16           
+  $8E21  store   fA[1]         
+  $8E22  jmp                   
+  $8E25  loadc   1             
+  $8E26  jmp                   
+  $8E29  load    fA[A]         
+  $8E2A  ldC    #i16           
+  $8E2D  mul16                 
+  $8E2E  addA   #i16           
+  $8E31  jmp                   
+  $8E34  load    fA[A]         
+  $8E35  ldC    #i16           
+  $8E38  mul16                 
+  $8E39  addA   #i16           
+  $8E3C  jmp                   
+  $8E3F  load    fA[9]         
+  $8E40  loadc   2             
+  $8E41  sdiv                  
+  $8E42  switch2               
+  $8E45  load    fA[0]         
+  $8E46  load    fA[0]         
+  $8E47  loadc   15            
+  $8E48  push   #i16           
+  $8E4B  loadc   10            
+  $8E4C  push   #i16           
+  $8E4F  load    fA[A]         
+  $8E50  ldC    #i16           
+  $8E53  mul16                 
+  $8E54  addA   #i16           
+  $8E57  jmp                   
+  $8E5A  load    fA[A]         
+  $8E5B  ldC    #i16           
+  $8E5E  mul16                 
+  $8E5F  addA   #i16           
+  $8E62  jmp                   
+  $8E65  loadc   1             
+  $8E66  store   fA[B]         
+  $8E67  load    fA[9]         
+  $8E68  loadc   2             
+  $8E69  sdiv                  
+  $8E6A  switch2               
+  $8E6D  load    fA[0]         
+  $8E6E  load    fA[0]         
+  $8E6F  loadc   7             
+  $8E70  push   #i16           
+  $8E73  ldA    g16            
+  $8E76  push   #i16           
+  $8E79  mul32  #              
+  $8E7C  addA   #i16           
+  $8E7F  jmp                   
+  $8E82  load    fA[A]         
+  $8E83  ldC    #i16           
+  $8E86  mul16                 
+  $8E87  addA   #i16           
+  $8E8A  jmp                   
+  $8E8D  load    fA[A]         
+  $8E8E  ldC    #i16           
+  $8E91  mul16                 
+  $8E92  addA   #i16           
+  $8E95  store   fA[1]         
+  $8E96  loadc   1             
+  $8E97  store   fA[B]         
+  $8E98  push   #i8            
+  $8E9A  push    f[1]          
+  $8E9B  load    fA[B]         
+  $8E9C  skipnz                
+  $8E9F  loadc   4             
+  $8EA0  pushA                 
+  $8EA1  load    fA[A]         
+  $8EA2  shl                   
+  $8EA3  shl                   
+  $8EA4  pushA                 
+  $8EA5  loadc   13            
+  $8EA6  hostcall                ; -> syscall_bridge
+  $8EAA  load    fA[B]         
+  $8EAB  brz                     ; -> $8E8D
+  $8EAD  push   #i16           
+  $8EB0  push   #i8            
+  $8EB2  hostcall                ; -> syscall_bridge
+  $8EB6  loadc   3             
+  $8EB7  loadc   5             
+  $8EB8  push   #i8            
+  $8EBA  hostcall                ; -> syscall_bridge
+  $8EBE  loadc   3             
+  $8EBF  loadc   9             
+  $8EC0  push   #i8            
+  $8EC2  hostcall                ; -> syscall_bridge
+  $8EC6  loadc   3             
+  $8EC7  loadc   13            
+  $8EC8  push   #i8            
+  $8ECA  hostcall                ; -> syscall_bridge
+  $8ECE  loadc   3             
+  $8ECF  push   #i8            
+  $8ED1  push   #i8            
+  $8ED3  hostcall                ; -> syscall_bridge
+  $8ED7  loadc   3             
+  $8ED8  push   #i8            
+  $8EDA  push   #i8            
+  $8EDC  hostcall                ; -> syscall_bridge
+  $8EE0  push   #i8            
+  $8EE2  loadc   0             
+  $8EE3  load    fA[A]         
+  $8EE4  shl                   
+  $8EE5  ldC    #i16           
+  $8EE8  add                   
+  $8EE9  ldA.mem               
+  $8EEA  loadc   3             
+  $8EEB  mul                   
+  $8EEC  ldC    #i16           
+  $8EEF  add                   
+  $8EF0  pushA                 
+  $8EF1  load    fA[B]         
+  $8EF2  brz                     ; -> $8EED
+  $8EF4  push   #i16           
+  $8EF7  op_FA                 
+  $8EF8  push   #i16           
+  $8EFB  load    fA[B]         
+  $8EFC  brz                     ; -> $8F01
+  $8EFE  addA   #i8            
+  $8F00  jmp                   
+  $8F03  loadc   2             
+  $8F04  pushA                 
+  $8F05  push   g8             
+  $8F07  push    f[0]          
+  $8F08  load    fA[A]         
+  $8F09  shl                   
+  $8F0A  shl                   
+  $8F0B  pushA                 
+  $8F0C  loadc   9             
+  $8F0D  hostcall                ; -> syscall_bridge
+  $8F11  load    fA[A]         
+  $8F12  inc                   
+  $8F13  store   fA[A]         
+  $8F14  load    fA[A]         
+  $8F15  loadc   6             
+  $8F16  ge.s                  
+  $8F17  skipnz                
+  $8F1A  load    fA[2]         
+  $8F1B  ldC    #i16           
+  $8F1E  and                   
+  $8F1F  pushA                 
+  $8F20  load    fA[3]         
+  $8F21  ldC    #i16           
+  $8F24  and                   
+  $8F25  pushA                 
+  $8F26  loadc   2             
+  $8F27  push   #i8            
+  $8F29  hostcall                ; -> syscall_bridge
+  $8F2D  load    fA[8]         
+  $8F2E  brz                     ; -> $8F68
+  $8F30  addA   #i8            
+  $8F32  push   #i8            
+  $8F34  hostcall                ; -> syscall_bridge
+  $8F38  load    fA[9]         
+  $8F39  inc                   
+  $8F3A  store   fA[9]         
+  $8F3B  load    fA[9]         
+  $8F3C  ldC    #i16           
+  $8F3F  ge.s                  
+  $8F40  skipnz                
+  $8F43  loadc   8             
+  $8F44  hostcall                ; -> syscall_bridge
+  $8F48  loadc   0             
+  $8F49  loadc   4             
+  $8F4A  hostcall                ; -> screen_fade_loop
+  $8F4E  push   #i8            
+  $8F50  push   #i16           
+  $8F53  loadc   0             
+  $8F54  loadc   7             
+  $8F55  loadc   3             
+  $8F56  loadc   0             
+  $8F57  push   #i8            
+  $8F59  push   #i8            
+  $8F5B  push   #i8            
+  $8F5D  hostcall                ; -> syscall_bridge
+  $8F61  push   #i8            
+  $8F63  hostcall                ; -> syscall_bridge
+  $8F67  ret                   
+
+play_pan_scene:   ; $8F68 (native trampoline; body +5)
+  $8F6D  call.n                  ; -> setup_scene_regs
+  $8F70  push   #i16           
+  $8F73  loadc   0             
+  $8F74  loadc   0             
+  $8F75  push   #i8            
+  $8F77  hostcall                ; -> syscall_bridge
+  $8F7B  loadc   8             
+  $8F7C  push.w L              
+  $8F7F  loadc   0             
+  $8F80  push   #i8            
+  $8F82  hostcall                ; -> syscall_bridge
+  $8F86  loadc   2             
+  $8F87  push   #i8            
+  $8F89  loadc   0             
+  $8F8A  push   #i16           
+  $8F8D  loadc   1             
+  $8F8E  loadc   11            
+  $8F8F  hostcall                ; -> syscall_bridge
+  $8F93  loadc   1             
+  $8F94  push   #i8            
+  $8F96  push   #i16           
+  $8F99  loadc   1             
+  $8F9A  push   #i16           
+  $8F9D  loadc   11            
+  $8F9E  hostcall                ; -> syscall_bridge
+  $8FA2  push   #i8            
+  $8FA4  push   #i8            
+  $8FA6  push   #i8            
+  $8FA8  push   #i16           
+  $8FAB  loadc   3             
+  $8FAC  hostcall                ; -> syscall_bridge
+  $8FB0  push   #i8            
+  $8FB2  push   #i16           
+  $8FB5  loadc   3             
+  $8FB6  loadc   13            
+  $8FB7  loadc   0             
+  $8FB8  loadc   2             
+  $8FB9  loadc   1             
+  $8FBA  loadc   6             
+  $8FBB  hostcall                ; -> syscall_bridge
+  $8FBF  push   #i8            
+  $8FC1  push   #i16           
+  $8FC4  loadc   3             
+  $8FC5  loadc   13            
+  $8FC6  push   #i8            
+  $8FC8  loadc   2             
+  $8FC9  loadc   1             
+  $8FCA  loadc   6             
+  $8FCB  hostcall                ; -> syscall_bridge
+  $8FCF  loadc   2             
+  $8FD0  push   #i16           
+  $8FD3  push   #i8            
+  $8FD5  loadc   13            
+  $8FD6  loadc   3             
+  $8FD7  loadc   2             
+  $8FD8  hostcall                ; -> draw_window
+  $8FDC  push   #i8            
+  $8FDE  push   #i8            
+  $8FE0  push   #i8            
+  $8FE2  push   #i16           
+  $8FE5  loadc   3             
+  $8FE6  hostcall                ; -> syscall_bridge
+  $8FEA  loadc   10            
+  $8FEB  loadc   15            
+  $8FEC  hostcall                ; -> set_word_51F2
+  $8FF0  push   #i16           
+  $8FF3  hostcall                ; -> print_string
+  $8FF7  push.w L              
+  $8FFA  hostcall                ; -> print_string
+  $8FFE  loadc   1             
+  $8FFF  loadc   4             
+  $9000  hostcall                ; -> screen_fade_loop
+  $9004  loadc   0             
+  $9005  store   fA[B]         
+  $9006  push    f[B]          
+  $9007  loadc   0             
+  $9008  loadc   2             
+  $9009  push   #i8            
+  $900B  hostcall                ; -> syscall_bridge
+  $900F  push   #i8            
+  $9011  push   #i8            
+  $9013  push   #i8            
+  $9015  load    fA[B]         
+  $9016  loadc   4             
+  $9017  sdivmod               
+  $9018  loadc   3             
+  $9019  sdiv                  
+  $901A  loadc   5             
+  $901B  mul                   
+  $901C  ldC    #i16           
+  $901F  add                   
+  $9020  pushA                 
+  $9021  loadc   3             
+  $9022  hostcall                ; -> syscall_bridge
+  $9026  loadc   4             
+  $9027  push   #i8            
+  $9029  hostcall                ; -> syscall_bridge
+  $902D  load    fA[B]         
+  $902E  inc                   
+  $902F  store   fA[B]         
+  $9030  load    fA[B]         
+  $9031  ldC    #i16           
+  $9034  ge.s                  
+  $9035  skipnz                
+  $9038  push   #i8            
+  $903A  push   #i8            
+  $903C  hostcall                ; -> syscall_bridge
+  $9040  loadc   0             
+  $9041  loadc   5             
+  $9042  hostcall                ; -> screen_fade_loop
+  $9046  push   #i8            
+  $9048  hostcall                ; -> syscall_bridge
+  $904C  ret                   
+
+play_narrative_scene:   ; $904D (native trampoline; body +5)
+  $9052  call.n                  ; -> setup_scene_regs
+  $9055  loadc   8             
+  $9056  push.w L              
+  $9059  loadc   0             
+  $905A  push   #i8            
+  $905C  hostcall                ; -> syscall_bridge
+  $9060  loadc   2             
+  $9061  push   #i8            
+  $9063  loadc   0             
+  $9064  push   #i16           
+  $9067  push   #i8            
+  $9069  loadc   11            
+  $906A  hostcall                ; -> syscall_bridge
+  $906E  loadc   10            
+  $906F  loadc   1             
+  $9070  hostcall                ; -> set_word_51F2
+  $9074  push   #i16           
+  $9077  hostcall                ; -> print_string
+  $907B  push.w L              
+  $907E  hostcall                ; -> print_string
+  $9082  push   #i8            
+  $9084  push   #i8            
+  $9086  push   #i8            
+  $9088  push   #i16           
+  $908B  loadc   3             
+  $908C  hostcall                ; -> syscall_bridge
+  $9090  loadc   2             
+  $9091  push   #i16           
+  $9094  push   #i8            
+  $9096  loadc   13            
+  $9097  loadc   3             
+  $9098  push   #i8            
+  $909A  hostcall                ; -> draw_window
+  $909E  push   #i8            
+  $90A0  push   #i16           
+  $90A3  loadc   3             
+  $90A4  loadc   13            
+  $90A5  loadc   0             
+  $90A6  push   #i8            
+  $90A8  loadc   1             
+  $90A9  loadc   6             
+  $90AA  hostcall                ; -> syscall_bridge
+  $90AE  push   #i8            
+  $90B0  push   #i16           
+  $90B3  loadc   3             
+  $90B4  loadc   13            
+  $90B5  push   #i8            
+  $90B7  push   #i8            
+  $90B9  loadc   1             
+  $90BA  loadc   6             
+  $90BB  hostcall                ; -> syscall_bridge
+  $90BF  loadc   1             
+  $90C0  loadc   4             
+  $90C1  hostcall                ; -> screen_fade_loop
+  $90C5  loadc   0             
+  $90C6  store   fA[B]         
+  $90C7  push    f[B]          
+  $90C8  loadc   0             
+  $90C9  loadc   2             
+  $90CA  push   #i8            
+  $90CC  hostcall                ; -> syscall_bridge
+  $90D0  loadc   3             
+  $90D1  push   #i8            
+  $90D3  hostcall                ; -> syscall_bridge
+  $90D7  load    fA[B]         
+  $90D8  inc                   
+  $90D9  store   fA[B]         
+  $90DA  load    fA[B]         
+  $90DB  ldC    #i16           
+  $90DE  gt.s                  
+  $90DF  skipnz                
+  $90E2  push   #i16           
+  $90E5  push   #i8            
+  $90E7  hostcall                ; -> syscall_bridge
+  $90EB  loadc   2             
+  $90EC  loadc   1             
+  $90ED  push   #i16           
+  $90F0  hostcall                ; -> color_math_fade
+  $90F4  loadc   0             
+  $90F5  loadc   12            
+  $90F6  push   #i8            
+  $90F8  loadc   10            
+  $90F9  loadc   1             
+  $90FA  loadc   3             
+  $90FB  loadc   5             
+  $90FC  hostcall                ; -> syscall_bridge
+  $9100  push   #i16           
+  $9103  loadc   0             
+  $9104  loadc   0             
+  $9105  push   #i8            
+  $9107  hostcall                ; -> syscall_bridge
+  $910B  loadc   0             
+  $910C  push.w L              
+  $910F  loadc   3             
+  $9110  loadc   1             
+  $9111  hostcall                ; -> draw_unit_status
+  $9115  push   #i8            
+  $9117  ldA    g16'           
+  $911A  pushA                 
+  $911B  loadc   6             
+  $911C  loadc   5             
+  $911D  loadc   3             
+  $911E  loadc   1             
+  $911F  loadc   1             
+  $9120  loadc   7             
+  $9121  hostcall                ; -> syscall_bridge
+  $9125  push   #i8            
+  $9127  ldA    g16'           
+  $912A  pushA                 
+  $912B  loadc   6             
+  $912C  loadc   5             
+  $912D  push   #i8            
+  $912F  loadc   1             
+  $9130  loadc   2             
+  $9131  loadc   6             
+  $9132  hostcall                ; -> syscall_bridge
+  $9136  loadc   0             
+  $9137  loadc   6             
+  $9138  loadc   5             
+  $9139  loadc   3             
+  $913A  loadc   1             
+  $913B  loadc   1             
+  $913C  loadc   5             
+  $913D  hostcall                ; -> syscall_bridge
+  $9141  loadc   7             
+  $9142  loadc   7             
+  $9143  hostcall                ; -> set_word_51F2
+  $9147  push.w L              
+  $914A  hostcall                ; -> c0b1_name_out
+  $914E  pushA                 
+  $914F  push   #i16           
+  $9152  hostcall                ; -> format_print
+  $9156  loadc   10            
+  $9157  loadc   1             
+  $9158  hostcall                ; -> set_word_51F2
+  $915C  push   #i16           
+  $915F  hostcall                ; -> print_string
+  $9163  loadc   1             
+  $9164  push.w L              
+  $9167  hostcall                ; -> render_text_with_names
+  $916B  push   #i16           
+  $916E  push   #i8            
+  $9170  hostcall                ; -> syscall_bridge
+  $9174  push   #i16           
+  $9177  push   #i16           
+  $917A  loadc   0             
+  $917B  push   #i8            
+  $917D  hostcall                ; -> syscall_bridge
+  $9181  loadc   1             
+  $9182  push   #i16           
+  $9185  push   #i8            
+  $9187  loadc   13            
+  $9188  loadc   3             
+  $9189  push   #i8            
+  $918B  hostcall                ; -> draw_window
+  $918F  loadc   1             
+  $9190  loadc   0             
+  $9191  push   #i16           
+  $9194  hostcall                ; -> color_math_fade
+  $9198  push   #i8            
+  $919A  push   #i8            
+  $919C  hostcall                ; -> syscall_bridge
+  $91A0  loadc   0             
+  $91A1  loadc   12            
+  $91A2  push   #i8            
+  $91A4  loadc   10            
+  $91A5  loadc   1             
+  $91A6  loadc   3             
+  $91A7  loadc   5             
+  $91A8  hostcall                ; -> syscall_bridge
+  $91AC  loadc   14            
+  $91AD  loadc   1             
+  $91AE  hostcall                ; -> set_word_51F2
+  $91B2  loadc   1             
+  $91B3  push.w L              
+  $91B6  hostcall                ; -> render_text_with_names
+  $91BA  push   #i16           
+  $91BD  push   #i8            
+  $91BF  hostcall                ; -> syscall_bridge
+  $91C3  loadc   0             
+  $91C4  loadc   12            
+  $91C5  push   #i8            
+  $91C7  loadc   14            
+  $91C8  loadc   1             
+  $91C9  loadc   3             
+  $91CA  loadc   5             
+  $91CB  hostcall                ; -> syscall_bridge
+  $91CF  loadc   10            
+  $91D0  loadc   1             
+  $91D1  hostcall                ; -> set_word_51F2
+  $91D5  loadc   1             
+  $91D6  push.w L              
+  $91D9  hostcall                ; -> render_text_with_names
+  $91DD  push   #i16           
+  $91E0  push   #i8            
+  $91E2  hostcall                ; -> syscall_bridge
+  $91E6  loadc   1             
+  $91E7  loadc   1             
+  $91E8  push   #i16           
+  $91EB  hostcall                ; -> color_math_fade
+  $91EF  loadc   1             
+  $91F0  push   #i16           
+  $91F3  push   #i8            
+  $91F5  loadc   13            
+  $91F6  loadc   3             
+  $91F7  push   #i8            
+  $91F9  hostcall                ; -> draw_window
+  $91FD  loadc   1             
+  $91FE  loadc   0             
+  $91FF  push   #i16           
+  $9202  hostcall                ; -> color_math_fade
+  $9206  push   #i16           
+  $9209  push   #i8            
+  $920B  hostcall                ; -> syscall_bridge
+  $920F  loadc   0             
+  $9210  loadc   4             
+  $9211  hostcall                ; -> screen_fade_loop
+  $9215  call.n                  ; -> setup_scene_regs
+  $9218  push   #i16           
+  $921B  loadc   0             
+  $921C  loadc   0             
+  $921D  push   #i8            
+  $921F  hostcall                ; -> syscall_bridge
+  $9223  push   #i8            
+  $9225  hostcall                ; -> syscall_bridge
+  $9229  ret                   
+
+play_ending_scene_b:   ; $922A (native trampoline; body +5)
+  $922F  loadc   15            
+  $9230  push.w L              
+  $9233  loadc   0             
+  $9234  push   #i8            
+  $9236  hostcall                ; -> syscall_bridge
+  $923A  loadc   2             
+  $923B  push   #i8            
+  $923D  loadc   0             
+  $923E  push   #i16           
+  $9241  loadc   1             
+  $9242  loadc   11            
+  $9243  hostcall                ; -> syscall_bridge
+  $9247  loadc   1             
+  $9248  push   #i8            
+  $924A  push   #i16           
+  $924D  push   #i8            
+  $924F  push   #i16           
+  $9252  loadc   11            
+  $9253  hostcall                ; -> syscall_bridge
+  $9257  push   #i8            
+  $9259  push   #i16           
+  $925C  push   #i8            
+  $925E  loadc   9             
+  $925F  loadc   13            
+  $9260  hostcall                ; -> syscall_bridge
+  $9264  loadc   1             
+  $9265  push   #i8            
+  $9267  push   #i8            
+  $9269  push   #i16           
+  $926C  push   #i8            
+  $926E  push   #i8            
+  $9270  push   #i8            
+  $9272  hostcall                ; -> syscall_bridge
+  $9276  loadc   2             
+  $9277  push   #i16           
+  $927A  loadc   10            
+  $927B  push   #i8            
+  $927D  loadc   5             
+  $927E  loadc   6             
+  $927F  hostcall                ; -> draw_window
+  $9283  loadc   2             
+  $9284  push   #i16           
+  $9287  loadc   10            
+  $9288  push   #i8            
+  $928A  loadc   15            
+  $928B  loadc   6             
+  $928C  hostcall                ; -> draw_window
+  $9290  loadc   1             
+  $9291  push   #i16           
+  $9294  loadc   10            
+  $9295  loadc   6             
+  $9296  loadc   15            
+  $9297  loadc   13            
+  $9298  hostcall                ; -> draw_window
+  $929C  push   #i16           
+  $929F  push   #i8            
+  $92A1  push   #i8            
+  $92A3  push   #i16           
+  $92A6  loadc   3             
+  $92A7  hostcall                ; -> syscall_bridge
+  $92AB  loadc   1             
+  $92AC  loadc   3             
+  $92AD  hostcall                ; -> screen_fade_loop
+  $92B1  push   #i8            
+  $92B3  push   #i8            
+  $92B5  hostcall                ; -> syscall_bridge
+  $92B9  loadc   0             
+  $92BA  store   fA[B]         
+  $92BB  push    f[B]          
+  $92BC  loadc   0             
+  $92BD  loadc   2             
+  $92BE  push   #i8            
+  $92C0  hostcall                ; -> syscall_bridge
+  $92C4  push    f[B]          
+  $92C5  loadc   0             
+  $92C6  loadc   1             
+  $92C7  push   #i8            
+  $92C9  hostcall                ; -> syscall_bridge
+  $92CD  loadc   2             
+  $92CE  push   #i8            
+  $92D0  hostcall                ; -> syscall_bridge
+  $92D4  load    fA[B]         
+  $92D5  inc                   
+  $92D6  store   fA[B]         
+  $92D7  load    fA[B]         
+  $92D8  ldC    #i8            
+  $92DA  ge.s                  
+  $92DB  skipnz                
+  $92DE  loadc   8             
+  $92DF  push.w L              
+  $92E2  loadc   0             
+  $92E3  push   #i8            
+  $92E5  hostcall                ; -> syscall_bridge
+  $92E9  loadc   0             
+  $92EA  ldA    #i16           
+  $92ED  op_B7                 
+  $92EF  op_B7                 
+  $92F1  push.w L              
+  $92F4  push   #i8            
+  $92F6  hostcall                ; -> syscall_bridge
+  $92FA  push.w L              
+  $92FD  loadc   0             
+  $92FE  loadc   10            
+  $92FF  loadc   6             
+  $9300  push   #i8            
+  $9302  push   #i8            
+  $9304  loadc   0             
+  $9305  push   #i8            
+  $9307  hostcall                ; -> syscall_bridge
+  $930B  loadc   0             
+  $930C  loadc   10            
+  $930D  loadc   6             
+  $930E  loadc   15            
+  $930F  loadc   13            
+  $9310  loadc   1             
+  $9311  loadc   5             
+  $9312  hostcall                ; -> syscall_bridge
+  $9316  loadc   1             
+  $9317  push   #i8            
+  $9319  loadc   0             
+  $931A  push   #i8            
+  $931C  push   #i16           
+  $931F  loadc   11            
+  $9320  hostcall                ; -> syscall_bridge
+  $9324  loadc   1             
+  $9325  push   #i16           
+  $9328  loadc   10            
+  $9329  loadc   6             
+  $932A  loadc   15            
+  $932B  loadc   13            
+  $932C  hostcall                ; -> draw_window
+  $9330  push   #i8            
+  $9332  push   #i8            
+  $9334  hostcall                ; -> syscall_bridge
+  $9338  ldA    #i8            
+  $933A  store   fA[B]         
+  $933B  push   #i8            
+  $933D  loadc   0             
+  $933E  push   #i8            
+  $9340  loadc   0             
+  $9341  push   #i8            
+  $9343  hostcall                ; -> syscall_bridge
+  $9347  loadc   10            
+  $9348  push   #i8            
+  $934A  hostcall                ; -> syscall_bridge
+  $934E  load    fA[B]         
+  $934F  dec                   
+  $9350  store   fA[B]         
+  $9351  load    fA[B]         
+  $9352  loadc   0             
+  $9353  lt.s                  
+  $9354  skipnz                
+  $9357  loadc   8             
+  $9358  hostcall                ; -> syscall_bridge
+  $935C  push   #i8            
+  $935E  push   #i8            
+  $9360  hostcall                ; -> syscall_bridge
+  $9364  push   #i8            
+  $9366  loadc   2             
+  $9367  hostcall                ; -> set_word_51F2
+  $936B  push   #i16           
+  $936E  hostcall                ; -> print_string
+  $9372  push   #i8            
+  $9374  loadc   2             
+  $9375  push.w L              
+  $9378  hostcall                ; -> render_text_with_names_b
+  $937C  push   #i16           
+  $937F  push   #i8            
+  $9381  hostcall                ; -> syscall_bridge
+  $9385  loadc   0             
+  $9386  loadc   5             
+  $9387  hostcall                ; -> screen_fade_loop
+  $938B  ret                   
+
+draw_name_tilemap:   ; $938C (native trampoline; body +5)
+  $9391  load    fA[F]         
+  $9392  shl                   
+  $9393  pushA                 
+  $9394  ldA    g16'           
+  $9397  pushA                 
+  $9398  push    f[C]          
+  $9399  hostcall                ; -> name_output
+  $939D  load    fA[F]         
+  $939E  shl                   
+  $939F  pushA                 
+  $93A0  ldA    g16'           
+  $93A3  pushA                 
+  $93A4  push    f[D]          
+  $93A5  hostcall                ; -> name_output
+  $93A9  loadc   0             
+  $93AA  store   fA[B]         
+  $93AB  loadc   0             
+  $93AC  jmp                   
+  $93AF  ldA    g16'           
+  $93B2  pushA                 
+  $93B3  load    fA[A]         
+  $93B4  shl                   
+  $93B5  popC                  
+  $93B6  add                   
+  $93B7  ldA.mem               
+  $93B8  ldC    #i16           
+  $93BB  and                   
+  $93BC  loadc   10            
+  $93BD  shr                   
+  $93BE  store   fA[9]         
+  $93BF  ldA    g16'           
+  $93C2  pushA                 
+  $93C3  load    fA[A]         
+  $93C4  shl                   
+  $93C5  popC                  
+  $93C6  add                   
+  $93C7  ldA.mem               
+  $93C8  ldC    #i16           
+  $93CB  and                   
+  $93CC  loadc   5             
+  $93CD  shr                   
+  $93CE  store   fA[8]         
+  $93CF  ldA    g16'           
+  $93D2  pushA                 
+  $93D3  load    fA[A]         
+  $93D4  shl                   
+  $93D5  popC                  
+  $93D6  add                   
+  $93D7  ldA.mem               
+  $93D8  ldC    #i8            
+  $93DA  and                   
+  $93DB  store   fA[7]         
+  $93DC  ldA    g16'           
+  $93DF  pushA                 
+  $93E0  load    fA[A]         
+  $93E1  shl                   
+  $93E2  popC                  
+  $93E3  add                   
+  $93E4  ldA.mem               
+  $93E5  ldC    #i16           
+  $93E8  and                   
+  $93E9  loadc   10            
+  $93EA  shr                   
+  $93EB  store   fA[6]         
+  $93EC  ldA    g16'           
+  $93EF  pushA                 
+  $93F0  load    fA[A]         
+  $93F1  shl                   
+  $93F2  popC                  
+  $93F3  add                   
+  $93F4  ldA.mem               
+  $93F5  ldC    #i16           
+  $93F8  and                   
+  $93F9  loadc   5             
+  $93FA  shr                   
+  $93FB  store   fA[5]         
+  $93FC  ldA    g16'           
+  $93FF  pushA                 
+  $9400  load    fA[A]         
+  $9401  shl                   
+  $9402  popC                  
+  $9403  add                   
+  $9404  ldA.mem               
+  $9405  ldC    #i8            
+  $9407  and                   
+  $9408  store   fA[4]         
+  $9409  load    fA[6]         
+  $940A  load    fC[9]         
+  $940B  le.u                  
+  $940C  brz                     ; -> $9422
+  $940E  op_94                 
+  $940F  load    fA[6]         
+  $9410  dec                   
+  $9411  jmp                   
+  $9414  load    fA[6]         
+  $9415  load    fC[9]         
+  $9416  ge.u                  
+  $9417  brz                     ; -> $9436
+  $9419  op_94                 
+  $941A  load    fA[6]         
+  $941B  inc                   
+  $941C  store   fA[6]         
+  $941D  load    fA[5]         
+  $941E  load    fC[8]         
+  $941F  le.u                  
+  $9420  brz                     ; -> $944A
+  $9422  op_94                 
+  $9423  load    fA[5]         
+  $9424  dec                   
+  $9425  jmp                   
+  $9428  load    fA[5]         
+  $9429  load    fC[8]         
+  $942A  ge.u                  
+  $942B  brz                     ; -> $945E
+  $942D  op_94                 
+  $942E  load    fA[5]         
+  $942F  inc                   
+  $9430  store   fA[5]         
+  $9431  load    fA[4]         
+  $9432  load    fC[7]         
+  $9433  le.u                  
+  $9434  brz                     ; -> $9472
+  $9436  op_94                 
+  $9437  load    fA[4]         
+  $9438  dec                   
+  $9439  jmp                   
+  $943C  load    fA[4]         
+  $943D  load    fC[7]         
+  $943E  ge.u                  
+  $943F  brz                     ; -> $9486
+  $9441  op_94                 
+  $9442  load    fA[4]         
+  $9443  inc                   
+  $9444  store   fA[4]         
+  $9445  ldA    g16'           
+  $9448  pushA                 
+  $9449  load    fA[A]         
+  $944A  shl                   
+  $944B  popC                  
+  $944C  add                   
+  $944D  pushA                 
+  $944E  load    fA[5]         
+  $944F  loadc   5             
+  $9450  mul                   
+  $9451  pushA                 
+  $9452  load    fA[6]         
+  $9453  loadc   10            
+  $9454  mul                   
+  $9455  popC                  
+  $9456  add                   
+  $9457  load    fC[4]         
+  $9458  add                   
+  $9459  stA.w[pop]            
+  $945A  load    fA[A]         
+  $945B  inc                   
+  $945C  store   fA[A]         
+  $945D  load    fA[A]         
+  $945E  load    fC[F]         
+  $945F  ge.u                  
+  $9460  skipnz                
+  $9463  load    fA[F]         
+  $9464  shl                   
+  $9465  pushA                 
+  $9466  push    f[E]          
+  $9467  push   #i8            
+  $9469  ldA    g16'           
+  $946C  pushA                 
+  $946D  loadc   3             
+  $946E  hostcall                ; -> syscall_bridge
+  $9472  ldA    g8             
+  $9474  brz                     ; -> $94F5
+  $9476  op_94                 
+  $9477  push   g8             
+  $9479  push   #i8            
+  $947B  hostcall                ; -> syscall_bridge
+  $947F  load    fA[B]         
+  $9480  inc                   
+  $9481  store   fA[B]         
+  $9482  load    fA[B]         
+  $9483  loadc   8             
+  $9484  ge.u                  
+  $9485  skipnz                
+  $9488  ret                   
+
+play_roster_scene:   ; $9489 (native trampoline; body +5)
+  $948E  call.n                  ; -> setup_scene_regs
+  $9491  loadc   0             
+  $9492  loadc   1             
+  $9493  loadc   2             
+  $9494  loadc   4             
+  $9495  hostcall                ; -> syscall_bridge
+  $9499  push   #i8            
+  $949B  hostcall                ; -> syscall_bridge
+  $949F  push   #i16           
+  $94A2  loadc   0             
+  $94A3  loadc   0             
+  $94A4  push   #i8            
+  $94A6  hostcall                ; -> syscall_bridge
+  $94AA  loadc   9             
+  $94AB  push.w L              
+  $94AE  loadc   0             
+  $94AF  push   #i8            
+  $94B1  hostcall                ; -> syscall_bridge
+  $94B5  loadc   1             
+  $94B6  push   #i8            
+  $94B8  loadc   0             
+  $94B9  push   #i16           
+  $94BC  loadc   0             
+  $94BD  loadc   11            
+  $94BE  hostcall                ; -> syscall_bridge
+  $94C2  push   #i8            
+  $94C4  push   #i16           
+  $94C7  push   #i8            
+  $94C9  loadc   0             
+  $94CA  loadc   13            
+  $94CB  hostcall                ; -> syscall_bridge
+  $94CF  loadc   9             
+  $94D0  push.w L              
+  $94D3  loadc   0             
+  $94D4  push   #i8            
+  $94D6  hostcall                ; -> syscall_bridge
+  $94DA  loadc   2             
+  $94DB  push   #i8            
+  $94DD  loadc   0             
+  $94DE  push   #i16           
+  $94E1  push   #i16           
+  $94E4  loadc   11            
+  $94E5  hostcall                ; -> syscall_bridge
+  $94E9  push   #i16           
+  $94EC  loadc   0             
+  $94ED  loadc   1             
+  $94EE  push   #i8            
+  $94F0  hostcall                ; -> syscall_bridge
+  $94F4  loadc   0             
+  $94F5  loadc   0             
+  $94F6  loadc   2             
+  $94F7  push   #i8            
+  $94F9  hostcall                ; -> syscall_bridge
+  $94FD  loadc   2             
+  $94FE  push   #i16           
+  $9501  push   #i8            
+  $9503  push   #i8            
+  $9505  loadc   0             
+  $9506  loadc   0             
+  $9507  hostcall                ; -> draw_window
+  $950B  loadc   1             
+  $950C  push   #i16           
+  $950F  push   #i8            
+  $9511  push   #i8            
+  $9513  loadc   0             
+  $9514  loadc   0             
+  $9515  hostcall                ; -> draw_window
+  $9519  loadc   1             
+  $951A  push   #i16           
+  $951D  push   #i8            
+  $951F  push   #i8            
+  $9521  push   #i8            
+  $9523  loadc   0             
+  $9524  hostcall                ; -> draw_window
+  $9528  push   #i8            
+  $952A  push   #i8            
+  $952C  push   #i8            
+  $952E  push   #i16           
+  $9531  loadc   3             
+  $9532  hostcall                ; -> syscall_bridge
+  $9536  loadc   1             
+  $9537  loadc   5             
+  $9538  hostcall                ; -> screen_fade_loop
+  $953C  ldA    #i16           
+  $953F  store   fA[A]         
+  $9540  loadc   0             
+  $9541  store   fA[9]         
+  $9542  loadc   0             
+  $9543  store   fA[B]         
+  $9544  load    fA[B]         
+  $9545  ldC    #i8            
+  $9547  sdiv                  
+  $9548  brz                     ; -> $959D
+  $954A  op_95                 
+  $954B  load    fA[B]         
+  $954C  ldC    #i16           
+  $954F  sdiv                  
+  $9550  skipnz                
+  $9553  load    fA[B]         
+  $9554  ldC    #i8            
+  $9556  sdiv                  
+  $9557  skipnz                
+  $955A  load    fA[A]         
+  $955B  brz                     ; -> $95C0
+  $955D  op_95                 
+  $955E  load    fA[A]         
+  $955F  dec                   
+  $9560  jmp                   
+  $9563  loadc   0             
+  $9564  store   fA[A]         
+  $9565  load    fA[B]         
+  $9566  ldC    #i16           
+  $9569  sdiv                  
+  $956A  skipnz                
+  $956D  load    fA[9]         
+  $956E  ldC    #i8            
+  $9570  ne                    
+  $9571  brz                     ; -> $95EC
+  $9573  op_95                 
+  $9574  load    fA[9]         
+  $9575  inc                   
+  $9576  jmp                   
+  $9579  ldA    #i8            
+  $957B  store   fA[9]         
+  $957C  push    f[A]          
+  $957D  loadc   0             
+  $957E  loadc   1             
+  $957F  push   #i8            
+  $9581  hostcall                ; -> syscall_bridge
+  $9585  push    f[9]          
+  $9586  loadc   0             
+  $9587  loadc   2             
+  $9588  push   #i8            
+  $958A  hostcall                ; -> syscall_bridge
+  $958E  loadc   3             
+  $958F  push   #i8            
+  $9591  hostcall                ; -> syscall_bridge
+  $9595  load    fA[B]         
+  $9596  inc                   
+  $9597  store   fA[B]         
+  $9598  load    fA[B]         
+  $9599  ldC    #i16           
+  $959C  gt.s                  
+  $959D  skipnz                
+  $95A0  push   #i16           
+  $95A3  push   #i8            
+  $95A5  hostcall                ; -> syscall_bridge
+  $95A9  loadc   0             
+  $95AA  store   fA[B]         
+  $95AB  push   #i8            
+  $95AD  push   #i8            
+  $95AF  push   #i8            
+  $95B1  load    fA[B]         
+  $95B2  ldC    #i8            
+  $95B4  mul16                 
+  $95B5  ldC    #i16           
+  $95B8  add                   
+  $95B9  pushA                 
+  $95BA  loadc   3             
+  $95BB  hostcall                ; -> syscall_bridge
+  $95BF  loadc   6             
+  $95C0  push   #i8            
+  $95C2  push   #i8            
+  $95C4  load    fA[B]         
+  $95C5  inc                   
+  $95C6  ldC    #i8            
+  $95C8  mul16                 
+  $95C9  ldC    #i16           
+  $95CC  add                   
+  $95CD  pushA                 
+  $95CE  load    fA[B]         
+  $95CF  ldC    #i8            
+  $95D1  mul16                 
+  $95D2  ldC    #i16           
+  $95D5  add                   
+  $95D6  pushA                 
+  $95D7  hostcall                ; -> draw_name_tilemap
+  $95DB  load    fA[B]         
+  $95DC  inc                   
+  $95DD  store   fA[B]         
+  $95DE  load    fA[B]         
+  $95DF  loadc   3             
+  $95E0  ge.s                  
+  $95E1  skipnz                
+  $95E4  push   #i8            
+  $95E6  push   #i8            
+  $95E8  push   #i8            
+  $95EA  push   #i16           
+  $95ED  loadc   3             
+  $95EE  hostcall                ; -> syscall_bridge
+  $95F2  push   #i16           
+  $95F5  push   #i8            
+  $95F7  hostcall                ; -> syscall_bridge
+  $95FB  loadc   0             
+  $95FC  ldA    #i16           
+  $95FF  op_B7                 
+  $9601  op_B7                 
+  $9603  push.w L              
+  $9606  push   #i8            
+  $9608  hostcall                ; -> syscall_bridge
+  $960C  push.w L              
+  $960F  loadc   0             
+  $9610  loadc   4             
+  $9611  push   #i8            
+  $9613  push   #i8            
+  $9615  push   #i8            
+  $9617  loadc   0             
+  $9618  push   #i8            
+  $961A  hostcall                ; -> syscall_bridge
+  $961E  loadc   0             
+  $961F  store   fA[B]         
+  $9620  push   #i8            
+  $9622  push   #i16           
+  $9625  push   #i8            
+  $9627  load    fA[B]         
+  $9628  loadc   5             
+  $9629  mul                   
+  $962A  ldC    #i16           
+  $962D  add                   
+  $962E  pushA                 
+  $962F  loadc   3             
+  $9630  hostcall                ; -> syscall_bridge
+  $9634  loadc   3             
+  $9635  push   #i8            
+  $9637  hostcall                ; -> syscall_bridge
+  $963B  load    fA[B]         
+  $963C  inc                   
+  $963D  store   fA[B]         
+  $963E  load    fA[B]         
+  $963F  loadc   15            
+  $9640  ge.s                  
+  $9641  skipnz                
+  $9644  call.n                  ; -> show_msg_465c_b
+  $9647  skipnz                
+  $964A  push   #i8            
+  $964C  push   #i8            
+  $964E  hostcall                ; -> syscall_bridge
+  $9652  loadc   0             
+  $9653  loadc   5             
+  $9654  hostcall                ; -> screen_fade_loop
+  $9658  loadc   8             
+  $9659  hostcall                ; -> syscall_bridge
+  $965D  ret                   
+
+play_ending_sequence:   ; $965E (native trampoline; body +5)
+  $9663  loadc   0             
+  $9664  hostcall                ; -> rec_ptr_lord
+  $9668  store   fA[B]         
+  $9669  load    fA[B]         
+  $966A  loadc   14            
+  $966B  ldA.b[p]              
+  $966C  pushA                 
+  $966D  hostcall                ; -> castle_field
+  $9671  stA.w  L              
+  $9674  load    fA[B]         
+  $9675  loadc   14            
+  $9676  ldA.b[p]              
+  $9677  pushA                 
+  $9678  hostcall                ; -> lord_slot_refresh
+  $967C  skipnz                
+  $967F  call.n                  ; -> show_victory_message
+  $9682  jmp                   
+  $9685  call.n                  ; -> show_victory_detail
+  $9688  loadc   1             
+  $9689  stA.w  L              
+  $968C  loadc   2             
+  $968D  hostcall                ; -> show_msg_4696
+  $9691  loadc   0             
+  $9692  push   #i8            
+  $9694  hostcall                ; -> show_msg_465c
+  $9698  push   #i8            
+  $969A  hostcall                ; -> syscall_bridge
+  $969E  push   #i8            
+  $96A0  hostcall                ; -> syscall_bridge
+  $96A4  call.n                  ; -> gfx_config_bg
+  $96A7  push   #i8            
+  $96A9  push   #i16           
+  $96AC  push   #i8            
+  $96AE  push   #i16           
+  $96B1  loadc   3             
+  $96B2  hostcall                ; -> syscall_bridge
+  $96B6  call.n                  ; -> play_ending_scene_a
+  $96B9  call.n                  ; -> play_pan_scene
+  $96BC  call.n                  ; -> play_narrative_scene
+  $96BF  call.n                  ; -> play_ending_scene_b
+  $96C2  call.n                  ; -> play_roster_scene
+  $96C5  call.n                  ; -> show_titled_scene_wrap
+  $96C8  ret                   
+
+prompt_play_again:   ; $96C9 (native trampoline; body +5)
+  $96CE  call.n                  ; -> chk_c028_c029
+  $96D1  brz                     ; -> $96C8
+  $96D3  op_96                 
+  $96D4  push   #i16             ; = will_you_play_again_n
+  $96D7  hostcall                ; -> confirm_dialog
+  $96DB  brz                     ; -> $96C2
+  $96DD  op_96                 
+  $96DE  loadc   6             
+  $96DF  stA.b  L              
+  $96E2  jmp                   
+  $96E5  call.n                  ; -> msg_music_stop
+  $96E8  loadc   0             
+  $96E9  loadc   0             
+  $96EA  loadc   0             
+  $96EB  hostcall                ; -> show_two_lords
+  $96EF  call.n                  ; -> show_titled_scene
+  $96F2  jmp                   
+  $96F5  loadc   0             
+  $96F6  stA.b  L              
+  $96F9  loadc   1             
+  $96FA  call.n                  ; -> classify_c007
+  $96FD  loadc   2             
+  $96FE  pushA                 
+  $96FF  hostcall                ; -> show_msg_465c
+  $9703  ret                   
+
+ending_main:   ; $9704 (native trampoline; body +5)
+  $9709  ldA.b  L'             
+  $970C  switch2               
+  $970F  load    fA[4]         
+  $9710  load    fA[0]         
+  $9711  load    fC[D]         
+  $9712  op_97                 
+  $9713  load    fA[5]         
+  $9714  load    fA[0]         
+  $9715  store   fA[1]         
+  $9716  op_97                 
+  $9717  load    fA[6]         
+  $9718  load    fA[0]         
+  $9719  store   fA[0]         
+  $971A  op_97                 
+  $971B  store   fA[0]         
+  $971C  op_97                 
+  $971D  call.n                  ; -> play_ending_sequence
+  $9720  ret                   
+  $9721  call.n                  ; -> prompt_play_again
+  $9724  jmp                   
+  $9727  load    fA[0]         
+  $9728  load    fA[0]         
+  $9729  op_80                 
+  $972A  op_F5                 
+  $972B  push   g16            
+  $972E  loadc   12            
+  $972F  ldC    g16'           
+  $9732  store   fA[E]         
+  $9733  op_91                 
+  $9734  load    fA[0]         
+  $9735  op_80                 
+  $9736  ne                    
+  $9737  sdivmod               
+  $9738  op_9D                 
+  $9739  brz                     ; -> $9779
+  $973B  op_97                 
+  $973C  loadc   1             
+  $973D  op_97                 
+  $973E  load    fC[B]         
+  $973F  loadc   8             
+  $9740  load    fA[0]         
+  $9741  load    fC[B]         
+  $9742  loadc   11            
+  $9743  load    fA[0]         
+  $9744  loadc   8             
+  $9745  op_97                 
+  $9746  loadc   11            
+  $9747  op_97                 
+  $9748  load    fC[B]         
+  $9749  loadc   8             
+  $974A  load    fA[0]         
+  $974B  load    fC[B]         
+  $974C  loadc   11            
+  $974D  load    fA[0]         
+  $974E  load    fA[A]         
+  $974F  load    fA[0]         
+  $9750  loadc   4             
+  $9751  loadc   8             
+  $9752  loadc   5             
+  $9753  store   fA[0]         
+  $9754  loadc   6             
+  $9755  loadc   9             
+  $9756  loadc   3             
+  $9757  loadc   4             
+  $9758  loadc   15            
+  $9759  loadc   2             
+  $975A  loadc   9             
+  $975B  store   fA[0]         
+  $975C  loadc   15            
+  $975D  loadc   6             
+  $975E  store   fA[0]         
+  $975F  store   fA[5]         
+  $9760  loadc   3             
+  $9761  load    fA[A]         
+  $9762  loadc   6             
+  $9763  loadc   9             
+  $9764  loadc   14            
+  $9765  loadc   1             
+  $9766  loadc   12            
+  $9767  loadc   12            
+  $9768  loadc   9             
+  $9769  store   fA[0]         
+  $976A  loadc   5             
+  $976B  loadc   14            
+  $976C  loadc   4             
+  $976D  loadc   5             
+  $976E  loadc   4             
+  $976F  store   fA[0]         
+  $9770  loadc   4             
+  $9771  loadc   8             
+  $9772  loadc   5             
+  $9773  store   fA[0]         
+  $9774  loadc   12            
+  $9775  loadc   15            
+  $9776  loadc   14            
+  $9777  loadc   7             
+  $9778  store   fA[0]         
+  $9779  loadc   7             
+  $977A  loadc   1             
+  $977B  loadc   2             
+  $977C  load    fA[0]         
+  $977D  stA    g8             
+  $977F  stA.w[pop]            
+  $9780  op_97                 
+  $9781  dec                   
+  $9782  op_97                 
+  $9783  op_F9                 
+  $9784  op_97                 
+  $9785  loadc   9             
+  $9786  loadc   15            
+  $9787  loadc   5             
+  $9788  loadc   2             
+  $9789  store   fA[0]         
+  $978A  loadc   7             
+  $978B  loadc   9             
+  $978C  loadc   3             
+  $978D  loadc   5             
+  $978E  load    fA[A]         
+  $978F  loadc   12            
+  $9790  loadc   5             
+  $9791  loadc   1             
+  $9792  loadc   4             
+  $9793  loadc   5             
+  $9794  loadc   2             
+  $9795  loadc   3             
+  $9796  loadc   8             
+  $9797  loadc   9             
+  $9798  loadc   0             
+  $9799  load    fA[A]         
+  $979A  loadc   8             
+  $979B  loadc   1             
+  $979C  loadc   3             
+  $979D  store   fA[0]         
+  $979E  loadc   5             
+  $979F  loadc   14            
+  $97A0  loadc   9             
+  $97A1  loadc   4             
+  $97A2  loadc   5             
+  $97A3  loadc   4             
+  $97A4  load    fA[A]         
+  $97A5  loadc   4             
+  $97A6  loadc   8             
+  $97A7  loadc   5             
+  $97A8  store   fA[0]         
+  $97A9  loadc   3             
+  $97AA  loadc   15            
+  $97AB  loadc   5             
+  $97AC  loadc   14            
+  $97AD  loadc   4             
+  $97AE  loadc   2             
+  $97AF  loadc   9             
+  $97B0  load    fA[0]         
+  $97B1  loadc   7             
+  $97B2  loadc   5             
+  $97B3  store   fA[0]         
+  $97B4  loadc   8             
+  $97B5  loadc   1             
+  $97B6  loadc   6             
+  $97B7  loadc   5             
+  $97B8  load    fA[A]         
+  $97B9  loadc   3             
+  $97BA  loadc   2             
+  $97BB  loadc   5             
+  $97BC  loadc   3             
+  $97BD  loadc   8             
+  $97BE  loadc   5             
+  $97BF  loadc   4             
+  $97C0  store   fA[0]         
+  $97C1  loadc   4             
+  $97C2  loadc   8             
+  $97C3  loadc   5             
+  $97C4  load    fA[A]         
+  $97C5  loadc   15            
+  $97C6  loadc   0             
+  $97C7  loadc   0             
+  $97C8  loadc   15            
+  $97C9  loadc   3             
+  $97CA  loadc   9             
+  $97CB  loadc   4             
+  $97CC  loadc   9             
+  $97CD  loadc   15            
+  $97CE  loadc   14            
+  $97CF  store   fA[1]         
+  $97D0  load    fA[0]         
+  $97D1  loadc   9             
+  $97D2  store   fA[0]         
+  $97D3  loadc   11            
+  $97D4  loadc   14            
+  $97D5  loadc   15            
+  $97D6  loadc   7             
+  $97D7  store   fA[0]         
+  $97D8  loadc   9             
+  $97D9  loadc   15            
+  $97DA  loadc   5             
+  $97DB  load    fA[A]         
+  $97DC  loadc   7             
+  $97DD  loadc   9             
+  $97DE  loadc   12            
+  $97DF  loadc   12            
+  $97E0  store   fA[0]         
+  $97E1  loadc   13            
+  $97E2  loadc   1             
+  $97E3  loadc   11            
+  $97E4  loadc   5             
+  $97E5  store   fA[0]         
+  $97E6  loadc   1             
+  $97E7  loadc   14            
+  $97E8  load    fA[A]         
+  $97E9  loadc   8             
+  $97EA  loadc   15            
+  $97EB  loadc   14            
+  $97EC  loadc   15            
+  $97ED  loadc   2             
+  $97EE  loadc   1             
+  $97EF  loadc   2             
+  $97F0  loadc   12            
+  $97F1  loadc   5             
+  $97F2  load    fA[A]         
+  $97F3  loadc   2             
+  $97F4  loadc   5             
+  $97F5  loadc   12            
+  $97F6  loadc   5             
+  $97F7  loadc   2             
+  $97F8  load    fA[0]         
+  $97F9  loadc   1             
+  $97FA  loadc   4             
+  $97FB  store   fA[0]         
+  $97FC  loadc   12            
+  $97FD  loadc   1             
+  $97FE  loadc   3             
+  $97FF  loadc   4             
+  $9800  store   fA[0]         
+  $9801  loadc   4             
+  $9802  loadc   8             
+  $9803  loadc   5             
+  $9804  load    fA[A]         
+  $9805  loadc   4             
+  $9806  loadc   5             
+  $9807  loadc   5             
+  $9808  loadc   4             
+  $9809  store   fA[0]         
+  $980A  loadc   9             
+  $980B  loadc   3             
+  $980C  store   fA[0]         
+  $980D  loadc   4             
+  $980E  loadc   15            
+  $980F  loadc   14            
+  $9810  loadc   5             
+  $9811  push    f[A]          
+  $9812  load    fA[A]         
+  $9813  loadc   1             
+  $9814  loadc   12            
+  $9815  loadc   12            
+  $9816  store   fA[0]         
+  $9817  loadc   4             
+  $9818  loadc   8             
+  $9819  loadc   5             
+  $981A  store   fA[0]         
+  $981B  loadc   12            
+  $981C  loadc   1             
+  $981D  loadc   14            
+  $981E  loadc   4             
+  $981F  loadc   3             
+  $9820  load    fA[A]         
+  $9821  loadc   2             
+  $9822  loadc   5             
+  $9823  loadc   12            
+  $9824  loadc   5             
+  $9825  loadc   4             
+  $9826  store   fA[0]         
+  $9827  loadc   1             
+  $9828  loadc   3             
+  $9829  store   fA[0]         
+  $982A  loadc   15            
+  $982B  loadc   14            
+  $982C  loadc   5             
+  $982D  load    fA[0]         
+  $982E  load    fC[B]         
+  $982F  push    f[D]          
+  $9830  store   fA[C]         
+  $9831  store   fA[2]         
+  $9832  load    fC[B]         
+  $9833  loadc   2             
+  $9834  store   fA[2]         
+  $9835  store   fA[5]         
+  $9836  loadc   3             
+  $9837  load    fA[0]         
+  $9838  loadc   4             
+  $9839  loadc   8             
+  $983A  loadc   5             
+  $983B  store   fA[0]         
+  $983C  loadc   6             
+  $983D  loadc   9             
+  $983E  loadc   3             
+  $983F  loadc   4             
+  $9840  loadc   15            
+  $9841  loadc   2             
+  $9842  loadc   9             
+  $9843  store   fA[0]         
+  $9844  loadc   15            
+  $9845  loadc   6             
+  $9846  store   fA[0]         
+  $9847  store   fA[5]         
+  $9848  loadc   3             
+  $9849  load    fA[A]         
+  $984A  loadc   6             
+  $984B  loadc   9             
+  $984C  loadc   14            
+  $984D  loadc   1             
+  $984E  loadc   12            
+  $984F  loadc   12            
+  $9850  loadc   9             
+  $9851  store   fA[0]         
+  $9852  loadc   5             
+  $9853  loadc   14            
+  $9854  loadc   4             
+  $9855  loadc   5             
+  $9856  loadc   4             
+  $9857  store   fA[0]         
+  $9858  loadc   4             
+  $9859  loadc   8             
+  $985A  loadc   5             
+  $985B  store   fA[0]         
+  $985C  loadc   12            
+  $985D  loadc   15            
+  $985E  loadc   14            
+  $985F  loadc   7             
+  $9860  store   fA[0]         
+  $9861  loadc   7             
+  $9862  loadc   1             
+  $9863  loadc   2             
+  $9864  load    fA[0]         
+  $9865  load    fA[0]         
+  $9866  load    fA[0]         
+  $9867  op_F0                 
+  $9868  brz                     ; -> $98A2
+  $986A  op_F9                 
+  $986B  push   g16            
+  $986E  op_F2                 
+  $986F  loadc   11            
+  $9870  or                    
+  $9871  loadc   8             
+  $9872  op_EC                 
+  $9873  store   fA[C]         
+  $9874  ldA    g16'           
+  $9877  load    fC[4]         
+  $9878  udiv32 #              
+  $987B  brnz                    ; -> $9863
+  $987D  store   fA[C]         
+  $987E  ldA    g16'           
+  $9881  loadc   11            
+  $9882  or                    
+  $9883  ldA.w  L              
+  $9886  switch2               
+  $9889  op_F0                 
+  $988A  brz                     ; -> $988C
+  $988C  load    fA[0]         
+  $988D  push   g16            
+  $9890  load    fA[6]         
+  $9891  loadc   11            
+  $9892  or                    
+  $9893  loadc   12            
+  $9894  load    fA[D]         
+  $9895  store   fA[C]         
+  $9896  ldA    g16'           
+  $9899  load    fC[4]         
+  $989A  udiv32 #              
+  $989D  brnz                    ; -> $9885
+  $989F  op_EC                 
+  $98A0  load    fC[D]         
+  $98A1  loadc   8             
+  $98A2  op_EC                 
+  $98A3  stA.b[pop]            
+  $98A4  store   fA[1]         
+  $98A5  ldA.w  L              
+  $98A8  store   fA[4]         
+  $98A9  push    f[8]          
+  $98AA  op_F9                 
+  $98AB  loadc   8             
+  $98AC  store   fA[6]         
+  $98AD  load    fA[0]         
+  $98AE  load    fA[0]         
+  $98AF  load    fC[0]         
+  $98B0  store   fA[7]         
+  $98B1  le.u                  
+  $98B2  load    fA[6]         
+  $98B3  loadc   8             
+  $98B4  store   fA[6]         
+  $98B5  loadc   12            
+  $98B6  load    fA[D]         
+  $98B7  popC                  
+  $98B8  store   fA[4]         
+  $98B9  push   g16            
+  $98BC  store   fA[1]         
+  $98BD  load    fC[C]         
+  $98BE  load    fC[9]         
+  $98BF  op_EC                 
+  $98C0  load    fC[D]         
+  $98C1  op_EC                 
+  $98C2  load    fC[D]         
+  $98C3  load    fC[C]         
+  $98C4  load    fC[9]         
+  $98C5  stA.b[pop]            
+  $98C6  store   fA[1]         
+  $98C7  push   g16            
+  $98CA  store   fA[4]         
+  $98CB  loadc   12            
+  $98CC  load    fA[D]         
+  $98CD  loadc   8             
+  $98CE  store   fA[6]         
+  $98CF  le.u                  
+  $98D0  load    fA[6]         
+  $98D1  load    fC[0]         
+  $98D2  store   fA[7]         
+  $98D3  load    fA[0]         
+  $98D4  load    fA[0]         
+  $98D5  loadc   8             
+  $98D6  store   fA[6]         
+  $98D7  push    f[8]          
+  $98D8  op_F9                 
+  $98D9  mul16                 
+  $98DA  store   fA[4]         
+  $98DB  ldA.w  L              
+  $98DE  store   fA[1]         
+  $98DF  loadc   8             
+  $98E0  op_EC                 
+  $98E1  op_EC                 
+  $98E2  load    fC[D]         
+  $98E3  brnz                    ; -> $98CB
+  $98E5  load    fC[C]         
+  $98E6  load    fC[9]         
+  $98E7  load    fC[4]         
+  $98E8  udiv32 #              
+  $98EB  store   fA[C]         
+  $98EC  ldA    g16'           
+  $98EF  loadc   11            
+  $98F0  or                    
+  $98F1  le.u                  
+  $98F2  load    fA[6]         
+  $98F3  push   g16            
+  $98F6  load    fA[0]         
+  $98F7  load    fA[5]         
+  $98F8  load    fA[0]         
+  $98F9  load    fA[3]         
+  $98FA  load    fA[0]         
+  $98FB  load    fA[2]         
+  $98FC  load    fA[0]         
+  $98FD  load    fA[4]         
+  $98FE  load    fA[0]         
+  $98FF  load    fA[1]         
+  $9900  load    fA[0]         
+  $9901  push   g16            
+  $9904  load    fA[0]         
+  $9905  op_94                 
+  $9906  load    fA[0]         
+  $9907  op_9C                 
+  $9908  load    fA[0]         
+  $9909  ge.u                  
+  $990A  load    fA[0]         
+  $990B  brnz                    ; -> $990D
+  $990D  op_EF                 
+  $990E  load    fA[0]         
+  $990F  load    fA[0]         
+  $9910  push    f[E]          
+  $9911  load    fA[1]         
+  $9912  push    f[E]          
+  $9913  load    fA[2]         
+  $9914  push    f[E]          
+  $9915  load    fA[3]         
+  $9916  push    f[E]          
+  $9917  load    fA[4]         
+  $9918  push    f[E]          
+  $9919  load    fA[5]         
+  $991A  push    f[E]          
+  $991B  load    fA[6]         
+  $991C  push    f[E]          
+  $991D  load    fA[7]         
+  $991E  push    f[E]          
+  $991F  load    fA[8]         
+  $9920  push    f[E]          
+  $9921  load    fA[9]         
+  $9922  push    f[E]          
+  $9923  load    fA[A]         
+  $9924  push    f[E]          
+  $9925  load    fA[B]         
+  $9926  push    f[E]          
+  $9927  load    fA[C]         
+  $9928  push    f[E]          
+  $9929  load    fA[D]         
+  $992A  push    f[E]          
+  $992B  load    fA[E]         
+  $992C  push    f[E]          
+  $992D  load    fA[F]         
+  $992E  push    f[E]          
+  $992F  load    fC[0]         
+  $9930  push    f[E]          
+  $9931  load    fC[1]         
+  $9932  push    f[E]          
+  $9933  load    fC[2]         
+  $9934  push    f[E]          
+  $9935  load    fC[3]         
+  $9936  push    f[E]          
+  $9937  load    fC[4]         
+  $9938  push    f[E]          
+  $9939  load    fC[5]         
+  $993A  push    f[E]          
+  $993B  load    fC[6]         
+  $993C  push    f[E]          
+  $993D  load    fC[7]         
+  $993E  push    f[E]          
+  $993F  load    fA[D]         
+  $9940  load    fA[0]         
+  $9941  load    fA[2]         
+  $9942  load    fA[0]         
+  $9943  load    fA[5]         
+  $9944  load    fA[0]         
+  $9945  load    fC[0]         
+  $9946  load    fA[0]         
+  $9947  load    fC[5]         
+  $9948  load    fA[0]         
+  $9949  load    fC[0]         
+  $994A  load    fA[0]         
+  $994B  load    fC[5]         
+  $994C  load    fA[0]         
+  $994D  load    fA[6]         
+  $994E  load    fA[0]         
+  $994F  load    fA[D]         
+  $9950  load    fA[0]         
+  $9951  load    fC[4]         
+  $9952  load    fA[0]         
+  $9953  load    fA[5]         
+  $9954  load    fA[0]         
+  $9955  load    fA[6]         
+  $9956  load    fA[0]         
+  $9957  load    fA[0]         
+  $9958  load    fA[0]         
+  $9959  load    fA[C]         
+  $995A  load    fA[0]         
+  $995B  load    fC[8]         
+  $995C  load    fA[0]         
+  $995D  load    fC[E]         
+  $995E  load    fA[0]         
+  $995F  load    fC[2]         
+  $9960  load    fA[0]         
+  $9961  load    fA[6]         
+  $9962  load    fA[0]         
+  $9963  load    fA[0]         
+  $9964  load    fA[0]         
+  $9965  load    fA[0]         
+  $9966  load    fA[0]         
+  $9967  load    fA[0]         
+  $9968  load    fA[0]         
+  $9969  load    fA[0]         
+  $996A  load    fA[0]         
+  $996B  load    fA[0]         
+  $996C  load    fA[0]         
+  $996D  load    fA[0]         
+  $996E  load    fA[0]         
+  $996F  load    fA[0]         
+  $9970  load    fA[0]         
+  $9971  load    fA[0]         
+  $9972  load    fA[0]         
+  $9973  load    fA[0]         
+  $9974  load    fA[0]         
+  $9975  load    fA[0]         
+  $9976  load    fA[0]         
+  $9977  load    fA[0]         
+  $9978  load    fA[0]         
+  $9979  load    fA[0]         
+  $997A  load    fA[0]         
+  $997B  load    fA[0]         
+  $997C  load    fA[0]         
+  $997D  load    fA[0]         
+  $997E  load    fA[0]         
+  $997F  load    fA[0]         
+  $9980  load    fA[0]         
+  $9981  load    fA[0]         
+  $9982  load    fA[0]         
+  $9983  op_FF                 
+  $9984  op_FF                 
+  $9985  op_FF                 
+  $9986  op_FF                 
+  $9987  op_FF                 
+  $9988  op_FF                 
+  $9989  op_FF                 
+  $998A  op_FF                 
+  $998B  op_FF                 
+  $998C  op_FF                 
+  $998D  op_FF                 
+  $998E  op_FF                 
+  $998F  op_FF                 
+  $9990  op_FF                 
+  $9991  op_FF                 
+  $9992  op_FF                 
+  $9993  op_FF                 
+  $9994  op_FF                 
+  $9995  op_FF                 
+  $9996  op_FF                 
+  $9997  op_FF                 
+  $9998  op_FF                 
+  $9999  op_FF                 
+  $999A  op_FF                 
+  $999B  op_FF                 
+  $999C  op_FF                 
+  $999D  op_FF                 
+  $999E  op_FF                 
+  $999F  op_FF                 
+  $99A0  op_FF                 
+  $99A1  op_FF                 
+  $99A2  op_FF                 
+  $99A3  op_80                 
+  $99A4  load    fA[F]         
+  $99A5  op_80                 
+  $99A6  load    fA[F]         
+  $99A7  op_80                 
+  $99A8  load    fA[F]         
+  $99A9  op_80                 
+  $99AA  load    fA[F]         
+  $99AB  op_80                 
+  $99AC  load    fA[F]         
+  $99AD  op_80                 
+  $99AE  load    fA[F]         
+  $99AF  op_80                 
+  $99B0  load    fA[F]         
+  $99B1  op_80                 
+  $99B2  load    fA[F]         
+  $99B3  op_80                 
+  $99B4  load    fA[F]         
+  $99B5  op_80                 
+  $99B6  load    fA[F]         
+  $99B7  op_80                 
+  $99B8  load    fA[F]         
+  $99B9  op_80                 
+  $99BA  load    fA[F]         
+  $99BB  op_80                 
+  $99BC  load    fA[F]         
+  $99BD  op_80                 
+  $99BE  load    fA[F]         
+  $99BF  op_80                 
+  $99C0  load    fA[F]         
+  $99C1  op_80                 
+  $99C2  load    fA[F]         
+  $99C3  op_80                 
+  $99C4  load    fA[F]         
+  $99C5  op_80                 
+  $99C6  load    fA[F]         
+  $99C7  op_80                 
+  $99C8  load    fA[F]         
+  $99C9  op_80                 
+  $99CA  load    fA[F]         
+  $99CB  op_80                 
+  $99CC  load    fA[F]         
+  $99CD  op_80                 
+  $99CE  load    fA[F]         
+  $99CF  op_80                 
+  $99D0  load    fA[F]         
+  $99D1  op_80                 
+  $99D2  load    fA[F]         
+  $99D3  op_80                 
+  $99D4  load    fA[F]         
+  $99D5  op_80                 
+  $99D6  load    fA[F]         
+  $99D7  op_80                 
+  $99D8  load    fA[F]         
+  $99D9  op_80                 
+  $99DA  load    fA[F]         
+  $99DB  op_80                 
+  $99DC  load    fA[F]         
+  $99DD  op_80                 
+  $99DE  load    fA[F]         
+  $99DF  op_80                 
+  $99E0  load    fA[F]         
+  $99E1  op_80                 
+  $99E2  load    fA[F]         
+  $99E3  op_80                 
+  $99E4  load    fA[F]         
+  $99E5  op_80                 
+  $99E6  load    fA[F]         
+  $99E7  op_80                 
+  $99E8  load    fA[F]         
+  $99E9  op_80                 
+  $99EA  load    fA[F]         
+  $99EB  op_80                 
+  $99EC  load    fA[F]         
+  $99ED  op_80                 
+  $99EE  load    fA[F]         
+  $99EF  op_80                 
+  $99F0  load    fA[F]         
+  $99F1  load    fC[B]         
+  $99F2  loadc   2             
+  $99F3  store   fA[F]         
+  $99F4  load    fC[B]         
+  $99F5  loadc   5             
+  $99F6  push    f[F]          
+  $99F7  load    fA[0]         
+  $99F8  load    fC[B]         
+  $99F9  loadc   2             
+  $99FA  store   fA[1]         
+  $99FB  load    fC[B]         
+  $99FC  loadc   5             
+  $99FD  push    f[F]          
+  $99FE  load    fA[0]         
+  $99FF  load    fC[B]         
+  $9A00  loadc   2             
+  $9A01  store   fA[1]         
+  $9A02  load    fC[B]         
+  $9A03  loadc   5             
+  $9A04  push    f[F]          
+  $9A05  store   fA[5]         
+  $9A06  loadc   3             
+  $9A07  load    fA[0]         
+  $9A08  load    fC[B]         
+  $9A09  loadc   2             
+  $9A0A  store   fA[1]         
+  $9A0B  load    fC[B]         
+  $9A0C  loadc   5             
+  $9A0D  push    f[F]          
+  $9A0E  load    fA[0]         
+  $9A0F  load    fC[B]         
+  $9A10  loadc   2             
+  $9A11  store   fA[2]         
+  $9A12  load    fC[B]         
+  $9A13  loadc   5             
+  $9A14  push    f[F]          
+  $9A15  load    fA[0]         
+  $9A16  loadc   7             
+  $9A17  loadc   9             
+  $9A18  loadc   12            
+  $9A19  loadc   12            
+  $9A1A  store   fA[0]         
+  $9A1B  loadc   9             
+  $9A1C  loadc   15            
+  $9A1D  loadc   5             
+  $9A1E  store   fA[0]         
+  $9A1F  loadc   0             
+  $9A20  loadc   12            
+  $9A21  loadc   1             
+  $9A22  loadc   9             
+  $9A23  store   fA[0]         
+  $9A24  loadc   1             
+  $9A25  loadc   7             
+  $9A26  loadc   1             
+  $9A27  loadc   9             
+  $9A28  loadc   14            
+  $9A29  push    f[F]          
+  $9A2A  load    fA[A]         
+  $9A2B  load    fA[0]         
+  $9A2C  push    f[A]          
+  $9A2D  op_9A                 
+  $9A2E  stA    g16            
+  $9A31  op_9A                 
+  $9A32  store   fA[8]         
+  $9A33  op_9B                 
+  $9A34  ldA    g8             
+  $9A36  ldA    g16            
+  $9A39  op_9B                 
+  $9A3A  loadc   9             
+  $9A3B  loadc   15            
+  $9A3C  loadc   5             
+  $9A3D  store   fA[7]         
+  $9A3E  loadc   6             
+  $9A3F  loadc   5             
+  $9A40  store   fA[0]         
+  $9A41  loadc   4             
+  $9A42  loadc   5             
+  $9A43  loadc   6             
+  $9A44  loadc   5             
+  $9A45  loadc   1             
+  $9A46  loadc   4             
+  $9A47  loadc   5             
+  $9A48  loadc   4             
+  $9A49  load    fA[A]         
+  $9A4A  loadc   4             
+  $9A4B  loadc   8             
+  $9A4C  loadc   5             
+  $9A4D  store   fA[0]         
+  $9A4E  loadc   6             
+  $9A4F  loadc   9             
+  $9A50  loadc   2             
+  $9A51  loadc   5             
+  $9A52  store   fA[0]         
+  $9A53  loadc   4             
+  $9A54  loadc   2             
+  $9A55  loadc   1             
+  $9A56  loadc   7             
+  $9A57  loadc   15            
+  $9A58  loadc   14            
+  $9A59  store   fA[1]         
+  $9A5A  load    fA[A]         
+  $9A5B  loadc   1             
+  $9A5C  loadc   4             
+  $9A5D  store   fA[0]         
+  $9A5E  loadc   12            
+  $9A5F  loadc   1             
+  $9A60  loadc   3             
+  $9A61  loadc   4             
+  $9A62  store   fA[0]         
+  $9A63  loadc   4             
+  $9A64  loadc   8             
+  $9A65  loadc   5             
+  $9A66  store   fA[0]         
+  $9A67  loadc   2             
+  $9A68  loadc   5             
+  $9A69  loadc   2             
+  $9A6A  loadc   9             
+  $9A6B  load    fA[A]         
+  $9A6C  loadc   9             
+  $9A6D  loadc   3             
+  $9A6E  store   fA[0]         
+  $9A6F  loadc   2             
+  $9A70  loadc   5             
+  $9A71  loadc   5             
+  $9A72  loadc   14            
+  $9A73  loadc   9             
+  $9A74  loadc   4             
+  $9A75  loadc   5             
+  $9A76  loadc   4             
+  $9A77  load    fA[A]         
+  $9A78  loadc   7             
+  $9A79  loadc   9             
+  $9A7A  loadc   4             
+  $9A7B  loadc   8             
+  $9A7C  store   fA[0]         
+  $9A7D  loadc   7             
+  $9A7E  loadc   5             
+  $9A7F  loadc   13            
+  $9A80  loadc   6             
+  $9A81  loadc   9             
+  $9A82  loadc   2             
+  $9A83  loadc   5             
+  $9A84  store   fA[1]         
+  $9A85  load    fA[0]         
+  $9A86  loadc   9             
+  $9A87  loadc   3             
+  $9A88  loadc   8             
+  $9A89  loadc   13            
+  $9A8A  loadc   5             
+  $9A8B  loadc   2             
+  $9A8C  loadc   9             
+  $9A8D  loadc   1             
+  $9A8E  store   fA[0]         
+  $9A8F  loadc   3             
+  $9A90  loadc   8             
+  $9A91  loadc   1             
+  $9A92  loadc   12            
+  $9A93  loadc   12            
+  $9A94  load    fA[A]         
+  $9A95  loadc   3             
+  $9A96  loadc   5             
+  $9A97  loadc   2             
+  $9A98  loadc   6             
+  $9A99  loadc   9             
+  $9A9A  loadc   6             
+  $9A9B  loadc   5             
+  $9A9C  store   fA[0]         
+  $9A9D  loadc   5             
+  $9A9E  loadc   14            
+  $9A9F  loadc   4             
+  $9AA0  loadc   5             
+  $9AA1  loadc   2             
+  $9AA2  load    fA[A]         
+  $9AA3  loadc   9             
+  $9AA4  loadc   15            
+  $9AA5  loadc   5             
+  $9AA6  loadc   2             
+  $9AA7  store   fA[0]         
+  $9AA8  loadc   2             
+  $9AA9  loadc   5             
+  $9AAA  loadc   12            
+  $9AAB  loadc   5             
+  $9AAC  store   fA[E]         
+  $9AAD  store   fA[0]         
+  $9AAE  loadc   15            
+  $9AAF  loadc   5             
+  $9AB0  loadc   2             
+  $9AB1  load    fA[A]         
+  $9AB2  loadc   9             
+  $9AB3  loadc   3             
+  $9AB4  loadc   12            
+  $9AB5  loadc   1             
+  $9AB6  loadc   14            
+  $9AB7  loadc   4             
+  $9AB8  store   fA[0]         
+  $9AB9  loadc   7             
+  $9ABA  loadc   9             
+  $9ABB  loadc   12            
+  $9ABC  loadc   12            
+  $9ABD  store   fA[0]         
+  $9ABE  loadc   2             
+  $9ABF  loadc   5             
+  $9AC0  load    fA[A]         
+  $9AC1  loadc   1             
+  $9AC2  store   fA[0]         
+  $9AC3  loadc   8             
+  $9AC4  loadc   1             
+  $9AC5  loadc   6             
+  $9AC6  loadc   5             
+  $9AC7  loadc   14            
+  $9AC8  store   fA[0]         
+  $9AC9  loadc   6             
+  $9ACA  loadc   15            
+  $9ACB  loadc   2             
+  $9ACC  store   fA[0]         
+  $9ACD  loadc   1             
+  $9ACE  loadc   12            
+  $9ACF  loadc   12            
+  $9AD0  load    fA[A]         
+  $9AD1  loadc   2             
+  $9AD2  loadc   5             
+  $9AD3  loadc   9             
+  $9AD4  loadc   14            
+  $9AD5  loadc   7             
+  $9AD6  loadc   3             
+  $9AD7  store   fA[E]         
+  $9AD8  load    fA[0]         
+  $9AD9  store   fA[2]         
+  $9ADA  loadc   0             
+  $9ADB  loadc   2             
+  $9ADC  loadc   9             
+  $9ADD  loadc   14            
+  $9ADE  loadc   3             
+  $9ADF  loadc   5             
+  $9AE0  loadc   3             
+  $9AE1  loadc   3             
+  $9AE2  store   fA[0]         
+  $9AE3  loadc   2             
+  $9AE4  loadc   15            
+  $9AE5  loadc   2             
+  $9AE6  loadc   9             
+  $9AE7  loadc   14            
+  $9AE8  store   fA[C]         
+  $9AE9  load    fA[A]         
+  $9AEA  loadc   4             
+  $9AEB  loadc   8             
+  $9AEC  loadc   5             
+  $9AED  store   fA[0]         
+  $9AEE  loadc   1             
+  $9AEF  loadc   5             
+  $9AF0  loadc   5             
+  $9AF1  loadc   3             
+  $9AF2  loadc   4             
+  $9AF3  store   fA[0]         
+  $9AF4  loadc   6             
+  $9AF5  loadc   15            
+  $9AF6  loadc   2             
+  $9AF7  load    fA[A]         
+  $9AF8  loadc   0             
+  $9AF9  loadc   5             
+  $9AFA  loadc   1             
+  $9AFB  loadc   3             
+  $9AFC  loadc   5             
+  $9AFD  store   fA[0]         
+  $9AFE  loadc   9             
+  $9AFF  loadc   3             
+  $9B00  store   fA[0]         
+  $9B01  loadc   15            
+  $9B02  loadc   6             
+  $9B03  loadc   5             
+  $9B04  loadc   2             
+  $9B05  store   fA[1]         
+  $9B06  load    fA[A]         
+  $9B07  loadc   9             
+  $9B08  store   fA[0]         
+  $9B09  loadc   7             
+  $9B0A  loadc   9             
+  $9B0B  loadc   12            
+  $9B0C  loadc   12            
+  $9B0D  store   fA[0]         
+  $9B0E  loadc   6             
+  $9B0F  loadc   2             
+  $9B10  loadc   5             
+  $9B11  loadc   5             
+  $9B12  store   fA[0]         
+  $9B13  loadc   9             
+  $9B14  loadc   15            
+  $9B15  loadc   5             
+  $9B16  load    fA[A]         
+  $9B17  loadc   6             
+  $9B18  loadc   2             
+  $9B19  loadc   15            
+  $9B1A  loadc   13            
+  $9B1B  store   fA[0]         
+  $9B1C  loadc   4             
+  $9B1D  loadc   8             
+  $9B1E  loadc   5             
+  $9B1F  store   fA[0]         
+  $9B20  loadc   4             
+  $9B21  loadc   15            
+  $9B22  loadc   7             
+  $9B23  loadc   5             
+  $9B24  loadc   2             
+  $9B25  store   fA[1]         
+  $9B26  store   fA[2]         
+  $9B27  load    fA[0]         
+  $9B28  store   fA[2]         
+  $9B29  loadc   8             
+  $9B2A  loadc   15            
+  $9B2B  loadc   7             
+  $9B2C  store   fA[0]         
+  $9B2D  loadc   3             
+  $9B2E  loadc   1             
+  $9B2F  loadc   14            
+  $9B30  store   fA[0]         
+  $9B31  loadc   9             
+  $9B32  store   fA[0]         
+  $9B33  loadc   2             
+  $9B34  loadc   15            
+  $9B35  loadc   1             
+  $9B36  loadc   13            
+  $9B37  load    fA[A]         
+  $9B38  loadc   6             
+  $9B39  loadc   2             
+  $9B3A  loadc   5             
+  $9B3B  loadc   5             
+  $9B3C  store   fA[0]         
+  $9B3D  loadc   7             
+  $9B3E  loadc   8             
+  $9B3F  loadc   5             
+  $9B40  loadc   14            
+  $9B41  store   fA[0]         
+  $9B42  loadc   13            
+  $9B43  loadc   9             
+  $9B44  load    fA[A]         
+  $9B45  loadc   3             
+  $9B46  loadc   5             
+  $9B47  loadc   12            
+  $9B48  loadc   6             
+  $9B49  loadc   9             
+  $9B4A  loadc   3             
+  $9B4B  loadc   8             
+  $9B4C  store   fA[0]         
+  $9B4D  loadc   4             
+  $9B4E  loadc   5             
+  $9B4F  loadc   5             
+  $9B50  loadc   4             
+  $9B51  store   fA[0]         
+  $9B52  loadc   8             
+  $9B53  loadc   1             
+  $9B54  loadc   3             
+  $9B55  load    fA[A]         
+  $9B56  loadc   2             
+  $9B57  loadc   2             
+  $9B58  loadc   15            
+  $9B59  loadc   5             
+  $9B5A  loadc   7             
+  $9B5B  loadc   8             
+  $9B5C  loadc   4             
+  $9B5D  store   fA[0]         
+  $9B5E  loadc   3             
+  $9B5F  loadc   5             
+  $9B60  loadc   3             
+  $9B61  loadc   8             
+  $9B62  load    fA[A]         
+  $9B63  loadc   4             
+  $9B64  loadc   5             
+  $9B65  loadc   3             
+  $9B66  loadc   4             
+  $9B67  loadc   2             
+  $9B68  loadc   5             
+  $9B69  loadc   3             
+  $9B6A  loadc   4             
+  $9B6B  loadc   9             
+  $9B6C  loadc   15            
+  $9B6D  loadc   14            
+  $9B6E  store   fA[0]         
+  $9B6F  loadc   5             
+  $9B70  loadc   0             
+  $9B71  loadc   15            
+  $9B72  loadc   14            
+  $9B73  load    fA[A]         
+  $9B74  loadc   4             
+  $9B75  loadc   8             
+  $9B76  loadc   5             
+  $9B77  store   fA[0]         
+  $9B78  loadc   0             
+  $9B79  loadc   5             
+  $9B7A  loadc   15            
+  $9B7B  loadc   0             
+  $9B7C  loadc   12            
+  $9B7D  loadc   5             
+  $9B7E  push    f[F]          
+  $9B7F  store   fA[2]         
+  $9B80  load    fA[0]         
+  $9B81  load    fA[0]         
+  $9B82  store   fA[2]         
+  $9B83  loadc   4             
+  $9B84  loadc   8             
+  $9B85  loadc   5             
+  $9B86  store   fA[0]         
+  $9B87  loadc   4             
+  $9B88  loadc   15            
+  $9B89  loadc   7             
+  $9B8A  loadc   14            
+  $9B8B  loadc   3             
+  $9B8C  loadc   0             
+  $9B8D  loadc   5             
+  $9B8E  loadc   15            
+  $9B8F  loadc   0             
+  $9B90  loadc   12            
+  $9B91  loadc   5             
+  $9B92  load    fA[A]         
+  $9B93  loadc   1             
+  $9B94  loadc   2             
+  $9B95  loadc   5             
+  $9B96  store   fA[0]         
+  $9B97  loadc   3             
+  $9B98  loadc   1             
+  $9B99  loadc   12            
+  $9B9A  loadc   12            
+  $9B9B  loadc   9             
+  $9B9C  loadc   14            
+  $9B9D  loadc   7             
+  $9B9E  store   fA[0]         
+  $9B9F  loadc   9             
+  $9BA0  loadc   15            
+  $9BA1  loadc   5             
+  $9BA2  loadc   2             
+  $9BA3  load    fA[A]         
+  $9BA4  loadc   14            
+  $9BA5  loadc   1             
+  $9BA6  loadc   13            
+  $9BA7  loadc   5             
+  $9BA8  store   fA[1]         
+  $9BA9  store   fA[0]         
+  $9BAA  loadc   4             
+  $9BAB  loadc   8             
+  $9BAC  loadc   5             
+  $9BAD  loadc   9             
+  $9BAE  store   fA[0]         
+  $9BAF  loadc   7             
+  $9BB0  loadc   1             
+  $9BB1  loadc   14            
+  $9BB2  loadc   4             
+  $9BB3  load    fA[A]         
+  $9BB4  loadc   9             
+  $9BB5  loadc   15            
+  $9BB6  loadc   5             
+  $9BB7  store   fA[0]         
+  $9BB8  loadc   4             
+  $9BB9  loadc   15            
+  $9BBA  store   fA[0]         
+  $9BBB  loadc   10            
+  $9BBC  loadc   15            
+  $9BBD  loadc   9             
+  $9BBE  loadc   14            
+  $9BBF  store   fA[0]         
+  $9BC0  loadc   9             
+  $9BC1  loadc   14            
+  $9BC2  load    fA[A]         
+  $9BC3  loadc   4             
+  $9BC4  loadc   8             
+  $9BC5  loadc   5             
+  $9BC6  store   fA[0]         
+  $9BC7  loadc   3             
+  $9BC8  loadc   5             
+  $9BC9  loadc   12            
+  $9BCA  loadc   5             
+  $9BCB  loadc   2             
+  $9BCC  loadc   2             
+  $9BCD  loadc   1             
+  $9BCE  loadc   4             
+  $9BCF  loadc   9             
+  $9BD0  loadc   15            
+  $9BD1  loadc   14            
+  $9BD2  load    fA[A]         
+  $9BD3  loadc   15            
+  $9BD4  loadc   6             
+  $9BD5  store   fA[0]         
+  $9BD6  loadc   1             
+  $9BD7  store   fA[0]         
+  $9BD8  loadc   14            
+  $9BD9  loadc   5             
+  $9BDA  loadc   7             
+  $9BDB  store   fA[0]         
+  $9BDC  loadc   5             
+  $9BDD  loadc   2             
+  $9BDE  loadc   1             
+  $9BDF  store   fA[1]         
+  $9BE0  store   fA[2]         
+  $9BE1  load    fA[0]         
+  $9BE2  loadc   9             
+  $9BE3  loadc   3             
+  $9BE4  loadc   8             
+  $9BE5  loadc   13            
+  $9BE6  loadc   5             
+  $9BE7  loadc   2             
+  $9BE8  loadc   9             
+  $9BE9  loadc   1             
+  $9BEA  store   fA[0]         
+  $9BEB  loadc   12            
+  $9BEC  loadc   9             
+  $9BED  loadc   6             
+  $9BEE  loadc   5             
+  $9BEF  loadc   3             
+  $9BF0  store   fA[0]         
+  $9BF1  loadc   15            
+  $9BF2  loadc   14            
+  $9BF3  store   fA[0]         
+  $9BF4  loadc   2             
+  $9BF5  loadc   5             
+  $9BF6  loadc   3             
+  $9BF7  loadc   1             
+  $9BF8  loadc   5             
+  $9BF9  loadc   3             
+  $9BFA  loadc   5             
+  $9BFB  store   fA[0]         
+  $9BFC  loadc   15            
+  $9BFD  loadc   6             
+  $9BFE  load    fA[A]         
+  $9BFF  loadc   9             
+  $9C00  loadc   15            
+  $9C01  loadc   5             
+  $9C02  loadc   2             
+  $9C03  store   fA[0]         
+  $9C04  loadc   4             
+  $9C05  loadc   5             
+  $9C06  loadc   5             
+  $9C07  loadc   4             
+  $9C08  loadc   3             
+  $9C09  store   fA[E]         
+  $9C0A  store   fA[0]         
+  $9C0B  loadc   2             
+  $9C0C  loadc   5             
+  $9C0D  loadc   9             
+  $9C0E  loadc   7             
+  $9C0F  loadc   14            
+  $9C10  store   fA[0]         
+  $9C11  loadc   15            
+  $9C12  loadc   14            
+  $9C13  store   fA[0]         
+  $9C14  loadc   9             
+  $9C15  loadc   14            
+  $9C16  store   fA[0]         
+  $9C17  loadc   4             
+  $9C18  loadc   8             
+  $9C19  loadc   5             
+  $9C1A  load    fA[A]         
+  $9C1B  loadc   14            
+  $9C1C  loadc   1             
+  $9C1D  loadc   13            
+  $9C1E  loadc   5             
+  $9C1F  store   fA[0]         
+  $9C20  loadc   15            
+  $9C21  loadc   6             
+  $9C22  store   fA[0]         
+  $9C23  loadc   7             
+  $9C24  loadc   5             
+  $9C25  loadc   13            
+  $9C26  loadc   6             
+  $9C27  loadc   9             
+  $9C28  loadc   2             
+  $9C29  loadc   5             
+  $9C2A  store   fA[1]         
+  $9C2B  load    fA[0]         
+  $9C2C  load    fA[0]         
+  $9C2D  load    fA[0]         
+  $9C2E  load    fA[0]         
+  $9C2F  load    fA[0]         
+  $9C30  load    fA[0]         
+  $9C31  load    fA[0]         
+  $9C32  load    fA[0]         
+  $9C33  load    fA[0]         
+  $9C34  load    fA[0]         
+  $9C35  load    fA[0]         
+  $9C36  load    fA[0]         
+  $9C37  load    fA[0]         
+  $9C38  load    fA[0]         
+  $9C39  load    fA[0]         
+  $9C3A  load    fA[0]         
+  $9C3B  load    fA[0]         
+  $9C3C  load    fA[0]         
+  $9C3D  load    fA[0]         
+  $9C3E  load    fA[0]         
+  $9C3F  load    fA[0]         
+  $9C40  load    fA[0]         
+  $9C41  load    fA[0]         
+  $9C42  load    fA[0]         
+  $9C43  load    fA[0]         
+  $9C44  load    fA[0]         
+  $9C45  load    fA[0]         
+  $9C46  load    fA[0]         
+  $9C47  load    fA[0]         
+  $9C48  load    fA[0]         
+  $9C49  load    fA[0]         
+  $9C4A  load    fA[0]         
+  $9C4B  load    fA[0]         
+  $9C4C  load    fA[0]         
+  $9C4D  load    fA[0]         
+  $9C4E  loadc   15            
+  $9C4F  load    fA[8]         
+  $9C50  loadc   15            
+  $9C51  load    fA[8]         
+  $9C52  loadc   15            
+  $9C53  load    fA[8]         
+  $9C54  loadc   15            
+  $9C55  load    fA[8]         
+  $9C56  loadc   11            
+  $9C57  load    fA[8]         
+  $9C58  loadc   7             
+  $9C59  load    fA[8]         
+  $9C5A  op_F7                 
+  $9C5B  loadc   14            
+  $9C5C  loadc   7             
+  $9C5D  load    fA[8]         
+  $9C5E  loadc   7             
+  $9C5F  load    fA[8]         
+  $9C60  load    fA[0]         
+  $9C61  load    fA[0]         
+  $9C62  loadc   11            
+  $9C63  load    fA[8]         
+  $9C64  loadc   7             
+  $9C65  load    fA[8]         
+  $9C66  loadc   7             
+  $9C67  load    fA[8]         
+  $9C68  loadc   7             
+  $9C69  load    fA[8]         
+  $9C6A  op_FF                 
+  $9C6B  loadc   15            
+  $9C6C  load    fA[0]         
+  $9C6D  load    fA[0]         
+  $9C6E  op_F7                 
+  $9C6F  loadc   14            
+  $9C70  loadc   10            
+  $9C71  push    f[9]          
+  $9C72  op_FF                 
+  $9C73  loadc   15            
+  $9C74  load    fA[0]         
+  $9C75  load    fA[0]         
+  $9C76  load    fA[0]         
+  $9C77  load    fA[0]         
+  $9C78  load    fA[0]         
+  $9C79  load    fA[0]         
+  $9C7A  load    fA[0]         
+  $9C7B  load    fA[0]         
+  $9C7C  load    fA[0]         
+  $9C7D  load    fA[0]         
+  $9C7E  load    fA[0]         
+  $9C7F  load    fA[0]         
+  $9C80  load    fA[0]         
+  $9C81  load    fA[0]         
+  $9C82  load    fA[0]         
+  $9C83  load    fA[0]         
+  $9C84  load    fA[0]         
+  $9C85  load    fA[0]         
+  $9C86  load    fA[0]         
+  $9C87  load    fA[0]         
+  $9C88  load    fA[0]         
+  $9C89  load    fA[0]         
+  $9C8A  op_FF                 
+  $9C8B  loadc   15            
+  $9C8C  load    fA[0]         
+  $9C8D  load    fA[0]         
+  $9C8E  load    fA[0]         
+  $9C8F  loadc   5             
+  $9C90  store   fA[8]         
+  $9C91  loadc   6             
+  $9C92  push    f[5]          
+  $9C93  loadc   7             
+  $9C94  ldC    #i16           
+  $9C97  loadc   6             
+  $9C98  push    f[D]          
+  $9C99  loadc   7             
+  $9C9A  mul                   
+  $9C9B  loadc   7             
+  $9C9C  load    fA[0]         
+  $9C9D  load    fA[0]         
+  $9C9E  op_95                 
+  $9C9F  load    fC[1]         
+  $9CA0  mul                   
+  $9CA1  push    f[2]          
+  $9CA2  mul                   
+  $9CA3  loadc   7             
+  $9CA4  op_80                 
+  $9CA5  store   fA[1]         
+  $9CA6  store   fA[4]         
+  $9CA7  loadc   7             
+  $9CA8  loadc   3             
+  $9CA9  loadc   15            
+  $9CAA  mul                   
+  $9CAB  loadc   7             
+  $9CAC  load    fA[0]         
+  $9CAD  load    fA[0]         
+  $9CAE  load    fA[0]         
+  $9CAF  load    fA[0]         
+  $9CB0  load    fA[0]         
+  $9CB1  load    fA[0]         
+  $9CB2  load    fA[0]         
+  $9CB3  load    fA[0]         
+  $9CB4  load    fA[0]         
+  $9CB5  load    fA[0]         
+  $9CB6  load    fA[0]         
+  $9CB7  load    fA[0]         
+  $9CB8  load    fA[0]         
+  $9CB9  load    fA[0]         
+  $9CBA  load    fA[0]         
+  $9CBB  load    fA[0]         
+  $9CBC  load    fA[0]         
+  $9CBD  load    fA[0]         
+  $9CBE  load    fA[0]         
+  $9CBF  load    fA[0]         
+  $9CC0  load    fA[0]         
+  $9CC1  load    fA[0]         
+  $9CC2  load    fA[0]         
+  $9CC3  load    fA[0]         
+  $9CC4  load    fA[0]         
+  $9CC5  load    fA[0]         
+  $9CC6  ldA    g16            
+  $9CC9  loadc   5             
+  $9CCA  le.s                  
+  $9CCB  load    fC[8]         
+  $9CCC  load    fA[0]         
+  $9CCD  load    fA[0]         
+  $9CCE  load    fA[0]         
+  $9CCF  load    fA[0]         
+  $9CD0  load    fA[0]         
+  $9CD1  load    fA[0]         
+  $9CD2  load    fA[0]         
+  $9CD3  load    fA[0]         
+  $9CD4  load    fA[0]         
+  $9CD5  load    fA[0]         
+  $9CD6  load    fA[0]         
+  $9CD7  load    fA[0]         
+  $9CD8  load    fA[0]         
+  $9CD9  load    fA[0]         
+  $9CDA  load    fA[0]         
+  $9CDB  load    fA[0]         
+  $9CDC  load    fA[0]         
+  $9CDD  load    fA[0]         
+  $9CDE  load    fA[0]         
+  $9CDF  load    fA[0]         
+  $9CE0  load    fA[0]         
+  $9CE1  load    fA[0]         
+  $9CE2  load    fA[0]         
+  $9CE3  load    fA[0]         
+  $9CE4  load    fA[0]         
+  $9CE5  load    fA[0]         
+  $9CE6  le.s                  
+  $9CE7  store   fA[8]         
+  $9CE8  loadc   6             
+  $9CE9  loadc   13            
+  $9CEA  le.s                  
+  $9CEB  load    fC[8]         
+  $9CEC  load    fA[0]         
+  $9CED  load    fA[0]         
+  $9CEE  load    fA[0]         
+  $9CEF  load    fA[0]         
+  $9CF0  load    fA[0]         
+  $9CF1  load    fA[0]         
+  $9CF2  load    fA[0]         
+  $9CF3  load    fA[0]         
+  $9CF4  load    fA[0]         
+  $9CF5  load    fA[0]         
+  $9CF6  load    fA[0]         
+  $9CF7  load    fA[0]         
+  $9CF8  load    fA[0]         
+  $9CF9  load    fA[0]         
+  $9CFA  load    fA[0]         
+  $9CFB  load    fA[0]         
+  $9CFC  load    fA[0]         
+  $9CFD  load    fA[0]         
+  $9CFE  load    fA[0]         
+  $9CFF  load    fA[0]         
+  $9D00  load    fA[0]         
+  $9D01  load    fA[0]         
+  $9D02  load    fA[0]         
+  $9D03  load    fA[0]         
+  $9D04  load    fA[0]         
+  $9D05  load    fA[0]         
+  $9D06  loadc   0             
+  $9D07  store   fA[0]         
+  $9D08  lnot                  
+  $9D09  loadc   13            
+  $9D0A  le.s                  
+  $9D0B  load    fC[8]         
+  $9D0C  load    fC[1]         
+  $9D0D  load    fA[0]         
+  $9D0E  stA    g16            
+  $9D11  loadc   5             
+  $9D12  stA    g16            
+  $9D15  store   fA[A]         
+  $9D16  op_B7                 
+  $9D18  loadc   13            
+  $9D19  loadc   7             
+  $9D1A  op_FF                 
+  $9D1B  loadc   15            
+  $9D1C  load    fA[0]         
+  $9D1D  load    fA[0]         
+  $9D1E  skipnz                
+  $9D21  loadc   6             
+  $9D22  loadc   1             
+  $9D23  loadc   14            
+  $9D24  loadc   9             
+  $9D25  loadc   15            
+  $9D26  op_93                 
+  $9D27  push    f[0]          
+  $9D28  call.ind                ; -> *regA
+  $9D29  loadc   13            
+  $9D2A  load    fA[E]         
+  $9D2B  load    fA[1]         
+  $9D2C  load    fA[0]         
+  $9D2D  load    fA[0]         
+  $9D2E  load    fA[C]         
+  $9D2F  load    fC[1]         
+  $9D30  push    f[9]          
+  $9D31  store   fA[2]         
+  $9D32  push    f[D]          
+  $9D33  loadc   7             
+  $9D34  load    fC[5]         
+  $9D35  load    fA[1]         
+  $9D36  push    f[D]          
+  $9D37  store   fA[2]         
+  $9D38  push    f[D]          
+  $9D39  loadc   7             
+  $9D3A  mul                   
+  $9D3B  loadc   7             
+  $9D3C  load    fA[0]         
+  $9D3D  load    fA[0]         
+  $9D3E  load    fC[1]         
+  $9D3F  load    fC[1]         
+  $9D40  push    f[D]          
+  $9D41  push    f[2]          
+  $9D42  push    f[D]          
+  $9D43  loadc   7             
+  $9D44  load    fA[4]         
+  $9D45  loadc   5             
+  $9D46  loadc   12            
+  $9D47  loadc   6             
+  $9D48  push   #i16           
+  $9D4B  loadc   6             
+  $9D4C  load    fA[0]         
+  $9D4D  load    fA[0]         
+  $9D4E  load    fA[C]         
+  $9D4F  load    fC[1]         
+  $9D50  push    f[9]          
+  $9D51  store   fA[2]         
+  $9D52  push    f[D]          
+  $9D53  loadc   7             
+  $9D54  switch2               
+  $9D57  push    f[2]          
+  $9D58  mul                   
+  $9D59  loadc   7             
+  $9D5A  mul                   
+  $9D5B  loadc   7             
+  $9D5C  load    fA[0]         
+  $9D5D  load    fA[0]         
+  $9D5E  load    fC[1]         
+  $9D5F  load    fC[1]         
+  $9D60  push    f[D]          
+  $9D61  push    f[2]          
+  $9D62  push    f[D]          
+  $9D63  loadc   7             
+  $9D64  load    fA[4]         
+  $9D65  loadc   5             
+  $9D66  loadc   12            
+  $9D67  loadc   6             
+  $9D68  push   #i16           
+  $9D6B  loadc   6             
+  $9D6C  load    fA[0]         
+  $9D6D  load    fA[0]         
+  $9D6E  load    fA[C]         
+  $9D6F  load    fC[1]         
+  $9D70  push    f[9]          
+  $9D71  store   fA[2]         
+  $9D72  push    f[D]          
+  $9D73  loadc   7             
+  $9D74  op_91                 
+  $9D75  load    fA[0]         
+  $9D76  op_99                 
+  $9D77  load    fC[1]         
+  $9D78  mul                   
+  $9D79  push    f[2]          
+  $9D7A  mul                   
+  $9D7B  loadc   7             
+  $9D7C  load    fA[0]         
+  $9D7D  load    fA[0]         
+  $9D7E  load    fC[1]         
+  $9D7F  load    fC[1]         
+  $9D80  push    f[D]          
+  $9D81  push    f[2]          
+  $9D82  push    f[D]          
+  $9D83  loadc   7             
+  $9D84  load    fA[4]         
+  $9D85  loadc   5             
+  $9D86  loadc   12            
+  $9D87  loadc   6             
+  $9D88  push   #i16           
+  $9D8B  loadc   6             
+  $9D8C  load    fA[0]         
+  $9D8D  load    fA[0]         
+  $9D8E  loadc   1             
+  $9D8F  load    fC[1]         
+  $9D90  loadc   9             
+  $9D91  push    f[2]          
+  $9D92  ldA    #i16           
+  $9D95  store   fA[A]         
+  $9D96  pushA                 
+  $9D97  loadc   14            
+  $9D98  loadc   9             
+  $9D99  loadc   7             
+  $9D9A  op_FF                 
+  $9D9B  loadc   15            
+  $9D9C  load    fA[0]         
+  $9D9D  load    fA[0]         
+  $9D9E  ge.s                  
+  $9D9F  push    f[8]          
+  $9DA0  ldA    #i16           
+  $9DA3  loadc   14            
+  $9DA4  mul                   
+  $9DA5  loadc   15            
+  $9DA6  ge.s                  
+  $9DA7  push    f[8]          
+  $9DA8  ldA    #i16           
+  $9DAB  push    f[1]          
+  $9DAC  load    fA[0]         
+  $9DAD  load    fA[0]         
+  $9DAE  op_80                 
+  $9DAF  loadc   5             
+  $9DB0  store   fA[8]         
+  $9DB1  loadc   6             
+  $9DB2  call.n                  ; -> $9176
+  $9DB5  load    fA[0]         
+  $9DB6  mul                   
+  $9DB7  loadc   6             
+  $9DB8  push    f[D]          
+  $9DB9  loadc   7             
+  $9DBA  mul                   
+  $9DBB  loadc   15            
+  $9DBC  load    fA[0]         
+  $9DBD  load    fA[0]         
+  $9DBE  op_99                 
+  $9DBF  load    fA[1]         
+  $9DC0  mul                   
+  $9DC1  push    f[2]          
+  $9DC2  push    f[D]          
+  $9DC3  loadc   7             
+  $9DC4  ldC    g16            
+  $9DC7  loadc   6             
+  $9DC8  load    fA[C]         
+  $9DC9  loadc   5             
+  $9DCA  push    f[5]          
+  $9DCB  loadc   6             
+  $9DCC  load    fA[0]         
+  $9DCD  load    fA[0]         
+  $9DCE  store   fA[8]         
+  $9DCF  loadc   6             
+  $9DD0  call.n                  ; -> $3166
+  $9DD3  loadc   7             
+  $9DD4  op_99                 
+  $9DD5  load    fA[0]         
+  $9DD6  op_95                 
+  $9DD7  store   fA[1]         
+  $9DD8  mul                   
+  $9DD9  loadc   6             
+  $9DDA  mul                   
+  $9DDB  loadc   7             
+  $9DDC  load    fA[0]         
+  $9DDD  load    fA[0]         
+  $9DDE  op_99                 
+  $9DDF  load    fC[1]         
+  $9DE0  mul                   
+  $9DE1  push    f[2]          
+  $9DE2  push    f[D]          
+  $9DE3  loadc   7             
+  $9DE4  ldC    g16            
+  $9DE7  loadc   6             
+  $9DE8  push    f[D]          
+  $9DE9  loadc   7             
+  $9DEA  load    fA[0]         
+  $9DEB  push    f[1]          
+  $9DEC  load    fA[0]         
+  $9DED  load    fA[0]         
+  $9DEE  op_CE                 
+  $9DEF  store   fA[1]         
+  $9DF0  op_F7                 
+  $9DF1  loadc   14            
+  $9DF2  mul                   
+  $9DF3  loadc   15            
+  $9DF4  lnot                  
+  $9DF5  loadc   13            
+  $9DF6  push    f[3]          
+  $9DF7  loadc   15            
+  $9DF8  push    f[5]          
+  $9DF9  loadc   6             
+  $9DFA  mul                   
+  $9DFB  loadc   7             
+  $9DFC  load    fA[0]         
+  $9DFD  load    fA[0]         
+  $9DFE  op_F7                 
+  $9DFF  loadc   14            
+  $9E00  mul                   
+  $9E01  loadc   7             
+  $9E02  op_F7                 
+  $9E03  loadc   14            
+  $9E04  mul                   
+  $9E05  loadc   7             
+  $9E06  op_F7                 
+  $9E07  loadc   14            
+  $9E08  op_F7                 
+  $9E09  loadc   14            
+  $9E0A  switch2               
+  $9E0D  load    fA[0]         
+  $9E0E  op_CE                 
+  $9E0F  store   fA[1]         
+  $9E10  op_F7                 
+  $9E11  loadc   14            
+  $9E12  mul                   
+  $9E13  loadc   15            
+  $9E14  push    f[7]          
+  $9E15  loadc   15            
+  $9E16  loadc   9             
+  $9E17  loadc   7             
+  $9E18  push    f[7]          
+  $9E19  loadc   7             
+  $9E1A  mul                   
+  $9E1B  loadc   7             
+  $9E1C  load    fA[0]         
+  $9E1D  load    fA[0]         
+  $9E1E  op_CE                 
+  $9E1F  load    fC[0]         
+  $9E20  op_97                 
+  $9E21  store   fA[1]         
+  $9E22  loadc   13            
+  $9E23  push    f[2]          
+  $9E24  stA    g16            
+  $9E27  loadc   14            
+  $9E28  sp_adj #i8            
+  $9E2A  mul                   
+  $9E2B  loadc   15            
+  $9E2C  load    fA[0]         
+  $9E2D  load    fA[0]         
+  $9E2E  op_CE                 
+  $9E2F  store   fA[1]         
+  $9E30  op_F7                 
+  $9E31  loadc   14            
+  $9E32  mul                   
+  $9E33  loadc   15            
+  $9E34  store   fA[C]         
+  $9E35  loadc   6             
+  $9E36  push    f[5]          
+  $9E37  loadc   7             
+  $9E38  push    f[5]          
+  $9E39  loadc   6             
+  $9E3A  mul                   
+  $9E3B  loadc   7             
+  $9E3C  load    fA[0]         
+  $9E3D  load    fA[0]         
+  $9E3E  op_CE                 
+  $9E3F  load    fA[0]         
+  $9E40  loadc   5             
+  $9E41  load    fC[1]         
+  $9E42  switch2               
+  $9E45  push    f[2]          
+  $9E46  load    fA[2]         
+  $9E47  push    f[1]          
+  $9E48  store   fA[C]         
+  $9E49  loadc   6             
+  $9E4A  op_F1                 
+  $9E4B  loadc   6             
+  $9E4C  load    fA[0]         
+  $9E4D  load    fA[0]         
+  $9E4E  load    fA[0]         
+  $9E4F  push    f[9]          
+  $9E50  loadc   6             
+  $9E51  loadc   14            
+  $9E52  push    f[3]          
+  $9E53  loadc   7             
+  $9E54  load    fA[C]         
+  $9E55  load    fA[0]         
+  $9E56  load    fA[C]         
+  $9E57  store   fA[1]         
+  $9E58  push    f[5]          
+  $9E59  loadc   6             
+  $9E5A  mul                   
+  $9E5B  loadc   7             
+  $9E5C  load    fA[0]         
+  $9E5D  load    fA[0]         
+  $9E5E  load    fC[5]         
+  $9E5F  load    fA[1]         
+  $9E60  push    f[B]          
+  $9E61  load    fC[A]         
+  $9E62  op_FD                 
+  $9E63  loadc   14            
+  $9E64  load    fC[5]         
+  $9E65  load    fC[0]         
+  $9E66  op_9D                 
+  $9E67  push    f[0]          
+  $9E68  loadc   0             
+  $9E69  load    fC[1]         
+  $9E6A  ldA.w  L              
+  $9E6D  load    fA[0]         
+  $9E6E  load    fC[1]         
+  $9E6F  load    fC[1]         
+  $9E70  push    f[9]          
+  $9E71  push    f[2]          
+  $9E72  push   g16            
+  $9E75  store   fA[2]         
+  $9E76  stA.w[pop]            
+  $9E77  loadc   6             
+  $9E78  sdiv                  
+  $9E79  loadc   7             
+  $9E7A  mul                   
+  $9E7B  loadc   7             
+  $9E7C  ldC    g16            
+  $9E7F  loadc   5             
+  $9E80  store   fA[8]         
+  $9E81  loadc   6             
+  $9E82  push    f[3]          
+  $9E83  loadc   7             
+  $9E84  op_80                 
+  $9E85  push    f[0]          
+  $9E86  load    fA[4]         
+  $9E87  loadc   5             
+  $9E88  store   fA[C]         
+  $9E89  loadc   6             
+  $9E8A  not                   
+  $9E8B  push    f[1]          
+  $9E8C  load    fA[0]         
+  $9E8D  load    fA[0]         
+  $9E8E  store   fA[C]         
+  $9E8F  loadc   6             
+  $9E90  push    f[1]          
+  $9E91  loadc   7             
+  $9E92  mul                   
+  $9E93  loadc   7             
+  $9E94  ldC    #i16           
+  $9E97  push    f[2]          
+  $9E98  push    f[D]          
+  $9E99  loadc   7             
+  $9E9A  mul                   
+  $9E9B  loadc   7             
+  $9E9C  load    fA[0]         
+  $9E9D  load    fA[0]         
+  $9E9E  op_95                 
+  $9E9F  load    fA[1]         
+  $9EA0  push    f[D]          
+  $9EA1  store   fA[2]         
+  $9EA2  mul                   
+  $9EA3  loadc   6             
+  $9EA4  op_91                 
+  $9EA5  load    fA[0]         
+  $9EA6  load    fC[9]         
+  $9EA7  store   fA[1]         
+  $9EA8  ldC    g16            
+  $9EAB  store   fA[2]         
+  $9EAC  load    fA[0]         
+  $9EAD  load    fA[0]         
+  $9EAE  load    fA[C]         
+  $9EAF  load    fC[1]         
+  $9EB0  op_95                 
+  $9EB1  load    fC[1]         
+  $9EB2  sdiv                  
+  $9EB3  push    f[2]          
+  $9EB4  push    f[D]          
+  $9EB5  loadc   7             
+  $9EB6  mul                   
+  $9EB7  loadc   7             
+  $9EB8  mul                   
+  $9EB9  loadc   7             
+  $9EBA  mul                   
+  $9EBB  loadc   7             
+  $9EBC  load    fA[0]         
+  $9EBD  load    fA[0]         
+  $9EBE  load    fA[0]         
+  $9EBF  load    fA[0]         
+  $9EC0  op_80                 
+  $9EC1  load    fA[0]         
+  $9EC2  load    fA[4]         
+  $9EC3  load    fA[0]         
+  $9EC4  push   g16            
+  $9EC7  loadc   6             
+  $9EC8  loadc   3             
+  $9EC9  loadc   15            
+  $9ECA  mul                   
+  $9ECB  loadc   7             
+  $9ECC  load    fA[0]         
+  $9ECD  load    fA[0]         
+  $9ECE  load    fC[1]         
+  $9ECF  load    fA[1]         
+  $9ED0  push    f[9]          
+  $9ED1  store   fA[2]         
+  $9ED2  load    fA[8]         
+  $9ED3  load    fC[1]         
+  $9ED4  push    f[1]          
+  $9ED5  push    f[2]          
+  $9ED6  mul16                 
+  $9ED7  push    f[2]          
+  $9ED8  mul                   
+  $9ED9  loadc   7             
+  $9EDA  mul                   
+  $9EDB  loadc   7             
+  $9EDC  ldC    g16            
+  $9EDF  push    f[1]          
+  $9EE0  ldC    #i16           
+  $9EE3  loadc   7             
+  $9EE4  ldC    g16            
+  $9EE7  push    f[1]          
+  $9EE8  push    f[1]          
+  $9EE9  loadc   6             
+  $9EEA  ldC    #i16           
+  $9EED  load    fA[0]         
+  $9EEE  push    f[1]          
+  $9EEF  push    f[2]          
+  $9EF0  push    f[5]          
+  $9EF1  loadc   7             
+  $9EF2  push    f[D]          
+  $9EF3  loadc   7             
+  $9EF4  push   g16            
+  $9EF7  store   fA[2]         
+  $9EF8  mul                   
+  $9EF9  loadc   6             
+  $9EFA  mul                   
+  $9EFB  loadc   7             
+  $9EFC  load    fA[0]         
+  $9EFD  load    fA[0]         
+  $9EFE  load    fC[1]         
+  $9EFF  load    fA[1]         
+  $9F00  op_99                 
+  $9F01  load    fC[1]         
+  $9F02  push    f[D]          
+  $9F03  push    f[2]          
+  $9F04  op_91                 
+  $9F05  load    fA[0]         
+  $9F06  load    fC[9]         
+  $9F07  load    fC[1]         
+  $9F08  load    fA[C]         
+  $9F09  load    fA[1]         
+  $9F0A  push    f[5]          
+  $9F0B  store   fA[2]         
+  $9F0C  load    fA[0]         
+  $9F0D  load    fA[0]         
+  $9F0E  push   g16            
+  $9F11  load    fA[1]         
+  $9F12  push    f[9]          
+  $9F13  store   fA[2]         
+  $9F14  mul                   
+  $9F15  push    f[2]          
+  $9F16  push    f[D]          
+  $9F17  loadc   7             
+  $9F18  push    f[D]          
+  $9F19  loadc   7             
+  $9F1A  mul                   
+  $9F1B  loadc   7             
+  $9F1C  load    fA[0]         
+  $9F1D  load    fA[0]         
+  $9F1E  load    fA[0]         
+  $9F1F  load    fA[0]         
+  $9F20  load    fA[0]         
+  $9F21  load    fA[0]         
+  $9F22  load    fA[0]         
+  $9F23  load    fA[0]         
+  $9F24  load    fA[4]         
+  $9F25  load    fA[0]         
+  $9F26  mul16                 
+  $9F27  loadc   6             
+  $9F28  loadc   3             
+  $9F29  loadc   15            
+  $9F2A  mul                   
+  $9F2B  loadc   7             
+  $9F2C  load    fA[0]         
+  $9F2D  load    fA[0]         
+  $9F2E  op_91                 
+  $9F2F  load    fA[0]         
+  $9F30  op_99                 
+  $9F31  store   fA[1]         
+  $9F32  load    fA[C]         
+  $9F33  load    fA[1]         
+  $9F34  push    f[5]          
+  $9F35  store   fA[2]         
+  $9F36  push    f[5]          
+  $9F37  push    f[2]          
+  $9F38  push    f[D]          
+  $9F39  loadc   7             
+  $9F3A  mul                   
+  $9F3B  loadc   7             
+  $9F3C  ldC    g16            
+  $9F3F  load    fC[1]         
+  $9F40  op_91                 
+  $9F41  store   fA[1]         
+  $9F42  sdiv                  
+  $9F43  loadc   6             
+  $9F44  push   g16            
+  $9F47  load    fC[1]         
+  $9F48  op_91                 
+  $9F49  store   fA[1]         
+  $9F4A  ldC    #i16           
+  $9F4D  load    fA[0]         
+  $9F4E  op_91                 
+  $9F4F  push    f[1]          
+  $9F50  sdiv                  
+  $9F51  loadc   6             
+  $9F52  mul                   
+  $9F53  loadc   6             
+  $9F54  load    fA[8]         
+  $9F55  load    fA[0]         
+  $9F56  op_95                 
+  $9F57  load    fC[1]         
+  $9F58  mul                   
+  $9F59  push    f[2]          
+  $9F5A  push    f[D]          
+  $9F5B  loadc   7             
+  $9F5C  load    fA[0]         
+  $9F5D  load    fA[0]         
+  $9F5E  ldC    #i16           
+  $9F61  load    fA[1]         
+  $9F62  op_99                 
+  $9F63  store   fA[1]         
+  $9F64  ldC    #i16           
+  $9F67  load    fC[1]         
+  $9F68  ldC    #i16           
+  $9F6B  store   fA[1]         
+  $9F6C  load    fA[0]         
+  $9F6D  load    fA[0]         
+  $9F6E  load    fA[4]         
+  $9F6F  load    fA[0]         
+  $9F70  ldC    #i16           
+  $9F73  load    fC[1]         
+  $9F74  push    f[9]          
+  $9F75  store   fA[2]         
+  $9F76  mul                   
+  $9F77  push    f[2]          
+  $9F78  mul                   
+  $9F79  loadc   6             
+  $9F7A  push    f[D]          
+  $9F7B  loadc   7             
+  $9F7C  load    fA[0]         
+  $9F7D  load    fA[0]         
+  $9F7E  load    fA[0]         
+  $9F7F  load    fA[0]         
+  $9F80  load    fA[0]         
+  $9F81  load    fA[0]         
+  $9F82  load    fA[0]         
+  $9F83  load    fA[0]         
+  $9F84  load    fA[0]         
+  $9F85  load    fA[0]         
+  $9F86  mul16                 
+  $9F87  loadc   6             
+  $9F88  loadc   3             
+  $9F89  loadc   15            
+  $9F8A  mul                   
+  $9F8B  loadc   7             
+  $9F8C  load    fA[0]         
+  $9F8D  load    fA[0]         
+  $9F8E  ldC    #i16           
+  $9F91  store   fA[1]         
+  $9F92  push   g16            
+  $9F95  store   fA[1]         
+  $9F96  op_91                 
+  $9F97  push    f[1]          
+  $9F98  sdiv                  
+  $9F99  loadc   6             
+  $9F9A  push    f[9]          
+  $9F9B  loadc   7             
+  $9F9C  ldC    g16            
+  $9F9F  load    fC[0]         
+  $9FA0  load    fA[C]         
+  $9FA1  store   fA[1]         
+  $9FA2  push    f[5]          
+  $9FA3  loadc   6             
+  $9FA4  load    fA[4]         
+  $9FA5  load    fA[0]         
+  $9FA6  push   g16            
+  $9FA9  store   fA[1]         
+  $9FAA  ldC    #i16           
+  $9FAD  load    fA[0]         
+  $9FAE  op_91                 
+  $9FAF  store   fA[1]         
+  $9FB0  push    f[5]          
+  $9FB1  push    f[2]          
+  $9FB2  push    f[9]          
+  $9FB3  push    f[2]          
+  $9FB4  load    fA[4]         
+  $9FB5  load    fA[0]         
+  $9FB6  load    fC[1]         
+  $9FB7  load    fC[1]         
+  $9FB8  push    f[9]          
+  $9FB9  store   fA[2]         
+  $9FBA  mul                   
+  $9FBB  loadc   6             
+  $9FBC  load    fA[0]         
+  $9FBD  load    fA[0]         
+  $9FBE  load    fA[C]         
+  $9FBF  load    fA[0]         
+  $9FC0  op_91                 
+  $9FC1  load    fA[0]         
+  $9FC2  load    fC[5]         
+  $9FC3  load    fC[1]         
+  $9FC4  load    fA[C]         
+  $9FC5  load    fA[0]         
+  $9FC6  load    fC[1]         
+  $9FC7  load    fC[1]         
+  $9FC8  load    fA[C]         
+  $9FC9  load    fA[0]         
+  $9FCA  load    fC[5]         
+  $9FCB  store   fA[1]         
+  $9FCC  load    fA[0]         
+  $9FCD  load    fA[0]         
+  $9FCE  load    fA[0]         
+  $9FCF  load    fA[0]         
+  $9FD0  load    fA[8]         
+  $9FD1  load    fA[0]         
+  $9FD2  load    fC[1]         
+  $9FD3  load    fC[1]         
+  $9FD4  op_95                 
+  $9FD5  store   fA[1]         
+  $9FD6  push    f[9]          
+  $9FD7  push    f[2]          
+  $9FD8  push    f[9]          
+  $9FD9  push    f[2]          
+  $9FDA  mul                   
+  $9FDB  loadc   6             
+  $9FDC  load    fA[0]         
+  $9FDD  load    fA[0]         
+  $9FDE  load    fA[0]         
+  $9FDF  load    fA[0]         
+  $9FE0  load    fA[0]         
+  $9FE1  load    fA[0]         
+  $9FE2  load    fA[0]         
+  $9FE3  load    fA[0]         
+  $9FE4  load    fA[0]         
+  $9FE5  load    fA[0]         
+  $9FE6  mul16                 
+  $9FE7  loadc   6             
+  $9FE8  loadc   3             
+  $9FE9  loadc   15            
+  $9FEA  mul                   
+  $9FEB  loadc   7             
+  $9FEC  load    fA[0]         
+  $9FED  load    fA[0]         
+  $9FEE  op_CE                 
+  $9FEF  store   fA[1]         
+  $9FF0  op_F7                 
+  $9FF1  loadc   14            
+  $9FF2  mul                   
+  $9FF3  loadc   15            
+  $9FF4  store   fA[C]         
+  $9FF5  loadc   6             
+  $9FF6  push    f[5]          
+  $9FF7  loadc   7             
+  $9FF8  push    f[5]          
+  $9FF9  loadc   6             
+  $9FFA  mul                   
+  $9FFB  loadc   7             
+  $9FFC  load    fA[0]         
+  $9FFD  load    fA[0]         
+  $9FFE  op_CE                 
+  $9FFF  load    fA[0]         
+  $A000  loadc   5             
+  $A001  load    fC[1]         
+  $A002  switch2               
+  $A005  push    f[2]          
+  $A006  load    fA[2]         
+  $A007  push    f[1]          
+  $A008  store   fA[C]         
+  $A009  loadc   6             
+  $A00A  op_F1                 
+  $A00B  loadc   6             
+  $A00C  load    fA[0]         
+  $A00D  load    fA[0]         
+  $A00E  op_CE                 
+  $A00F  store   fA[1]         
+  $A010  op_F7                 
+  $A011  loadc   14            
+  $A012  mul                   
+  $A013  loadc   15            
+  $A014  store   fA[C]         
+  $A015  loadc   6             
+  $A016  push    f[5]          
+  $A017  loadc   7             
+  $A018  push    f[5]          
+  $A019  loadc   6             
+  $A01A  mul                   
+  $A01B  loadc   7             
+  $A01C  load    fA[0]         
+  $A01D  load    fA[0]         
+  $A01E  op_CE                 
+  $A01F  load    fA[0]         
+  $A020  loadc   5             
+  $A021  load    fC[1]         
+  $A022  switch2               
+  $A025  push    f[2]          
+  $A026  load    fA[2]         
+  $A027  push    f[1]          
+  $A028  store   fA[C]         
+  $A029  loadc   6             
+  $A02A  op_F1                 
+  $A02B  loadc   6             
+  $A02C  load    fC[1]         
+  $A02D  load    fA[0]         
+  $A02E  stA    g16            
+  $A031  loadc   5             
+  $A032  stA    g16            
+  $A035  store   fA[A]         
+  $A036  op_B7                 
+  $A038  loadc   13            
+  $A039  loadc   7             
+  $A03A  op_FF                 
+  $A03B  loadc   15            
+  $A03C  load    fA[0]         
+  $A03D  load    fA[0]         
+  $A03E  skipnz                
+  $A041  loadc   6             
+  $A042  loadc   1             
+  $A043  loadc   14            
+  $A044  loadc   9             
+  $A045  loadc   15            
+  $A046  op_93                 
+  $A047  push    f[0]          
+  $A048  call.ind                ; -> *regA
+  $A049  loadc   13            
+  $A04A  load    fA[E]         
+  $A04B  load    fA[1]         
+  $A04C  load    fA[0]         
+  $A04D  load    fA[0]         
+  $A04E  mul                   
+  $A04F  loadc   7             
+  $A050  mul                   
+  $A051  push    f[2]          
+  $A052  mul                   
+  $A053  push    f[2]          
+  $A054  mul                   
+  $A055  push    f[2]          
+  $A056  mul                   
+  $A057  push    f[2]          
+  $A058  mul                   
+  $A059  push    f[2]          
+  $A05A  mul                   
+  $A05B  push    f[2]          
+  $A05C  load    fA[0]         
+  $A05D  load    fA[0]         
+  $A05E  mul                   
+  $A05F  push    f[2]          
+  $A060  mul                   
+  $A061  push    f[2]          
+  $A062  mul                   
+  $A063  push    f[2]          
+  $A064  mul                   
+  $A065  push    f[2]          
+  $A066  mul                   
+  $A067  push    f[2]          
+  $A068  mul                   
+  $A069  push    f[2]          
+  $A06A  mul                   
+  $A06B  push    f[2]          
+  $A06C  load    fA[0]         
+  $A06D  load    fA[0]         
+  $A06E  mul                   
+  $A06F  push    f[2]          
+  $A070  mul                   
+  $A071  loadc   7             
+  $A072  mul                   
+  $A073  push    f[2]          
+  $A074  mul                   
+  $A075  push    f[2]          
+  $A076  mul                   
+  $A077  push    f[2]          
+  $A078  mul                   
+  $A079  push    f[2]          
+  $A07A  mul                   
+  $A07B  push    f[2]          
+  $A07C  load    fA[0]         
+  $A07D  load    fA[0]         
+  $A07E  mul                   
+  $A07F  push    f[2]          
+  $A080  mul                   
+  $A081  push    f[2]          
+  $A082  mul                   
+  $A083  push    f[2]          
+  $A084  mul                   
+  $A085  push    f[2]          
+  $A086  mul                   
+  $A087  push    f[2]          
+  $A088  mul                   
+  $A089  push    f[2]          
+  $A08A  mul                   
+  $A08B  push    f[2]          
+  $A08C  load    fA[0]         
+  $A08D  load    fA[0]         
+  $A08E  mul                   
+  $A08F  push    f[2]          
+  $A090  mul                   
+  $A091  push    f[2]          
+  $A092  mul                   
+  $A093  loadc   7             
+  $A094  mul                   
+  $A095  push    f[2]          
+  $A096  mul                   
+  $A097  push    f[2]          
+  $A098  mul                   
+  $A099  push    f[2]          
+  $A09A  mul                   
+  $A09B  push    f[2]          
+  $A09C  load    fA[0]         
+  $A09D  load    fA[0]         
+  $A09E  mul                   
+  $A09F  push    f[2]          
+  $A0A0  mul                   
+  $A0A1  push    f[2]          
+  $A0A2  mul                   
+  $A0A3  push    f[2]          
+  $A0A4  mul                   
+  $A0A5  push    f[2]          
+  $A0A6  mul                   
+  $A0A7  push    f[2]          
+  $A0A8  mul                   
+  $A0A9  push    f[2]          
+  $A0AA  mul                   
+  $A0AB  push    f[2]          
+  $A0AC  load    fA[0]         
+  $A0AD  load    fA[0]         
+  $A0AE  mul                   
+  $A0AF  push    f[2]          
+  $A0B0  mul                   
+  $A0B1  push    f[2]          
+  $A0B2  mul                   
+  $A0B3  push    f[2]          
+  $A0B4  mul                   
+  $A0B5  loadc   7             
+  $A0B6  mul                   
+  $A0B7  push    f[2]          
+  $A0B8  mul                   
+  $A0B9  push    f[2]          
+  $A0BA  mul                   
+  $A0BB  push    f[2]          
+  $A0BC  load    fA[0]         
+  $A0BD  load    fA[0]         
+  $A0BE  mul                   
+  $A0BF  push    f[2]          
+  $A0C0  mul                   
+  $A0C1  push    f[2]          
+  $A0C2  mul                   
+  $A0C3  push    f[2]          
+  $A0C4  mul                   
+  $A0C5  push    f[2]          
+  $A0C6  mul                   
+  $A0C7  push    f[2]          
+  $A0C8  mul                   
+  $A0C9  push    f[2]          
+  $A0CA  mul                   
+  $A0CB  push    f[2]          
+  $A0CC  load    fA[0]         
+  $A0CD  load    fA[0]         
+  $A0CE  mul                   
+  $A0CF  push    f[2]          
+  $A0D0  mul                   
+  $A0D1  push    f[2]          
+  $A0D2  mul                   
+  $A0D3  push    f[2]          
+  $A0D4  mul                   
+  $A0D5  push    f[2]          
+  $A0D6  mul                   
+  $A0D7  loadc   7             
+  $A0D8  mul                   
+  $A0D9  push    f[2]          
+  $A0DA  mul                   
+  $A0DB  push    f[2]          
+  $A0DC  load    fA[0]         
+  $A0DD  load    fA[0]         
+  $A0DE  mul                   
+  $A0DF  push    f[2]          
+  $A0E0  mul                   
+  $A0E1  push    f[2]          
+  $A0E2  mul                   
+  $A0E3  push    f[2]          
+  $A0E4  mul                   
+  $A0E5  push    f[2]          
+  $A0E6  mul                   
+  $A0E7  push    f[2]          
+  $A0E8  mul                   
+  $A0E9  push    f[2]          
+  $A0EA  mul                   
+  $A0EB  push    f[2]          
+  $A0EC  load    fA[0]         
+  $A0ED  load    fA[0]         
+  $A0EE  mul                   
+  $A0EF  push    f[2]          
+  $A0F0  mul                   
+  $A0F1  push    f[2]          
+  $A0F2  mul                   
+  $A0F3  push    f[2]          
+  $A0F4  mul                   
+  $A0F5  push    f[2]          
+  $A0F6  mul                   
+  $A0F7  push    f[2]          
+  $A0F8  mul                   
+  $A0F9  loadc   7             
+  $A0FA  mul                   
+  $A0FB  push    f[2]          
+  $A0FC  load    fA[0]         
+  $A0FD  load    fA[0]         
+  $A0FE  mul                   
+  $A0FF  push    f[2]          
+  $A100  mul                   
+  $A101  push    f[2]          
+  $A102  mul                   
+  $A103  push    f[2]          
+  $A104  mul                   
+  $A105  push    f[2]          
+  $A106  mul                   
+  $A107  push    f[2]          
+  $A108  mul                   
+  $A109  push    f[2]          
+  $A10A  mul                   
+  $A10B  push    f[2]          
+  $A10C  load    fA[0]         
+  $A10D  load    fA[0]         
+  $A10E  mul                   
+  $A10F  push    f[2]          
+  $A110  mul                   
+  $A111  push    f[2]          
+  $A112  mul                   
+  $A113  push    f[2]          
+  $A114  mul                   
+  $A115  push    f[2]          
+  $A116  mul                   
+  $A117  push    f[2]          
+  $A118  mul                   
+  $A119  push    f[2]          
+  $A11A  mul                   
+  $A11B  loadc   7             
+  $A11C  load    fA[0]         
+  $A11D  load    fA[0]         
+  $A11E  mul                   
+  $A11F  push    f[2]          
+  $A120  mul                   
+  $A121  push    f[2]          
+  $A122  mul                   
+  $A123  push    f[2]          
+  $A124  mul                   
+  $A125  push    f[2]          
+  $A126  mul                   
+  $A127  push    f[2]          
+  $A128  mul                   
+  $A129  push    f[2]          
+  $A12A  mul                   
+  $A12B  push    f[2]          
+  $A12C  load    fA[0]         
+  $A12D  load    fA[0]         
+  $A12E  mul                   
+  $A12F  push    f[2]          
+  $A130  mul                   
+  $A131  push    f[2]          
+  $A132  mul                   
+  $A133  push    f[2]          
+  $A134  mul                   
+  $A135  push    f[2]          
+  $A136  mul                   
+  $A137  push    f[2]          
+  $A138  mul                   
+  $A139  push    f[2]          
+  $A13A  mul                   
+  $A13B  push    f[2]          
+  $A13C  load    fA[0]         
+  $A13D  load    fA[0]         
+  $A13E  mul                   
+  $A13F  loadc   7             
+  $A140  mul                   
+  $A141  push    f[2]          
+  $A142  mul                   
+  $A143  push    f[2]          
+  $A144  mul                   
+  $A145  push    f[2]          
+  $A146  mul                   
+  $A147  push    f[2]          
+  $A148  mul                   
+  $A149  push    f[2]          
+  $A14A  mul                   
+  $A14B  push    f[2]          
+  $A14C  load    fA[0]         
+  $A14D  load    fA[0]         
+  $A14E  mul                   
+  $A14F  push    f[2]          
+  $A150  mul                   
+  $A151  push    f[2]          
+  $A152  mul                   
+  $A153  push    f[2]          
+  $A154  mul                   
+  $A155  push    f[2]          
+  $A156  mul                   
+  $A157  push    f[2]          
+  $A158  mul                   
+  $A159  push    f[2]          
+  $A15A  mul                   
+  $A15B  push    f[2]          
+  $A15C  load    fA[0]         
+  $A15D  load    fA[0]         
+  $A15E  mul                   
+  $A15F  push    f[2]          
+  $A160  mul                   
+  $A161  loadc   7             
+  $A162  mul                   
+  $A163  push    f[2]          
+  $A164  mul                   
+  $A165  push    f[2]          
+  $A166  mul                   
+  $A167  push    f[2]          
+  $A168  mul                   
+  $A169  push    f[2]          
+  $A16A  mul                   
+  $A16B  push    f[2]          
+  $A16C  load    fA[0]         
+  $A16D  load    fA[0]         
+  $A16E  mul                   
+  $A16F  push    f[2]          
+  $A170  mul                   
+  $A171  push    f[2]          
+  $A172  mul                   
+  $A173  push    f[2]          
+  $A174  mul                   
+  $A175  push    f[2]          
+  $A176  mul                   
+  $A177  push    f[2]          
+  $A178  mul                   
+  $A179  push    f[2]          
+  $A17A  mul                   
+  $A17B  push    f[2]          
+  $A17C  load    fA[0]         
+  $A17D  load    fA[0]         
+  $A17E  mul                   
+  $A17F  push    f[2]          
+  $A180  mul                   
+  $A181  push    f[2]          
+  $A182  mul                   
+  $A183  loadc   7             
+  $A184  mul                   
+  $A185  push    f[2]          
+  $A186  mul                   
+  $A187  push    f[2]          
+  $A188  mul                   
+  $A189  push    f[2]          
+  $A18A  mul                   
+  $A18B  push    f[2]          
+  $A18C  load    fA[0]         
+  $A18D  load    fA[0]         
+  $A18E  mul                   
+  $A18F  push    f[2]          
+  $A190  mul                   
+  $A191  push    f[2]          
+  $A192  mul                   
+  $A193  push    f[2]          
+  $A194  mul                   
+  $A195  push    f[2]          
+  $A196  mul                   
+  $A197  push    f[2]          
+  $A198  mul                   
+  $A199  push    f[2]          
+  $A19A  mul                   
+  $A19B  push    f[2]          
+  $A19C  load    fA[0]         
+  $A19D  load    fA[0]         
+  $A19E  mul                   
+  $A19F  push    f[2]          
+  $A1A0  mul                   
+  $A1A1  push    f[2]          
+  $A1A2  mul                   
+  $A1A3  push    f[2]          
+  $A1A4  mul                   
+  $A1A5  loadc   7             
+  $A1A6  mul                   
+  $A1A7  push    f[2]          
+  $A1A8  mul                   
+  $A1A9  push    f[2]          
+  $A1AA  mul                   
+  $A1AB  push    f[2]          
+  $A1AC  load    fA[0]         
+  $A1AD  load    fA[0]         
+  $A1AE  mul                   
+  $A1AF  push    f[2]          
+  $A1B0  mul                   
+  $A1B1  push    f[2]          
+  $A1B2  mul                   
+  $A1B3  push    f[2]          
+  $A1B4  mul                   
+  $A1B5  push    f[2]          
+  $A1B6  mul                   
+  $A1B7  push    f[2]          
+  $A1B8  mul                   
+  $A1B9  push    f[2]          
+  $A1BA  mul                   
+  $A1BB  push    f[2]          
+  $A1BC  load    fA[0]         
+  $A1BD  load    fA[0]         
+  $A1BE  mul                   
+  $A1BF  push    f[2]          
+  $A1C0  mul                   
+  $A1C1  push    f[2]          
+  $A1C2  mul                   
+  $A1C3  push    f[2]          
+  $A1C4  mul                   
+  $A1C5  push    f[2]          
+  $A1C6  mul                   
+  $A1C7  loadc   7             
+  $A1C8  mul                   
+  $A1C9  push    f[2]          
+  $A1CA  mul                   
+  $A1CB  push    f[2]          
+  $A1CC  load    fA[0]         
+  $A1CD  load    fA[0]         
+  $A1CE  mul                   
+  $A1CF  push    f[2]          
+  $A1D0  mul                   
+  $A1D1  push    f[2]          
+  $A1D2  mul                   
+  $A1D3  push    f[2]          
+  $A1D4  mul                   
+  $A1D5  push    f[2]          
+  $A1D6  mul                   
+  $A1D7  push    f[2]          
+  $A1D8  mul                   
+  $A1D9  push    f[2]          
+  $A1DA  mul                   
+  $A1DB  push    f[2]          
+  $A1DC  load    fA[0]         
+  $A1DD  load    fA[0]         
+  $A1DE  mul                   
+  $A1DF  push    f[2]          
+  $A1E0  mul                   
+  $A1E1  push    f[2]          
+  $A1E2  mul                   
+  $A1E3  push    f[2]          
+  $A1E4  mul                   
+  $A1E5  push    f[2]          
+  $A1E6  mul                   
+  $A1E7  push    f[2]          
+  $A1E8  mul                   
+  $A1E9  loadc   7             
+  $A1EA  mul                   
+  $A1EB  push    f[2]          
+  $A1EC  load    fA[0]         
+  $A1ED  load    fA[0]         
+  $A1EE  mul                   
+  $A1EF  push    f[2]          
+  $A1F0  mul                   
+  $A1F1  push    f[2]          
+  $A1F2  mul                   
+  $A1F3  push    f[2]          
+  $A1F4  mul                   
+  $A1F5  push    f[2]          
+  $A1F6  mul                   
+  $A1F7  push    f[2]          
+  $A1F8  mul                   
+  $A1F9  push    f[2]          
+  $A1FA  mul                   
+  $A1FB  push    f[2]          
+  $A1FC  load    fA[0]         
+  $A1FD  load    fA[0]         
+  $A1FE  mul                   
+  $A1FF  push    f[2]          
+  $A200  mul                   
+  $A201  push    f[2]          
+  $A202  mul                   
+  $A203  push    f[2]          
+  $A204  mul                   
+  $A205  push    f[2]          
+  $A206  mul                   
+  $A207  push    f[2]          
+  $A208  mul                   
+  $A209  push    f[2]          
+  $A20A  mul                   
+  $A20B  loadc   7             
+  $A20C  load    fA[0]         
+  $A20D  load    fA[0]         
+  $A20E  mul                   
+  $A20F  loadc   7             
+  $A210  mul                   
+  $A211  loadc   7             
+  $A212  mul                   
+  $A213  loadc   7             
+  $A214  mul                   
+  $A215  loadc   7             
+  $A216  mul                   
+  $A217  loadc   7             
+  $A218  mul                   
+  $A219  loadc   7             
+  $A21A  mul                   
+  $A21B  loadc   7             
+  $A21C  load    fA[0]         
+  $A21D  load    fA[0]         
+  $A21E  mul                   
+  $A21F  loadc   7             
+  $A220  mul                   
+  $A221  loadc   7             
+  $A222  mul                   
+  $A223  loadc   7             
+  $A224  mul                   
+  $A225  loadc   7             
+  $A226  mul                   
+  $A227  loadc   7             
+  $A228  mul                   
+  $A229  loadc   7             
+  $A22A  mul                   
+  $A22B  loadc   7             

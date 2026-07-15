@@ -1,0 +1,36 @@
+# Gemfire settei overlay -- bytecode routine names (WRAM $7E:5303 slot; base $5303).
+# Keyed by the routine's native-trampoline addr (JSR $3287 + 2 param bytes); bytecode body = addr + 5.
+# The settei module is the scenario / lord-setup ("settei" = setup) module: it drives the pre-game
+# front end -- player-count prompt, scenario select, family/advisor select, opening narration, and
+# validates the loaded scenario/save data (checks the "KOEI" magic header). Delegates heavily to
+# root's shared render/record library (see data/root/routines.toml for the vocabulary).
+
+# ---- frontier level 1 (callees all named in root/command/here) ----
+0x530C = "show_scenario_prologue"   # ">start_battle_screen + >draw_map_cell + >print_string (tables $7053/$705B, str $714D) + >poll_cursor + >battle_anim_seq: animated scenario opening scene [med]"
+0x5353 = "check_koei_save_header"   # "load block to $4000 (sys $17) then verify magic bytes $FFF6-9 == $4B/$4F/$45/$49 ('KOEI'); on match set $C772 [high]"
+0x53ED = "check_lord_province_consistency"   # "loop $C0B1 records (idx<$40): skip empty ($00FF), cross-check two lord/province fields via >rec_ptr_lord, on mismatch >c0b1_name_out + 'd_s_error' >show_prompt_str [med]"
+0x5479 = "load_scenario_block"   # "set $C004/$C76D span, switch(load) -> load one of 3 ROM offsets ($0770/$0EDC/$1648) into $450E via sys $1A/$1C [med]"
+0x55F8 = "select_player_count"   # "show 'How many players? 1 2 Demo' prompt (>show_prompt) + >menu_select at $5200, store selection [high]"
+0x5625 = "draw_advisor_panel"   # ">draw_status_panel using advisor pointer tables $71A6/$719E indexed by load [med]"
+0x5644 = "show_advisor_title"   # "sys $1C/$19 + >set_word_51F2 + >print_string of advisor title from table $71AE (qEldrow the Wise / Zorax the Mighty / ...) [med]"
+0x57AF = "render_message_with_names"   # "render a scenario/message string with embedded name tokens: >name_output on $FFDD/$FFDE/$FFDF slots, ctrl-byte ($80-$9F/$E0-$FC, $1B) handling, >shift_bytes, >print_string, >query_a, >format_print '%s%s' via table $7234 [med]"
+0x5D29 = "expand_intro_string"   # "wrapper: >expand_ctrl_string over data at $5CCE, count $000D [low]"
+
+# ---- frontier level 2 ----
+0x54D1 = "load_and_show_scenario"   # "sys $37 + >load_scenario_block + >check_lord_province_consistency + >list_lords + >format_print '=!2 Scenario %d' (table $715D): build/refresh the scenario setup screen [med]"
+0x566A = "select_advisor"   # "advisor pick screen: >draw_two + >draw_advisor_panel per advisor + 'Select your advisor' >show_prompt ($71FF/$7201) + >show_advisor_title + >cursor_blink select loop; on confirm >show_scenario_prologue [high]"
+0x5957 = "show_scenario_select_screen"   # "compose scenario/family browse screen: map (>draw_layers_wrap_a/b, >draw_map_units_a/b, >load_draw_map_gfx) + decompress $B9D0 + >format_print 'Scenario %d %s' + family portrait/blurb tables ($6338/$6E58/$6FF3) via >draw_status_panel/>print_string/>render_message_with_names + >poll_cursor + >anim_step [high]"
+
+# ---- frontier level 3 ----
+0x5519 = "select_scenario"   # "interactive scenario picker: >check_query_ne cursor loop over a grid ($5204/$5206 coords, $3006 cursor), on move >load_and_show_scenario to refresh, >cursor_blink + >menu_select to confirm [high]"
+
+# ---- cyclic / higher-level (named from vm_disasm bodies; recurse so never in --dump-frontier) ----
+0x5CCE = "play_scenario_narration"   # "story-text playback loop: >leaf_28AE + >print_string + >expand_ctrl_string/>expand_intro_string, >poll_cursor, >anim_step, >load_scene_gfx; self-recurses per text page (the 'Six noble families...' intro narration) [med]"
+0x5D3C = "show_scenario_story"   # "framed scenario story screen: build map (>draw_prompt_box, >draw_layers_wrap_a, >draw_map_units_a/b/c, >load_draw_map_gfx) + 'Scenario %d' + >expand_intro_string, then >play_scenario_narration; >poll_cursor + >anim_step + >load_scene_gfx [med]"
+0x5AAE = "browse_family_lords"   # "family lords panel: >draw_panel_a + >draw_unit_status + >draw_cursor_sprite x3 + >show_two_lords + >c0b1_name_out + >draw_map_units_a + >show_scenario_select_screen; self-recurses as cursor moves over the family's lords [med]"
+0x5B6D = "select_family"   # "family-select screen ('Player %d choose a family'): >check_query_ne cursor + >show_two_lords + >rec_ptr_lord/>rec_ptr_c0b1 + >browse_family_lords + >show_scenario_select_screen [high]"
+0x5DC9 = "run_setup_flow"   # "front-end master sequence: >draw_main_screen + >load_and_show_scenario + 'Play which scenario?' >show_prompt + >select_scenario + >select_player_count + >select_advisor + >select_family + >show_scenario_story narration [high]"
+
+# ---- top level ----
+0x5303 = "entry"   # "module entry trampoline: >settei_main / ret [high]"
+0x5E9B = "settei_main"   # "settei main: run >run_setup_flow then '5sShall we begin?' >confirm_dialog; on yes >show_two_lords + >draw_prompt_box + >classify_c007 + >show_msg_4696 to finalize the new game [high]"

@@ -1,0 +1,35 @@
+# Gemfire ENDING overlay -- bytecode routine names (WRAM $7E, base $8500, slot $8503).
+# Keyed by the routine's CALL TARGET (native trampoline addr); bytecode body = addr + 5.
+# Derived by reading bodies (vm_callgraph --tree/--dump-frontier + vm_disasm). Vocabulary from data/root/routines.toml.
+# Module = endgame / victory / ending cutscene sequences (sys $4C gfx-decompress, $3C/$3D music, print_string, name_output).
+# 20 routines, all named.
+
+# ---- top level (entry + dispatcher) ----
+0x8503 = "entry"   # "module entry trampoline; body = call >ending_main / ret [high]"
+0x9704 = "ending_main"   # "ending dispatcher: switch2 on state byte $C771 (3 cases) -> >play_ending_sequence; the $C771=continue loop re-enters >prompt_play_again [high]"
+0x965E = "play_ending_sequence"   # "MAIN ending orchestrator: >rec_ptr_lord (victor) + >castle_field->$FF00 + >lord_slot_refresh; if none >show_victory_message else >show_victory_detail + set $C02F + msgs + sys $27/$51 windows + >gfx_config_bg + palette; then plays scenes >play_ending_scene_a >play_pan_scene >play_narrative_scene >play_ending_scene_b >play_roster_scene + final >show_titled_scene_wrap [high]"
+0x96C9 = "prompt_play_again"   # "epilogue: >chk_c028_c029 gate + >confirm_dialog 'will you play again?'; on yes set $C771=6, else >msg_music_stop + >show_two_lords + >show_titled_scene; sets $C771 state + >classify_c007 + >show_msg_465c [high]"
+
+# ---- victory messages ----
+0x89CC = "show_victory_message"   # ">c0b1_name_out (nation/lord) + >show_prompt_str 'the victory of %s\\nfinally en[ded]' + >poll_cursor + >msg_music_stop + >screen_fade_loop -- victory text screen [high]"
+0x89ED = "show_victory_detail"   # ">draw_window + >draw_two + >rec_ptr_lord/>find_officer + >draw_status_panel (winning lord) + >format_print ($982E) + >c0b1_name_out + >show_prompt_str (victory text $9838) + >poll_cursor + >msg_music_stop + >screen_fade_loop [med]"
+
+# ---- ending cutscene scenes (played in order by play_ending_sequence) ----
+0x8B0E = "play_ending_scene_a"   # "scene 1: sys $25 mode38 + >setup_scene_regs + sys $4B set_bg1_map x2 + sys $4C decompress ($9728) + sys $31 blit_setup + 6-object placement loop (sys $13, mul16 $2E0+$9E0 base) + >draw_window x2 ($4B06) + palette sys $3 [med]"
+0x8F68 = "play_pan_scene"   # "scene 2 (pan): >setup_scene_regs + color_math + sys $4C decompress ($972A) + copies ($9983/$9963/$99A3) + >draw_window + >print_string ($99F1/$9A2C) + scroll-pan loop (sdivmod/sdiv/mul ->$9D2C, sys $11 set_scroll, counter->$A0) + fades [med]"
+0x904D = "play_narrative_scene"   # "scene 3 (narrative): >setup_scene_regs + sys $4C decompress ($972C) + >set_word_51F2 + >print_string ($99F8/$9A2E) + palette + >draw_window (sys $32 blit $5764) + >render_text_with_names ($865F) + >screen_fade_loop [med]"
+0x922A = "play_ending_scene_b"   # "scene 4: sys $4C decompress x2 ($9734/$972E gfx) + sys $26 scroll_path + >draw_window x3 ($62B4/$6124/$64BC) + color_math + >screen_fade_loop + sound/color fade loop (sys $39) + >render_text_with_names_b ($9A38 narrative) [med]"
+0x9489 = "play_roster_scene"   # "scene 5 (roster/credits): >setup_scene_regs + sys $27 windows + sys $30 color_math + sys $4C decompress x2 ($9730/$9732) + sys $35 draw_op + >draw_window + >show_msg_465c_b + >draw_name_tilemap (recursive name list) + >screen_fade_loop [med]"
+0x938C = "draw_name_tilemap"   # "recursive name/tile renderer: >name_output ($4372) with ptrs $FF90/$FF30, then per-tile loop unpacking tilemap attrs (and $7C00>>10 palette, $3E0>>5, ...) -> draws a name onto the tilemap; recurses for a list [med]"
+0x85BC = "show_titled_scene"   # "compose scene: sys $25 mode38 + $30 color_math + $27 windows + $11 scroll + 6 setup syscalls + sys $4C decompress gfx + >draw_window ($49CE) + copy ($7E:$9C4C) + >screen_fade_loop + titled >draw_window (str 'cobrige') [med]"
+0x8A51 = "show_titled_scene_wrap"   # "thin wrapper -> >show_titled_scene (tail jmp $8A59) [low]"
+
+# ---- text renderers ----
+0x865F = "render_text_with_names"   # "text renderer: 6-way switch on control bytes ($80-$FC), inserts names via >name_output (tbl $973A), >shift_bytes, >print_string, sys $3D music_stop [med]"
+0x87EE = "render_text_with_names_b"   # "variant of render_text_with_names ($FF99/$FF9A ptrs, >leaf_28AE, $974E string, $DE/$DF ctrl bytes) [med]"
+
+# ---- transition / helper leaves ----
+0x850C = "screen_fade_loop"   # "ramp counter 0->$10 then back, each step sys $25 (set_mode38) + sys $10 (wait_vblank) -- screen transition/fade [med]"
+0x854D = "color_math_fade"   # "color-math fade: loop idx 0..$1F (then $20 down), each step sys $30 color_math with $E000|val + sys $10 wait -- cross-fade transition [med]"
+0x8A5C = "setup_scene_regs"   # "fixed setup: 6x 4-const syscalls + 3x (3-const, sys $11 set_scroll) -- configure scroll/BG layers for a scene [med]"
+0x8AB2 = "calc_scaled_pos"   # "32-bit: args $13/$15 * table[$9865]/[$9867] via mul32/smul32, accumulate into g16 -- scaled coord/position calc [med]"

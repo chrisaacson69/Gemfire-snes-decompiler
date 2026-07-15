@@ -1,0 +1,44 @@
+# Gemfire comusr2 overlay -- bytecode routine names (WRAM $7E, base $6403; slot: user-action).
+# Keyed by the routine's CALL TARGET (native trampoline addr); bytecode body = addr + 5.
+# Sibling of comusr1. Strings show this is the DIPLOMACY / PERSONNEL / ITEMS command overlay:
+# Ally, Break alliance, Negotiate (Defection/Surrender), Recruit, Threaten, Sabotage, Plunder,
+# View, Who-shall-rule (entrust/direct rule/move ruler), Send searcher, Give items (scrolls/swords).
+# comusr1 = military/economic/system (attack, troops, market, invest, save/load, settings).
+# Entry $6403 -> $7D0D indirect dispatch (jump tables $8706/$870E, selector $FD82/$FDA8).
+
+# ---- pass 1: frontier (callees all named) ----
+0x6495 = "start_battle"   # "wrapper -> >start_battle_screen [high]"
+0x649E = "play_battle_anim"   # "wrapper -> >battle_anim_seq [high]"
+0x731B = "redraw_map"   # "composite map redraw: >draw_layers_wrap_a + draw_map_units_a/b + load_draw_map_gfx [high]"
+0x7D0D = "dispatch_action"   # "indirect action dispatch: index jump table $8706/$870E by $FD82/$FDA8 -> >*regA, store $FD80 [high]"
+0x64F4 = "pack_unit_stats"   # "switch2 on unit count/type; copy unit fields into $FExx stack buffer via stA.w[pop] [med]"
+0x658A = "pick_unit_menu"   # "pack_unit_stats tail + present menu_select $11 over $5200 buffer -> pick a unit [med]"
+0x64A7 = "build_unit_buffer"   # "assemble unit list into $FE buffer ($C888/$C0B1, ge.u $40 bound) [low]"
+0x6A57 = "draw_officer_detail"   # "officer/unit detail panel: draw_window + draw_unit_status + count_by_type + stat rows (Age %d, %3d) [med]"
+0x6A89 = "draw_officer_detail_b"   # "draw_officer_detail variant with two-lord header (>c0b1_name_out_b + draw_two) [med]"
+0x6C08 = "check_unit_prompt"   # "validate unit $FDA4 (>rec_valid_chk); if empty show '=.,---' prompt [med]"
+0x6977 = "assign_lord_field"   # "toggle a lord record bit (field $13) via rec_idx_lord + set_rec_bits/rec_field_get [med]"
+0x7137 = "resolve_annexation"   # "province/stat transfer between lords: udivmod, stat_add_cap_w, field_sub, msg_dispatch, 'F%2d' rows [low]"
+0x72DD = "map_scroll_fx"   # "screen scroll/transition syscall ($3003, $00CE/$00E8) gated on >query_a [low]"
+0x640C = "iter_province_c039"   # "iterate $C039 province records by g[$0B], copy field to $FFFB, advance until match [low]"
+0x6453 = "notify_province_lords"   # "iter_province_c039 prefix + per-lord >lord_name_out_b + >msg_dispatch broadcast [low]"
+
+# ---- pass 2: dispatch-table command handlers (indirect targets of dispatch_action) ----
+0x6403 = "entry"   # "module entry -> >dispatch_action [high]"
+0x6C22 = "cmd_alliance"   # "ALLY / BREAK ALLIANCE cmd: select_lord + yea_nay_menu, 'Ally with the %s family?' / 'Break alliance...' [high]"
+0x6DE7 = "cmd_negotiate"   # "NEGOTIATE cmd: menu 'Defection/Surrender' + 'Recruit from which territory?' target select [high]"
+0x6FAD = "cmd_sabotage"   # "SABOTAGE cmd: 'Sabotage which territory?' select_lord + confirm; udivmod odds vs set_flag_51F6, apply damage [high]"
+0x717A = "cmd_plunder"   # "PLUNDER cmd: 'Plunder which territory?' + confirm; transfer gold/food (stat_add_cap_w/field_sub), 'F%2d' stat rows [high]"
+0x7737 = "cmd_appoint_ruler"   # "WHO SHALL RULE cmd: 'You/Lord/Vassal', 'Which lord shall rule?', 'OK to move yourself?', >assign_lord_field, 'a new ruler' [high]"
+0x7936 = "cmd_entrust_territory"   # "ENTRUST/CANCEL cmd: 'Which territory?' toggle a unit's assignment bit, 'no longer'/'already' prompts [med]"
+0x7A14 = "cmd_give_or_search"   # "GIVE-ITEM / SEND-SEARCHER cmd: reuses territory-select loop; 'That will cost 5 gold', 'Give to %s?', item-name table $8582 (scrolls/swords/jewel) [low]"
+0x67C7 = "redistribute_forces"   # "dispatched: reassign officers ($C0B1) + provinces to lords by strength (mul16) compare; field_add_cap loyalty, name_output, show_lord_info -- poss. THREATEN/succession resolution [low]"
+0x660E = "resolve_defection"   # "defection outcome cmd: castle_field/rec_pair_get/rec_update_bits, field_sub/add_cap, '%s has defected!' [high]"
+
+# ---- pass 2b: View-data screens (dispatched from cmd_view menu) ----
+0x7654 = "cmd_view"   # "VIEW cmd menu (One/Many/Land/5th unit): dispatches to unit_stat_screen / draw_view_panel_* / view_units_map [med]"
+0x759B = "view_land_data"   # "View land/many data screen: list_units_paged + draw_map_c_wrap/panel + count_by_type + format_print [low]"
+0x75F5 = "view_units_map"   # "View-units-on-map subscreen: draw_map_c_wrap + unit_stat_screen ($54CB/$5595) + draw_unit_detail, 'View which one?' [med]"
+0x7331 = "draw_view_panel"   # "View info panel: set_word_51F2 + format_print + draw_map_units_a/b + count_by_type; calls redraw_map/map_scroll_fx [low]"
+0x735E = "draw_view_panel_b"   # "draw_view_panel variant (single-column): format_print + draw_cursor_sprite + province_name_ptr + count_by_type [low]"
+0x74A4 = "draw_view_panel_c"   # "draw_view_panel variant: format_print + draw_cursor_sprite + count_by_type, calls pack helpers/redraw_map [low]"

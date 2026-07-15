@@ -1,0 +1,55 @@
+# Gemfire senzen overlay -- bytecode routines (WRAM $7E:6403, base $6403). Keyed by trampoline addr;
+# bytecode body = addr + 5. senzen = "pre-war": the invasion / pre-battle sequence that runs when one
+# lord invades another -- invasion announcement, army-strength intro, unit deployment, and the
+# defender's Fight / Retreat / Surrender decision (the actual combat lives in a separate overlay).
+# Delegates heavily to root (record accessors, draw_*, name_output, syscall_bridge) and command.
+# Shared side state: $C7E5=attacker record ptr, $C7E7=defender record ptr; $C884/$C886 = the two
+# lords' records; $C7E9/$C7EB = per-side "human player" flags; $C773=$C88 lord tables; $C771 = the
+# return-to-command state code; $C7DB/$C7DC/$C7DF = battle-outcome/result codes; $C90A = working unit list.
+
+# ---- entry ----
+0x6403 = "entry"   # "module entry -> >prebattle_main [high]"
+
+# ---- top-level orchestration ----
+0x70C2 = "prebattle_main"   # "master pre-battle sequence: set $C7E5/$C7E7 side ptrs from $C773/$C788, load lord records to $C884/$C886, >check_side_present per side ($C7E9/$C7EB), announce '!%s from %d:%s has invaded %d:%s!' (>show_msg $3427, strings invaded_d_s/s_from_d_s_has), draw window/scene, then run intro+deploy+decision [high]"
+0x70A0 = "check_side_present"   # "per-side predicate: read lord field[14] (castle id) -> $FFFF, >lord_slot_refresh present-check + field[15] bit2 -> 0/1 (side is at war / human-controlled) [med]"
+0x6515 = "check_commanders"   # "test $C7E5/$C7E7 record field[1] != $FF for each side, OR results into the $C7DD side-flags (which sides have a valid commander) [med]"
+
+# ---- army-strength intro / animation ----
+0x688E = "present_forces"   # "run the army-strength intro: set $C7DC=3/$C771=3/$C7DB=0, read both side records, >anim_force_compare then loop >calc_unit_power/>calc_battle_power/>sum_army_stat/>anim_lords_clash/>check_unit_slot [med]"
+0x66CA = "anim_force_compare"   # "matchup animation: >lord_altname_ptr+>name_output x4 (both lords each side), >calc32_weighted force totals, draw strength gauges (sys $3420/$13), >show_status_msg $11, ge.s count loop, >msg_play_sfx [med]"
+0x65FB = "anim_lords_clash"   # "two-lord clash animation: >lord_altname_ptr+>name_output x2, >syscall_bridge draws (strings $7258/$724E/$7256), >show_status_msg $11, >anim_step loop [med]"
+0x678F = "calc_unit_power"   # "per-unit combat value: $C77B unit (stride 13) field[6]/mem, average (add>>1, inc), >min_u cap at $96 (150) [med] (shares tail with anim_force_compare)"
+0x67C8 = "calc_battle_power"   # "each side's battle power: $C7E5/$C7E7 records -> >calc_stat_capped, mul16/udivmod, >set_flag_51F6, >$44BC/>$439D field writes (morale/strength) [med]"
+0x65AD = "sum_army_stat"   # "accumulate a stat over the $C77B unit table (units with field[6]!=FF and class<15): udivmod + >$439D field getter [low]"
+
+# ---- unit-roster helpers / predicates ----
+0x640C = "build_unit_list"   # "build the $C90A working unit roster for a castle/side: walk record fields via >rec_ptr_c039/>$4372/>unit_field_get2, copy into $C032/$C90A tables [med]"
+0x64E4 = "validate_units"   # "mark valid units: $C77B unit (mul16 x13), >unit_class check, write status into the $C032 table [low]"
+0x6555 = "unit_slot_active"   # "$C77B unit (stride 13) field[6] mem predicate (slot has troops?) [low]"
+0x6568 = "side_has_units"   # "$C77B unit field[6] + >build_unit_list -> 0/1 (does the side have deployable units) [low]"
+0x658B = "check_unit_slot"   # "$C77B unit (stride 13) field[9]/field[6] slot-ready predicate -> 0/1 [low]"
+
+# ---- unit deployment ----
+0x6B7A = "deploy_units"   # "deploy dispatch: if $C7E9 (human) >deploy_units_menu else >auto_deploy_units, then >validate_units, set $C771=2 [med]"
+0x6A6E = "deploy_units_menu"   # "interactive deployment: switch on unit slot, >unit_field_get, >build_unit_list, >draw_unit_page roster, prompt 'Choose a 5th unit' (>show_prompt $3419), >select_deploy_unit, commit via >$4372 [high]"
+0x6942 = "draw_unit_page"   # "draw the paged deploy roster: '(Page %d/%d)' (page_d_d) from $FDA0/$FDA2, iterate $C90A units, >draw_scaled class icons, >set_word_51F2 [med]"
+0x69F2 = "select_deploy_unit"   # ">menu_select (sys $11) a unit from the $C90A roster using $FDA0/$FDA2 paging -> unit index [med]"
+0x690A = "count_deploy_units"   # "count deployable units in the $C884 lord's slots ($C884+$10, stride 4, x5; field[3] class < $15) -> count [med]"
+0x6AFE = "auto_deploy_units"   # "auto-build the AI/defender unit list: >count_deploy_units, size forces from $C7E5/$C7E7 troops, >build_unit_list, populate $C90A [med]"
+0x6B96 = "find_attacking_lord"   # "scan the $C773 attacker roster ($C773 table): >rec_ptr_lord/>check_castle_msg/>rec_field_is_ff/>rec_valid_chk -> first valid attacking lord [med]"
+
+# ---- Fight / Retreat / Surrender decision ----
+0x6E76 = "battle_decision_menu"   # "'What shall we do?\\n Fight Retreat Surrender' prompt: >classify_c007, castle setup, >draw_battle_intro, >show_msg, menu (>$2FC5) switch2 -> fight / >retreat / surrender branches [high]"
+0x6DAD = "draw_battle_intro"   # "draw the matchup screen: both sides' province via >castle_field, >draw_two, tile draws (>$33EC/>$371B), 'Atk. Def.' header (atk_def string), lord names [med]"
+0x6FB8 = "calc_battle_odds"   # "battle-odds eval: >find_attacking_lord, >side_has_units, troop counts $C7E5/$C7E7 field[6], /$28 ratio, >calc_c_loop, thresholds $64/$50 -> fight-or-flee code [med]"
+0x7069 = "battle_decision_loop"   # "per-side fight/retreat orchestration: loop on $C7E9, >calc_battle_odds, >battle_decision_menu, >chk_c028_c029, >$25BD refresh [med]"
+
+# ---- retreat ----
+0x6D7A = "handle_retreat"   # "retreat dispatch: if $C7E9 (human) >retreat_move_loop else >finalize_retreat, then set $C7DB=1/$C7DC=1/$C771=3 outcome [med]"
+0x6BFA = "retreat_prompt"   # "player retreat: >rec_idx_lord/>lord_name_out_b, 'Retreat to which province?' (retreat_to_which_province_n_), >menu_select $19, >select_lord/>msg_dispatch, string $72DD [high]"
+0x6C3E = "retreat_move_loop"   # "retreat province loop (shared tail of retreat_prompt; also called directly by handle_retreat): >menu_select/>select_lord, >castle_field/>rec_ptr_lord move, >msg_dispatch [med]"
+0x6CF2 = "finalize_retreat"   # "move the retreating lord to the chosen province via $C773 table + >rec_ptr_lord/>castle_field, set $C7DF target and $C7DC/$C771 result [med]"
+
+# ---- outcome ----
+0x6D9B = "set_outcome_flags"   # "set battle-state result codes: $C7DB=1, $C7DC=2, $C771=3 (return path to command overlay) [low]"

@@ -1,0 +1,63 @@
+# Gemfire comcmp overlay -- "computer command" module = the STRATEGIC AI.
+# WRAM base $7E:6403, ROM start 04:CA17, keyed by native-trampoline addr (body = addr+5).
+# The AI iterates the lord id list $C773 and the $C331 lord table, scores candidates with
+# ROM weight tables ($7568/$7574/$8056/$8066), and writes its chosen action/target to the
+# result slots $FDD0/$FDD2. $FDAA = per-lord allegiance/relation table; $FDA4 = working record
+# ptr; $C771 = the AI-active gate that command_main checks; $C008 = difficulty/scenario scalar.
+# Vocabulary matched to data/root + data/command.
+
+# ---- level 1 (frontier: all callees named) ----
+0x640C = "compute_c771_flag"   # "read officer field $13 (>list_castle_officers_b x2) -> set the $C771 AI-active gate [med]"
+0x6435 = "field_accum_cap999"   # "accumulate an indexed unit field (load*2, >$439D) capped at $03E7=999 (>stat_add_cap_w) [med]"
+0x64F2 = "scale_stat_ratio7568"   # "scale a stat by a ratio: mul16 * table $7568[$C008] / divisor, udivmod, cap (>stat_add_cap_w) [med]"
+0x653A = "develop_castle_stat"   # "castle stat growth: ratio-scale (tbl $7568), >check_flag_ge($5A) threshold, >field_add_cap, tbl $7574 [med]"
+0x65C0 = "accum_two_fields_cap999"   # "sum two record fields (>$439D x2) each capped $03E7=999 (>stat_add_cap_w x2) [med]"
+0x65EC = "castle_field_cmp"   # "read two castle records (>rec_ptr_c039), field, halve (shr), gt.u -> castle-strength predicate [med]"
+0x67A5 = "ai_muster_and_allocate"   # "big AI routine: province-name prompts ($75B0/$75D0), udivmod split, >unit_field_set distribute across units ($FFFA[i]<$4B), score lords (>calc_c_loop,>msg_dispatch,>rec_ptr_lord) -> result $FDD0 [low]"
+0x682F = "ai_score_and_select_max"   # "select-max tail: ge.u compares -> $FDD0, distribute over $FFFA[] under $4B cap, then score lord loop (>rec_ptr_lord,>msg_dispatch,>calc_c_loop) storing best $FDD0 [med]"
+0x6899 = "ai_eval_lord_list"   # "iterate lord list $C773 (bound $012C=300), >lord_name_out_b, >rec_ptr_lord, >msg_dispatch, >calc_c_loop score -> best to $FDD0 [med]"
+0x693C = "ai_select_lord_min"   # "select lord by min: >$44BC cap getter, le.u compares, iterate $C773 with >rec_field_is_ff/>msg_dispatch -> two results $FDD0/$FDD2 [med]"
+0x6CF5 = "ai_score_lords_w8056"   # "filter lords by $FDAA allegiance, >check_castle_msg_b, score via ROM weight table $8056 (mul16), lt.u keep-min -> best [med]"
+0x6E9F = "build_allied_lord_list"   # "gather lords passing the $FDAA allegiance test into the $FFF2[] candidate array (>set_flag_51F6,>rec_ptr_lord) [med]"
+0x6FC7 = "ai_dispatch_action"   # "INDIRECT: bounds-check two $FDA4 fields (gt.u), then jump-table dispatch via ROM table $8066 (load*2 -> >*regA) = pick AI action handler [med]"
+0x71D5 = "find_lord_min_castles"   # "iterate lords $C773 filtered by $FDAA, inner >rec_ptr_c039 + >scan_lords($5AB0) counting castles, track min ($CD) via le.u; >print_field draws [med]"
+0x7421 = "snapshot_lord_state"   # "iterate $C331 lord table (stride $24, $1E=30), >rec_valid_chk->$FDC8, >rec_field_ne_ff->$FDCA, >castle_field -> $FDCD/$FDCE/$FDCF snapshot, >lord_name_out_b [med]"
+
+# ---- level 2 ----
+0x6A34 = "ai_select_and_muster"   # "master lord-select: scan $C773 for min via >$44BC cap + le.u (best->$E4/$FDD0/$FDD2), filter >rec_field_is_ff, then >ai_muster_and_allocate [med]"
+0x6B74 = "ai_battle_and_update"   # "largest routine: message ($801C[$C02A]/$8042) + >battle_anim_seq/>show_prompt/>poll_cursor, then stat calc (>scale_stat_ratio7568), pick strongest allied lord in $C331 by $FDAA + ge.u, >rec_field_get/>set_rec_bits record update [low]"
+0x6C56 = "ai_update_lord_relations"   # "scan $C331 allied lords ($FDAA + ge.u max, >accum_two_fields_cap999), build $FFD8[] list (>rec_field_ne_ff), then >rec_iter_c0b1/>rec_idx_lord/>rec_field_get/>set_rec_bits update each lord's relation bits [med]"
+0x6F07 = "ai_allocate_development"   # ">build_allied_lord_list then split a value 3 ways (udivmod x3) into stat slots -> >$5832 show or >develop_castle_stat [med]"
+0x6F41 = "ai_pick_lord_w8056"   # "thin wrapper: >ai_score_lords_w8056; if a lord found -> >$571A [low]"
+0x6F52 = "ai_dispatch_develop"   # "gate on stat thresholds (field>=$64, field<$14) -> >develop_castle_stat, then INDIRECT jump-table dispatch via ROM table $8066 (>*regA) [med]"
+0x701F = "ai_assign_best_unit"   # "iterate units: cap check ($03E7), >min_u, score via >calc_c_loop keep-min (lt.u) with >unit_field_set/>unit_field_get3, >rec_ptr_unit/>name_output the chosen unit [med]"
+0x7066 = "ai_assign_unit_b"   # "variant of ai_assign_best_unit (shares the >calc_c_loop unit-selection tail) [low]"
+0x729F = "ai_choose_target_lord"   # "filter lords by $FDAA, build $FFD3[] list, count each lord's castles (>rec_ptr_c039 + >scan_lords) tracking min, then >find_lord_min_castles + >check_castle_owner -> pick weakest attack target [med]"
+0x73F3 = "ai_invoke_dispatch"   # "trivial wrapper -> >ai_dispatch_action [low]"
+
+# ---- level 3 ----
+0x6AA7 = "ai_execute_and_announce"   # ">ai_select_and_muster, >find_officer, >start_battle_screen, switch on action id $C02A, read result table $75EE[$FDD0], announce (msg $801C[$C02A]/$8042) + >show_prompt/>poll_cursor/>battle_anim_seq, then per-action jump tables $7817/$7A70/$7CF0[$FDD0] [med]"
+0x72E4 = "ai_decide_attack"   # "own vs neighbor castle strength: >rec_ptr_c039 both, >scan_lords castle counts, le.u compare, >find_lord_min_castles, >check_castle_owner; 2nd stage masks a $C0B1 field (switch2), >castle_field_cmp, >ai_choose_target_lord -> invade decision [med]"
+0x7351 = "ai_decide_attack_b"   # "variant of ai_decide_attack (shares the >find_lord_min_castles / >ai_choose_target_lord tail) [low]"
+0x73B7 = "ai_choose_target_wrap"   # "small tail: field accumulate (op_9D/op_9B) + $FDC8 gate -> >ai_choose_target_lord [low]"
+0x73DC = "ai_pick_lord_wrap"   # "wrapper -> >ai_pick_lord_w8056 [low]"
+
+# ---- level 4 ----
+0x740A = "ai_build_allegiance_table"   # "assessment pass: iterate $C331 lord table (stride $24, $1E), >check_castle_msg -> WRITE the $FDAA[lord] allegiance/relation table (+count $FDCC), >rec_valid_chk->$FDC8, >rec_field_ne_ff->$FDCA, >castle_field snapshot $FDCD/$FDCE/$FDCF that the other AI routines read [med]"
+0x7531 = "ai_turn_main"   # "AI turn driver (>entry->here). REAL body is short: on selector $FDA6 set -> >ai_execute_and_announce($6AA7); else validate current record (>rec_field_is_ff $4111, >rec_valid_chk $4187, $221A, $375F) then recurse into >ai_process_lord_turn($74ED). NOTE: tool's 2191-insn count is a disassembler overrun into the following data blob (refs $AB76/$AE7A/$BE7C/$CC79, >$D078); ignore it [high]"
+
+# ---- level 5 (entry + growth helpers) ----
+0x6403 = "entry"   # "module entry -> >ai_turn_main [high]"
+0x6454 = "apply_field_growth"   # "grow a castle field by a % increment: >rec_field_ne_ff/>castle_field, compute ($64*x)/$1E+1 (udivmod), >field_add_cap, >$439D [med]"
+0x64A3 = "apply_field_growth_b"   # "variant of apply_field_growth (op_FD signed path; same $64/$1E growth + >field_add_cap) [low]"
+
+# ---- level 6 (develop-field actions) ----
+0x6F7B = "ai_develop_field"   # "AI internal-affairs action: udivmod split -> >$5832 show or >develop_castle_stat, then threshold-gated (field>=$64 && field<x) >apply_field_growth [med]"
+0x6FA1 = "ai_develop_field_b"   # "variant of ai_develop_field (two gated branches -> >apply_field_growth / >apply_field_growth_b) [low]"
+
+# ---- level 7 (unit/resource allocation cluster) ----
+0x71B4 = "ai_assign_units"   # "dispatch unit-assignment on the >set_flag_51F6($2521) flag: >ai_assign_best_unit / >ai_distribute_resource($7100) / >ai_assign_unit_b [med]"
+0x7100 = "ai_distribute_resource"   # "recursive distribution over owned lords: iterate $C773 filtered by $FDAA (==1/==2), split a $03E7=999 pool via >min_u, >rec_ptr_lord/>lord_name_out_b, >show_lord_stats; recurses for the $FDAA==2 tier [med]"
+
+# ---- indirect straggler ($8066 dispatch target; reached only via the jump table) ----
+0x74ED = "ai_process_lord_turn"   # "CORE per-lord AI decision orchestrator: >snapshot_lord_state, >ai_battle_and_update, >ai_update_lord_relations, compare snapshot fields $FDCE/$FDCD, gate on >check_flag_ge($2537)/>set_flag_51F6($2521), then >ai_invoke_dispatch(->ai_dispatch_action $8066) / >ai_pick_lord_wrap / >ai_build_allegiance_table [high]"

@@ -1,0 +1,2619 @@
+; ==== Gemfire-snes-decompiler\data\senzen source (derived) - base $7E:6403, 411 symbols ====
+
+entry:   ; $6403 (native trampoline; body +5)
+  $6408  call.n                  ; -> prebattle_main
+  $640B  ret                   
+
+build_unit_list:   ; $640C (native trampoline; body +5)
+  $6411  ldA    #i16           
+  $6414  store   fA[9]         
+  $6415  loadc   0             
+  $6416  stA    g8             
+  $6418  loadc   0             
+  $6419  stA    g8             
+  $641B  load    fA[C]         
+  $641C  addA   #i8            
+  $641E  store   fA[A]         
+  $641F  jmp                   
+  $6422  load    fA[A]         
+  $6423  loadc   3             
+  $6424  ldA.b[p]              
+  $6425  loadc   1             
+  $6426  eq                    
+  $6427  brz                     ; -> $6460
+  $6429  loadc   4             
+  $642A  load    fA[9]         
+  $642B  loadc   2             
+  $642C  store   fA[9]         
+  $642D  addA   #i8            
+  $642F  pushA                 
+  $6430  load    fA[A]         
+  $6431  stA.w[pop]            
+  $6432  ldA    g8             
+  $6434  inc                   
+  $6435  stA    g8             
+  $6437  ldA    g8             
+  $6439  inc                   
+  $643A  stA    g8             
+  $643C  dec                   
+  $643D  load    fA[A]         
+  $643E  loadc   4             
+  $643F  store   fA[A]         
+  $6440  addA   #i8            
+  $6442  ldA    g8             
+  $6444  loadc   5             
+  $6445  ge.u                  
+  $6446  skipnz                
+  $6449  loadc   0             
+  $644A  stA    g8             
+  $644C  ldA    #i16           
+  $644F  store   fA[A]         
+  $6450  jmp                   
+  $6453  loadc   4             
+  $6454  push    f[A]          
+  $6455  push   #i16           
+  $6458  hostcall                ; -> name_output
+  $645C  ldA    g8             
+  $645E  inc                   
+  $645F  stA    g8             
+  $6461  dec                   
+  $6462  load    fA[A]         
+  $6463  loadc   4             
+  $6464  store   fA[A]         
+  $6465  addA   #i8            
+  $6467  ldA    g8             
+  $6469  loadc   7             
+  $646A  ge.u                  
+  $646B  skipnz                
+  $646E  ldA    #i16           
+  $6471  store   fA[A]         
+  $6472  load    fA[C]         
+  $6473  loadc   14            
+  $6474  ldA.b[p]              
+  $6475  pushA                 
+  $6476  hostcall                ; -> rec_ptr_c039
+  $647A  store   fA[B]         
+  $647B  loadc   0             
+  $647C  stA    g8             
+  $647E  loadc   1             
+  $647F  jmp                   
+  $6482  ldA.b  L              
+  $6485  pushA                 
+  $6486  load    fA[B]         
+  $6487  loadc   3             
+  $6488  ldA.b[p]              
+  $6489  popC                  
+  $648A  and                   
+  $648B  brz                     ; -> $6457
+  $648D  loadc   4             
+  $648E  ldA    g8             
+  $6490  ldC    #i16           
+  $6493  add                   
+  $6494  ldA.b[p]              
+  $6495  skipnz                
+  $6498  ldA    g8             
+  $649A  loadc   6             
+  $649B  eq                    
+  $649C  brz                     ; -> $6443
+  $649E  loadc   4             
+  $649F  push    f[A]          
+  $64A0  ldA    #i8            
+  $64A2  jmp                   
+  $64A5  push    f[A]          
+  $64A6  ldA    g8             
+  $64A8  loadc   15            
+  $64A9  stA.b[pop]            
+  $64AA  load    fA[A]         
+  $64AB  inc                   
+  $64AC  pushA                 
+  $64AD  load    fA[A]         
+  $64AE  ldA.b[p]              
+  $64AF  pushA                 
+  $64B0  hostcall                ; -> unit_field_get2
+  $64B4  stA.w[pop]            
+  $64B5  load    fA[A]         
+  $64B6  loadc   3             
+  $64B7  pushA                 
+  $64B8  loadc   1             
+  $64B9  stA.b[pop]            
+  $64BA  ldA    g8             
+  $64BC  inc                   
+  $64BD  stA    g8             
+  $64BF  load    fA[9]         
+  $64C0  loadc   2             
+  $64C1  store   fA[9]         
+  $64C2  addA   #i8            
+  $64C4  pushA                 
+  $64C5  load    fA[A]         
+  $64C6  stA.w[pop]            
+  $64C7  load    fA[A]         
+  $64C8  loadc   4             
+  $64C9  store   fA[A]         
+  $64CA  ldA    g8             
+  $64CC  inc                   
+  $64CD  stA    g8             
+  $64CF  dec                   
+  $64D0  ldA.b  L              
+  $64D3  shl                   
+  $64D4  stA.b  L              
+  $64D7  ldA    g8             
+  $64D9  loadc   7             
+  $64DA  ge.u                  
+  $64DB  skipnz                
+  $64DE  push    f[9]          
+  $64DF  loadc   0             
+  $64E0  stA.w[pop]            
+  $64E1  ldA    g8             
+  $64E3  ret                   
+
+validate_units:   ; $64E4 (native trampoline; body +5)
+  $64E9  loadc   0             
+  $64EA  store   fA[9]         
+  $64EB  load    fA[9]         
+  $64EC  loadc   13            
+  $64ED  mul16                 
+  $64EE  ldC    #i16           
+  $64F1  add                   
+  $64F2  store   fA[B]         
+  $64F3  load    fA[B]         
+  $64F4  loadc   9             
+  $64F5  store   fA[A]         
+  $64F6  push    f[A]          
+  $64F7  hostcall                ; -> unit_class
+  $64FB  store   fA[8]         
+  $64FC  ldC    #i16           
+  $64FF  ne                    
+  $6500  brz                     ; -> $650D
+  $6502  loadc   5             
+  $6503  load    fA[8]         
+  $6504  ldC    #i16           
+  $6507  add                   
+  $6508  pushA                 
+  $6509  loadc   3             
+  $650A  stA.b[pop]            
+  $650B  load    fA[9]         
+  $650C  inc                   
+  $650D  store   fA[9]         
+  $650E  load    fA[9]         
+  $650F  loadc   2             
+  $6510  ge.u                  
+  $6511  skipnz                
+  $6514  ret                   
+
+check_commanders:   ; $6515 (native trampoline; body +5)
+  $651A  ldA.w  L              
+  $651D  loadc   9             
+  $651E  store   fA[B]         
+  $651F  load    fA[B]         
+  $6520  ldA.b[p]              
+  $6521  ldC    #i16           
+  $6524  ne                    
+  $6525  brz                     ; -> $655E
+  $6527  loadc   5             
+  $6528  load    fA[B]         
+  $6529  inc                   
+  $652A  ldA.mem               
+  $652B  skipnz                
+  $652E  loadc   1             
+  $652F  swapAC                
+  $6530  ldA.b  L'             
+  $6533  or                    
+  $6534  stA.b  L              
+  $6537  ldA.w  L              
+  $653A  loadc   9             
+  $653B  store   fA[B]         
+  $653C  load    fA[B]         
+  $653D  ldA.b[p]              
+  $653E  ldC    #i16           
+  $6541  ne                    
+  $6542  brz                     ; -> $6598
+  $6544  loadc   5             
+  $6545  load    fA[B]         
+  $6546  inc                   
+  $6547  ldA.mem               
+  $6548  skipnz                
+  $654B  loadc   2             
+  $654C  swapAC                
+  $654D  ldA.b  L'             
+  $6550  or                    
+  $6551  stA.b  L              
+  $6554  ret                   
+
+unit_slot_active:   ; $6555 (native trampoline; body +5)
+  $655A  load    fA[C]         
+  $655B  loadc   13            
+  $655C  mul16                 
+  $655D  ldC    #i16           
+  $6560  add                   
+  $6561  store   fA[B]         
+  $6562  load    fA[B]         
+  $6563  loadc   4             
+  $6564  ldA.mem               
+  $6565  loadc   0             
+  $6566  ne                    
+  $6567  ret                   
+
+side_has_units:   ; $6568 (native trampoline; body +5)
+  $656D  load    fA[C]         
+  $656E  loadc   13            
+  $656F  mul16                 
+  $6570  ldC    #i16           
+  $6573  add                   
+  $6574  store   fA[B]         
+  $6575  load    fA[B]         
+  $6576  loadc   6             
+  $6577  ldA.mem               
+  $6578  skipnz                
+  $657B  load    fA[B]         
+  $657C  ldA.mem               
+  $657D  pushA                 
+  $657E  hostcall                ; -> build_unit_list
+  $6582  skipnz                
+  $6585  loadc   0             
+  $6586  jmp                   
+  $6589  loadc   1             
+  $658A  ret                   
+
+check_unit_slot:   ; $658B (native trampoline; body +5)
+  $6590  load    fA[C]         
+  $6591  loadc   13            
+  $6592  mul16                 
+  $6593  ldC    #i16           
+  $6596  add                   
+  $6597  store   fA[B]         
+  $6598  load    fA[B]         
+  $6599  loadc   9             
+  $659A  store   fA[A]         
+  $659B  load    fA[B]         
+  $659C  loadc   6             
+  $659D  ldA.mem               
+  $659E  skipnz                
+  $65A1  load    fA[A]         
+  $65A2  inc                   
+  $65A3  ldA.mem               
+  $65A4  brz                     ; -> $6551
+  $65A6  loadc   5             
+  $65A7  loadc   0             
+  $65A8  jmp                   
+  $65AB  loadc   1             
+  $65AC  ret                   
+
+sum_army_stat:   ; $65AD (native trampoline; body +5)
+  $65B2  loadc   0             
+  $65B3  store   fA[B]         
+  $65B4  ldA    #i16           
+  $65B7  store   fA[8]         
+  $65B8  jmp                   
+  $65BB  load    fA[8]         
+  $65BC  loadc   9             
+  $65BD  store   fA[7]         
+  $65BE  load    fA[7]         
+  $65BF  ldA.b[p]              
+  $65C0  ldC    #i16           
+  $65C3  eq                    
+  $65C4  skipnz                
+  $65C7  load    fA[7]         
+  $65C8  ldA.b[p]              
+  $65C9  loadc   15            
+  $65CA  lt.u                  
+  $65CB  brz                     ; -> $659F
+  $65CD  loadc   5             
+  $65CE  loadc   0             
+  $65CF  jmp                   
+  $65D2  load    fA[7]         
+  $65D3  inc                   
+  $65D4  ldA.mem               
+  $65D5  store   fA[9]         
+  $65D6  load    fA[9]         
+  $65D7  loadc   10            
+  $65D8  udivmod               
+  $65D9  pushA                 
+  $65DA  load    fA[8]         
+  $65DB  loadc   6             
+  $65DC  ldA.mem               
+  $65DD  loadc   10            
+  $65DE  udivmod               
+  $65DF  popC                  
+  $65E0  add                   
+  $65E1  inc                   
+  $65E2  store   fA[A]         
+  $65E3  push    f[A]          
+  $65E4  load    fA[8]         
+  $65E5  loadc   4             
+  $65E6  pushA                 
+  $65E7  hostcall                ; -> $439D
+  $65EB  load    fA[B]         
+  $65EC  inc                   
+  $65ED  store   fA[B]         
+  $65EE  dec                   
+  $65EF  load    fA[8]         
+  $65F0  loadc   13            
+  $65F1  store   fA[8]         
+  $65F2  addA   #i8            
+  $65F4  load    fA[B]         
+  $65F5  loadc   2             
+  $65F6  ge.u                  
+  $65F7  skipnz                
+  $65FA  ret                   
+
+anim_lords_clash:   ; $65FB (native trampoline; body +5)
+  $6600  loadc   1             
+  $6601  ldA    g16'           
+  $6604  pushA                 
+  $6605  push    f[C]          
+  $6606  hostcall                ; -> lord_altname_ptr
+  $660A  addA   #i8            
+  $660C  pushA                 
+  $660D  hostcall                ; -> name_output
+  $6611  loadc   1             
+  $6612  ldA    g16'           
+  $6615  pushA                 
+  $6616  push    f[C]          
+  $6617  hostcall                ; -> lord_altname_ptr
+  $661B  addA   #i8            
+  $661D  pushA                 
+  $661E  hostcall                ; -> name_output
+  $6622  ldA.b  L              
+  $6625  addA   #i8            
+  $6627  loadc   3             
+  $6628  mul                   
+  $6629  addA   #i8            
+  $662B  store   fA[9]         
+  $662C  ldA.b  L              
+  $662F  loadc   3             
+  $6630  loadc   3             
+  $6631  mul                   
+  $6632  addA   #i8            
+  $6634  store   fA[8]         
+  $6635  push   #i8            
+  $6637  push   #i16           
+  $663A  push   #i8            
+  $663C  push   #i16           
+  $663F  loadc   3             
+  $6640  hostcall                ; -> syscall_bridge
+  $6644  loadc   0             
+  $6645  jmp                   
+  $6648  ldA.b  L              
+  $664B  loadc   3             
+  $664C  and                   
+  $664D  ldC    #i16           
+  $6650  add                   
+  $6651  ldA.b[p]              
+  $6652  stA.b  L              
+  $6655  ldA.b  L              
+  $6658  skipnz                
+  $665B  push   #i8            
+  $665D  hostcall                ; -> show_status_msg
+  $6661  push   #i8            
+  $6663  ldA.b  L              
+  $6666  shl                   
+  $6667  shl                   
+  $6668  loadc   5             
+  $6669  mul                   
+  $666A  addA   #i16           
+  $666D  pushA                 
+  $666E  loadc   4             
+  $666F  push   #i8            
+  $6671  loadc   13            
+  $6672  hostcall                ; -> syscall_bridge
+  $6676  push   #i8            
+  $6678  loadc   0             
+  $6679  push   #i16           
+  $667C  loadc   2             
+  $667D  loadc   2             
+  $667E  push    f[8]          
+  $667F  push    f[9]          
+  $6680  loadc   1             
+  $6681  loadc   9             
+  $6682  hostcall                ; -> syscall_bridge
+  $6686  push   #i8            
+  $6688  ldA.b  L              
+  $668B  loadc   5             
+  $668C  mul                   
+  $668D  addA   #i8            
+  $668F  pushA                 
+  $6690  loadc   1             
+  $6691  push   #i8            
+  $6693  loadc   13            
+  $6694  hostcall                ; -> syscall_bridge
+  $6698  push   #i8            
+  $669A  loadc   0             
+  $669B  push   #i16           
+  $669E  loadc   1             
+  $669F  loadc   1             
+  $66A0  load    fA[8]         
+  $66A1  loadc   14            
+  $66A2  pushA                 
+  $66A3  load    fA[9]         
+  $66A4  loadc   4             
+  $66A5  pushA                 
+  $66A6  loadc   5             
+  $66A7  loadc   9             
+  $66A8  hostcall                ; -> syscall_bridge
+  $66AC  loadc   5             
+  $66AD  push   #i8            
+  $66AF  hostcall                ; -> syscall_bridge
+  $66B3  ldA.b  L              
+  $66B6  inc                   
+  $66B7  stA.b  L              
+  $66BA  ldA.b  L              
+  $66BD  ldC    #i8            
+  $66BF  ge.u                  
+  $66C0  skipnz                
+  $66C3  loadc   5             
+  $66C4  loadc   1             
+  $66C5  hostcall                ; -> anim_step
+  $66C9  ret                   
+
+anim_force_compare:   ; $66CA (native trampoline; body +5)
+  $66CF  push   #i8            
+  $66D1  load    fA[C]         
+  $66D2  loadc   14            
+  $66D3  ldA.b[p]              
+  $66D4  loadc   5             
+  $66D5  mul                   
+  $66D6  addA   #i16           
+  $66D9  pushA                 
+  $66DA  loadc   1             
+  $66DB  push   #i8            
+  $66DD  loadc   13            
+  $66DE  hostcall                ; -> syscall_bridge
+  $66E2  loadc   1             
+  $66E3  ldA    g16'           
+  $66E6  pushA                 
+  $66E7  push    f[C]          
+  $66E8  hostcall                ; -> lord_altname_ptr
+  $66EC  addA   #i8            
+  $66EE  pushA                 
+  $66EF  hostcall                ; -> name_output
+  $66F3  loadc   1             
+  $66F4  ldA    g16'           
+  $66F7  pushA                 
+  $66F8  push    f[C]          
+  $66F9  hostcall                ; -> lord_altname_ptr
+  $66FD  addA   #i8            
+  $66FF  pushA                 
+  $6700  hostcall                ; -> name_output
+  $6704  loadc   1             
+  $6705  ldA    g16'           
+  $6708  pushA                 
+  $6709  push    f[D]          
+  $670A  hostcall                ; -> lord_altname_ptr
+  $670E  addA   #i8            
+  $6710  pushA                 
+  $6711  hostcall                ; -> name_output
+  $6715  loadc   1             
+  $6716  ldA    g16'           
+  $6719  pushA                 
+  $671A  push    f[D]          
+  $671B  hostcall                ; -> lord_altname_ptr
+  $671F  addA   #i8            
+  $6721  pushA                 
+  $6722  hostcall                ; -> name_output
+  $6726  ldA.b  L              
+  $6729  addA   #i8            
+  $672B  loadc   3             
+  $672C  mul                   
+  $672D  store   fA[8]         
+  $672E  ldA.b  L              
+  $6731  loadc   3             
+  $6732  loadc   3             
+  $6733  mul                   
+  $6734  dec                   
+  $6735  store   fA[7]         
+  $6736  ldA.b  L              
+  $6739  addA   #i8            
+  $673B  loadc   3             
+  $673C  mul                   
+  $673D  store   fA[6]         
+  $673E  ldA.b  L              
+  $6741  loadc   3             
+  $6742  loadc   3             
+  $6743  mul                   
+  $6744  dec                   
+  $6745  store   fA[5]         
+  $6746  push   #i8            
+  $6748  hostcall                ; -> show_status_msg
+  $674C  loadc   0             
+  $674D  store   fA[9]         
+  $674E  push    f[9]          
+  $674F  push    f[6]          
+  $6750  loadc   8             
+  $6751  load    fC[9]         
+  $6752  sub                   
+  $6753  pushA                 
+  $6754  push    f[8]          
+  $6755  hostcall                ; -> calc32_weighted
+  $6759  store   fA[4]         
+  $675A  push    f[9]          
+  $675B  push    f[5]          
+  $675C  loadc   8             
+  $675D  load    fC[9]         
+  $675E  sub                   
+  $675F  pushA                 
+  $6760  push    f[7]          
+  $6761  hostcall                ; -> calc32_weighted
+  $6765  store   fA[3]         
+  $6766  loadc   0             
+  $6767  push   #i16           
+  $676A  push    f[3]          
+  $676B  push    f[4]          
+  $676C  loadc   0             
+  $676D  push   #i8            
+  $676F  hostcall                ; -> syscall_bridge
+  $6773  loadc   1             
+  $6774  push   #i8            
+  $6776  hostcall                ; -> syscall_bridge
+  $677A  load    fA[9]         
+  $677B  inc                   
+  $677C  store   fA[9]         
+  $677D  load    fA[9]         
+  $677E  loadc   8             
+  $677F  ge.s                  
+  $6780  skipnz                
+  $6783  loadc   1             
+  $6784  loadc   0             
+  $6785  push   #i8            
+  $6787  hostcall                ; -> syscall_bridge
+  $678B  call.n                  ; -> msg_play_sfx
+  $678E  ret                   
+
+calc_unit_power:   ; $678F (native trampoline; body +5)
+  $6794  load    fA[C]         
+  $6795  loadc   13            
+  $6796  mul16                 
+  $6797  ldC    #i16           
+  $679A  add                   
+  $679B  store   fA[B]         
+  $679C  load    fA[B]         
+  $679D  loadc   8             
+  $679E  ldA.b[p]              
+  $679F  store   fA[A]         
+  $67A0  load    fA[B]         
+  $67A1  loadc   6             
+  $67A2  ldA.mem               
+  $67A3  store   fA[9]         
+  $67A4  load    fA[A]         
+  $67A5  load    fC[9]         
+  $67A6  add                   
+  $67A7  loadc   1             
+  $67A8  shr                   
+  $67A9  inc                   
+  $67AA  store   fA[8]         
+  $67AB  load    fA[B]         
+  $67AC  loadc   9             
+  $67AD  ldA.b[p]              
+  $67AE  ldC    #i16           
+  $67B1  ne                    
+  $67B2  brz                     ; -> $677A
+  $67B4  loadc   7             
+  $67B5  push   #i16           
+  $67B8  load    fA[A]         
+  $67B9  load    fC[9]         
+  $67BA  add                   
+  $67BB  loadc   5             
+  $67BC  udivmod               
+  $67BD  pushA                 
+  $67BE  hostcall                ; -> min_u
+  $67C2  swapAC                
+  $67C3  load    fA[8]         
+  $67C4  add                   
+  $67C5  store   fA[8]         
+  $67C6  load    fA[8]         
+  $67C7  ret                   
+
+calc_battle_power:   ; $67C8 (native trampoline; body +5)
+  $67CD  ldA.w  L              
+  $67D0  loadc   6             
+  $67D1  ldA.mem               
+  $67D2  store   fA[A]         
+  $67D3  ldA.w  L              
+  $67D6  loadc   6             
+  $67D7  ldA.mem               
+  $67D8  store   fA[9]         
+  $67D9  push    f[D]          
+  $67DA  push    f[C]          
+  $67DB  hostcall                ; -> calc_stat_capped
+  $67DF  store   fA[8]         
+  $67E0  ldA    #i8            
+  $67E2  load    fC[8]         
+  $67E3  sub                   
+  $67E4  store   fA[7]         
+  $67E5  load    fA[8]         
+  $67E6  load    fC[8]         
+  $67E7  mul16                 
+  $67E8  store   fA[6]         
+  $67E9  load    fA[7]         
+  $67EA  load    fC[7]         
+  $67EB  mul16                 
+  $67EC  store   fA[5]         
+  $67ED  load    fA[6]         
+  $67EE  load    fC[5]         
+  $67EF  add                   
+  $67F0  store   fA[4]         
+  $67F1  push   #i8            
+  $67F3  push   #i8            
+  $67F5  hostcall                ; -> set_flag_51F6
+  $67F9  addA   #i8            
+  $67FB  pushA                 
+  $67FC  push    f[A]          
+  $67FD  hostcall                ; -> $44BC
+  $6801  store   fA[3]         
+  $6802  push    f[4]          
+  $6803  push    f[5]          
+  $6804  push    f[3]          
+  $6805  hostcall                ; -> $44BC
+  $6809  store   fA[2]         
+  $680A  load    fA[7]         
+  $680B  load    fC[8]         
+  $680C  udivmod               
+  $680D  pushA                 
+  $680E  load    fA[2]         
+  $680F  loadc   3             
+  $6810  udivmod               
+  $6811  popC                  
+  $6812  add                   
+  $6813  loadc   3             
+  $6814  store   fA[1]         
+  $6815  push    f[1]          
+  $6816  ldA.w  L              
+  $6819  loadc   6             
+  $681A  pushA                 
+  $681B  hostcall                ; -> $439D
+  $681F  ldA.w  L              
+  $6822  loadc   9             
+  $6823  store   fA[B]         
+  $6824  load    fA[B]         
+  $6825  ldA.b[p]              
+  $6826  ldC    #i16           
+  $6829  ne                    
+  $682A  brz                     ; -> $686B
+  $682C  loadc   8             
+  $682D  loadc   4             
+  $682E  hostcall                ; -> set_flag_51F6
+  $6832  loadc   2             
+  $6833  pushA                 
+  $6834  load    fA[1]         
+  $6835  popC                  
+  $6836  udivmod               
+  $6837  pushA                 
+  $6838  load    fA[B]         
+  $6839  inc                   
+  $683A  pushA                 
+  $683B  hostcall                ; -> $439D
+  $683F  push   #i8            
+  $6841  push   #i8            
+  $6843  hostcall                ; -> set_flag_51F6
+  $6847  addA   #i8            
+  $6849  pushA                 
+  $684A  push    f[9]          
+  $684B  hostcall                ; -> $44BC
+  $684F  store   fA[3]         
+  $6850  push    f[4]          
+  $6851  push    f[6]          
+  $6852  push    f[3]          
+  $6853  hostcall                ; -> $44BC
+  $6857  store   fA[2]         
+  $6858  load    fA[8]         
+  $6859  load    fC[7]         
+  $685A  udivmod               
+  $685B  pushA                 
+  $685C  load    fA[2]         
+  $685D  loadc   3             
+  $685E  udivmod               
+  $685F  popC                  
+  $6860  add                   
+  $6861  loadc   3             
+  $6862  store   fA[1]         
+  $6863  push    f[1]          
+  $6864  ldA.w  L              
+  $6867  loadc   6             
+  $6868  pushA                 
+  $6869  hostcall                ; -> $439D
+  $686D  ldA.w  L              
+  $6870  loadc   9             
+  $6871  store   fA[B]         
+  $6872  load    fA[B]         
+  $6873  ldA.b[p]              
+  $6874  ldC    #i16           
+  $6877  ne                    
+  $6878  brz                     ; -> $6807
+  $687A  loadc   8             
+  $687B  loadc   4             
+  $687C  hostcall                ; -> set_flag_51F6
+  $6880  loadc   2             
+  $6881  pushA                 
+  $6882  load    fA[1]         
+  $6883  popC                  
+  $6884  udivmod               
+  $6885  pushA                 
+  $6886  load    fA[B]         
+  $6887  inc                   
+  $6888  pushA                 
+  $6889  hostcall                ; -> $439D
+  $688D  ret                   
+
+present_forces:   ; $688E (native trampoline; body +5)
+  $6893  loadc   3             
+  $6894  stA.b  L              
+  $6897  loadc   3             
+  $6898  stA.b  L              
+  $689B  loadc   0             
+  $689C  stA.b  L              
+  $689F  ldA.w  L              
+  $68A2  ldA.mem               
+  $68A3  store   fA[B]         
+  $68A4  ldA.w  L              
+  $68A7  ldA.mem               
+  $68A8  store   fA[A]         
+  $68A9  push    f[A]          
+  $68AA  push    f[B]          
+  $68AB  hostcall                ; -> anim_force_compare
+  $68AF  loadc   0             
+  $68B0  jmp                   
+  $68B3  call.n                  ; -> sum_army_stat
+  $68B6  loadc   0             
+  $68B7  hostcall                ; -> calc_unit_power
+  $68BB  store   fA[9]         
+  $68BC  loadc   1             
+  $68BD  hostcall                ; -> calc_unit_power
+  $68C1  store   fA[8]         
+  $68C2  push    f[8]          
+  $68C3  push    f[9]          
+  $68C4  hostcall                ; -> calc_battle_power
+  $68C8  push    f[A]          
+  $68C9  push    f[B]          
+  $68CA  hostcall                ; -> anim_force_compare
+  $68CE  loadc   1             
+  $68CF  hostcall                ; -> check_unit_slot
+  $68D3  skipnz                
+  $68D6  ldA.w  L              
+  $68D9  loadc   4             
+  $68DA  ldA.mem               
+  $68DB  brz                     ; -> $68E1
+  $68DD  loadc   9             
+  $68DE  loadc   0             
+  $68DF  hostcall                ; -> check_unit_slot
+  $68E3  skipnz                
+  $68E6  ldA.w  L              
+  $68E9  loadc   4             
+  $68EA  ldA.mem               
+  $68EB  skipnz                
+  $68EE  loadc   1             
+  $68EF  stA.b  L              
+  $68F2  jmp                   
+  $68F5  ldA.b  L'             
+  $68F8  inc                   
+  $68F9  stA.b  L              
+  $68FC  ldA.b  L'             
+  $68FF  loadc   5             
+  $6900  ge.u                  
+  $6901  skipnz                
+  $6904  push    f[A]          
+  $6905  hostcall                ; -> anim_lords_clash
+  $6909  ret                   
+
+count_deploy_units:   ; $690A (native trampoline; body +5)
+  $690F  loadc   0             
+  $6910  store   fA[A]         
+  $6911  loadc   0             
+  $6912  store   fA[9]         
+  $6913  ldA.w  L              
+  $6916  addA   #i8            
+  $6918  store   fA[B]         
+  $6919  jmp                   
+  $691C  load    fA[B]         
+  $691D  loadc   3             
+  $691E  ldA.b[p]              
+  $691F  loadc   1             
+  $6920  eq                    
+  $6921  brz                     ; -> $6954
+  $6923  loadc   9             
+  $6924  load    fA[B]         
+  $6925  ldA.b[p]              
+  $6926  ldC    #i8            
+  $6928  lt.u                  
+  $6929  brz                     ; -> $695C
+  $692B  loadc   9             
+  $692C  load    fA[B]         
+  $692D  store   fA[A]         
+  $692E  jmp                   
+  $6931  load    fA[9]         
+  $6932  inc                   
+  $6933  store   fA[9]         
+  $6934  dec                   
+  $6935  load    fA[B]         
+  $6936  loadc   4             
+  $6937  store   fA[B]         
+  $6938  addA   #i8            
+  $693A  load    fA[9]         
+  $693B  loadc   5             
+  $693C  ge.u                  
+  $693D  skipnz                
+  $6940  load    fA[A]         
+  $6941  ret                   
+
+draw_unit_page:   ; $6942 (native trampoline; body +5)
+  $6947  push   #i8            
+  $6949  loadc   8             
+  $694A  hostcall                ; -> anim_step
+  $694E  loadc   0             
+  $694F  push   #i8            
+  $6951  loadc   13            
+  $6952  loadc   5             
+  $6953  push   #i8            
+  $6955  loadc   3             
+  $6956  loadc   5             
+  $6957  hostcall                ; -> syscall_bridge
+  $695B  loadc   6             
+  $695C  store   fA[6]         
+  $695D  ldA.w  L              
+  $6960  brz                     ; -> $68F0
+  $6962  loadc   9             
+  $6963  ldA.w  L              
+  $6966  loadc   14            
+  $6967  mul16                 
+  $6968  ldC    #i16           
+  $696B  add                   
+  $696C  store   fA[B]         
+  $696D  push    f[6]          
+  $696E  push   #i8            
+  $6970  hostcall                ; -> set_word_51F2
+  $6974  ldA.w  L              
+  $6977  inc                   
+  $6978  pushA                 
+  $6979  ldA.w  L              
+  $697C  inc                   
+  $697D  pushA                 
+  $697E  push   #i16             ; = page_d_d
+  $6981  hostcall                ; -> format_print
+  $6985  loadc   2             
+  $6986  swapAC                
+  $6987  load    fA[6]         
+  $6988  add                   
+  $6989  store   fA[6]         
+  $698A  loadc   1             
+  $698B  jmp                   
+  $698E  loadc   0             
+  $698F  store   fA[8]         
+  $6990  ldA    #i16           
+  $6993  store   fA[B]         
+  $6994  jmp                   
+  $6997  load    fA[B]         
+  $6998  loadc   2             
+  $6999  store   fA[B]         
+  $699A  addA   #i8            
+  $699C  ldA.mem               
+  $699D  store   fA[A]         
+  $699E  brz                     ; -> $6991
+  $69A0  loadc   9             
+  $69A1  load    fA[A]         
+  $69A2  ldA.b[p]              
+  $69A3  loadc   15            
+  $69A4  lt.u                  
+  $69A5  brz                     ; -> $6976
+  $69A7  loadc   9             
+  $69A8  load    fA[A]         
+  $69A9  ldA.b[p]              
+  $69AA  ldC    #i8            
+  $69AC  ne                    
+  $69AD  brz                     ; -> $697E
+  $69AF  loadc   9             
+  $69B0  load    fA[A]         
+  $69B1  ldA.b[p]              
+  $69B2  ldC    #i8            
+  $69B4  eq                    
+  $69B5  brz                     ; -> $6973
+  $69B7  loadc   9             
+  $69B8  loadc   6             
+  $69B9  jmp                   
+  $69BC  load    fA[A]         
+  $69BD  ldA.b[p]              
+  $69BE  addA   #i8            
+  $69C0  store   fA[9]         
+  $69C1  push    f[9]          
+  $69C2  push    f[6]          
+  $69C3  push   #i8            
+  $69C5  hostcall                ; -> draw_scaled
+  $69C9  push    f[6]          
+  $69CA  push   #i8            
+  $69CC  jmp                   
+  $69CF  push    f[6]          
+  $69D0  push   #i8            
+  $69D2  hostcall                ; -> set_word_51F2
+  $69D6  push    f[A]          
+  $69D7  hostcall                ; -> unit_field_get
+  $69DB  pushA                 
+  $69DC  push   #i16             ; = 7s
+  $69DF  hostcall                ; -> format_print
+  $69E3  loadc   2             
+  $69E4  swapAC                
+  $69E5  load    fA[6]         
+  $69E6  add                   
+  $69E7  store   fA[6]         
+  $69E8  load    fA[8]         
+  $69E9  inc                   
+  $69EA  store   fA[8]         
+  $69EB  load    fA[8]         
+  $69EC  loadc   8             
+  $69ED  ge.u                  
+  $69EE  skipnz                
+  $69F1  ret                   
+
+select_deploy_unit:   ; $69F2 (native trampoline; body +5)
+  $69F7  ldA.w  L              
+  $69FA  brz                     ; -> $6A14
+  $69FC  loadc   10            
+  $69FD  ldA.w  L              
+  $6A00  ldC.w  L              
+  $6A03  eq                    
+  $6A04  brz                     ; -> $6A1A
+  $6A06  loadc   10            
+  $6A07  ldA.w  L              
+  $6A0A  loadc   7             
+  $6A0B  mul16                 
+  $6A0C  pushA                 
+  $6A0D  load    fA[C]         
+  $6A0E  popC                  
+  $6A0F  sub                   
+  $6A10  inc                   
+  $6A11  jmp                   
+  $6A14  loadc   8             
+  $6A15  jmp                   
+  $6A18  load    fA[C]         
+  $6A19  store   fA[A]         
+  $6A1A  push    f[A]          
+  $6A1B  loadc   2             
+  $6A1C  loadc   0             
+  $6A1D  loadc   6             
+  $6A1E  push   #i8            
+  $6A20  hostcall                ; -> menu_select
+  $6A24  store   fA[B]         
+  $6A25  ldC    #i8            
+  $6A27  eq                    
+  $6A28  brz                     ; -> $6A57
+  $6A2A  loadc   10            
+  $6A2B  loadc   0             
+  $6A2C  ret                   
+  $6A2D  load    fA[B]         
+  $6A2E  skipnz                
+  $6A31  ldA.w  L              
+  $6A34  brz                     ; -> $6A89
+  $6A36  loadc   10            
+  $6A37  ldA.w  L              
+  $6A3A  inc                   
+  $6A3B  ldC.w  L              
+  $6A3E  le.u                  
+  $6A3F  brz                     ; -> $6A87
+  $6A41  loadc   10            
+  $6A42  loadc   0             
+  $6A43  jmp                   
+  $6A46  ldA.w  L              
+  $6A49  inc                   
+  $6A4A  stA.w  L              
+  $6A4D  call.n                  ; -> draw_unit_page
+  $6A50  jmp                   
+  $6A53  ldA.w  L              
+  $6A56  brz                     ; -> $6ABC
+  $6A58  loadc   10            
+  $6A59  ldA.w  L              
+  $6A5C  loadc   7             
+  $6A5D  mul16                 
+  $6A5E  load    fC[B]         
+  $6A5F  add                   
+  $6A60  dec                   
+  $6A61  jmp                   
+  $6A64  load    fA[B]         
+  $6A65  store   fA[B]         
+  $6A66  load    fA[B]         
+  $6A67  shl                   
+  $6A68  ldC    #i16           
+  $6A6B  add                   
+  $6A6C  ldA.mem               
+  $6A6D  ret                   
+
+deploy_units_menu:   ; $6A6E (native trampoline; body +5)
+  $6A73  call.n                  ; -> count_deploy_units
+  $6A76  store   fA[B]         
+  $6A77  brz                     ; -> $6A17
+  $6A79  loadc   10            
+  $6A7A  push    f[B]          
+  $6A7B  hostcall                ; -> unit_field_get
+  $6A7F  pushA                 
+  $6A80  push   #i16           
+  $6A83  hostcall                ; -> show_prompt_str
+  $6A87  loadc   4             
+  $6A88  ldA.w  L              
+  $6A8B  loadc   9             
+  $6A8C  pushA                 
+  $6A8D  push    f[B]          
+  $6A8E  hostcall                ; -> name_output
+  $6A92  loadc   4             
+  $6A93  push    f[B]          
+  $6A94  push   #i16           
+  $6A97  hostcall                ; -> name_output
+  $6A9B  jmp                   
+  $6A9E  push.w L              
+  $6AA1  hostcall                ; -> build_unit_list
+  $6AA5  store   fA[2]         
+  $6AA6  brz                     ; -> $6AA5
+  $6AA8  loadc   10            
+  $6AA9  loadc   0             
+  $6AAA  loadc   0             
+  $6AAB  loadc   0             
+  $6AAC  hostcall                ; -> show_two_lords
+  $6AB0  call.n                  ; -> start_battle_screen
+  $6AB3  loadc   0             
+  $6AB4  stA.w  L              
+  $6AB7  load    fA[2]         
+  $6AB8  loadc   8             
+  $6AB9  le.u                  
+  $6ABA  brz                     ; -> $6A80
+  $6ABC  loadc   10            
+  $6ABD  load    fA[2]         
+  $6ABE  dec                   
+  $6ABF  loadc   7             
+  $6AC0  udivmod               
+  $6AC1  jmp                   
+  $6AC4  loadc   0             
+  $6AC5  stA.w  L              
+  $6AC8  call.n                  ; -> draw_unit_page
+  $6ACB  jmp                   
+  $6ACE  ldA.w  L              
+  $6AD1  loadc   6             
+  $6AD2  ldA.mem               
+  $6AD3  skipnz                
+  $6AD6  push   #i16             ; = choose_a_5th_unit
+  $6AD9  hostcall                ; -> show_prompt
+  $6ADD  push    f[2]          
+  $6ADE  hostcall                ; -> select_deploy_unit
+  $6AE2  store   fA[B]         
+  $6AE3  brz                     ; -> $6AB3
+  $6AE5  loadc   10            
+  $6AE6  loadc   4             
+  $6AE7  ldA.w  L              
+  $6AEA  loadc   9             
+  $6AEB  pushA                 
+  $6AEC  push    f[B]          
+  $6AED  hostcall                ; -> name_output
+  $6AF1  loadc   4             
+  $6AF2  push    f[B]          
+  $6AF3  push   #i16           
+  $6AF6  hostcall                ; -> name_output
+  $6AFA  call.n                  ; -> battle_anim_seq
+  $6AFD  ret                   
+
+auto_deploy_units:   ; $6AFE (native trampoline; body +5)
+  $6B03  call.n                  ; -> count_deploy_units
+  $6B06  store   fA[A]         
+  $6B07  skipnz                
+  $6B0A  ldA.w  L              
+  $6B0D  loadc   9             
+  $6B0E  store   fA[B]         
+  $6B0F  load    fA[B]         
+  $6B10  inc                   
+  $6B11  ldA.mem               
+  $6B12  pushA                 
+  $6B13  ldA.w  L              
+  $6B16  loadc   6             
+  $6B17  ldA.mem               
+  $6B18  popC                  
+  $6B19  add                   
+  $6B1A  store   fA[8]         
+  $6B1B  load    fA[8]         
+  $6B1C  loadc   10            
+  $6B1D  mul16                 
+  $6B1E  pushA                 
+  $6B1F  ldA.w  L              
+  $6B22  loadc   6             
+  $6B23  ldA.mem               
+  $6B24  popC                  
+  $6B25  le.u                  
+  $6B26  brz                     ; -> $6B56
+  $6B28  loadc   11            
+  $6B29  loadc   0             
+  $6B2A  store   fA[A]         
+  $6B2B  jmp                   
+  $6B2E  loadc   0             
+  $6B2F  store   fA[8]         
+  $6B30  push.w L              
+  $6B33  hostcall                ; -> build_unit_list
+  $6B37  store   fA[7]         
+  $6B38  loadc   0             
+  $6B39  store   fA[6]         
+  $6B3A  ldA    #i16           
+  $6B3D  store   fA[9]         
+  $6B3E  jmp                   
+  $6B41  load    fA[9]         
+  $6B42  ldA.mem               
+  $6B43  store   fA[B]         
+  $6B44  load    fA[B]         
+  $6B45  inc                   
+  $6B46  ldA.mem               
+  $6B47  load    fC[8]         
+  $6B48  le.u                  
+  $6B49  brz                     ; -> $6B9D
+  $6B4B  loadc   11            
+  $6B4C  load    fA[B]         
+  $6B4D  store   fA[A]         
+  $6B4E  load    fA[B]         
+  $6B4F  inc                   
+  $6B50  ldA.mem               
+  $6B51  store   fA[8]         
+  $6B52  load    fA[6]         
+  $6B53  inc                   
+  $6B54  store   fA[6]         
+  $6B55  dec                   
+  $6B56  load    fA[9]         
+  $6B57  loadc   2             
+  $6B58  store   fA[9]         
+  $6B59  addA   #i8            
+  $6B5B  load    fA[6]         
+  $6B5C  load    fC[7]         
+  $6B5D  ge.u                  
+  $6B5E  skipnz                
+  $6B61  load    fA[A]         
+  $6B62  brz                     ; -> $6BDD
+  $6B64  loadc   11            
+  $6B65  loadc   4             
+  $6B66  ldA.w  L              
+  $6B69  loadc   9             
+  $6B6A  pushA                 
+  $6B6B  push    f[A]          
+  $6B6C  hostcall                ; -> name_output
+  $6B70  loadc   4             
+  $6B71  push    f[A]          
+  $6B72  push   #i16           
+  $6B75  hostcall                ; -> name_output
+  $6B79  ret                   
+
+deploy_units:   ; $6B7A (native trampoline; body +5)
+  $6B7F  ldA.w  L              
+  $6B82  brz                     ; -> $6B0F
+  $6B84  loadc   11            
+  $6B85  call.n                  ; -> deploy_units_menu
+  $6B88  jmp                   
+  $6B8B  call.n                  ; -> auto_deploy_units
+  $6B8E  call.n                  ; -> validate_units
+  $6B91  loadc   2             
+  $6B92  stA.b  L              
+  $6B95  ret                   
+
+find_attacking_lord:   ; $6B96 (native trampoline; body +5)
+  $6B9B  push   #i16           
+  $6B9E  push    f[C]          
+  $6B9F  hostcall                ; -> lord_name_out_b
+  $6BA3  loadc   0             
+  $6BA4  store   fA[A]         
+  $6BA5  load    fA[A]         
+  $6BA6  ldC    #i16           
+  $6BA9  add                   
+  $6BAA  ldA.b[p]              
+  $6BAB  stA.b  L              
+  $6BAE  ldC    #i16           
+  $6BB1  eq                    
+  $6BB2  skipnz                
+  $6BB5  ldA.b  L              
+  $6BB8  pushA                 
+  $6BB9  hostcall                ; -> rec_ptr_lord
+  $6BBD  store   fA[B]         
+  $6BBE  push    f[B]          
+  $6BBF  ldA.w  L              
+  $6BC2  ldA.mem               
+  $6BC3  pushA                 
+  $6BC4  hostcall                ; -> check_castle_msg
+  $6BC8  skipnz                
+  $6BCB  push    f[B]          
+  $6BCC  hostcall                ; -> rec_field_is_ff
+  $6BD0  brz                     ; -> $6BA7
+  $6BD2  loadc   11            
+  $6BD3  loadc   1             
+  $6BD4  ret                   
+  $6BD5  load    fA[A]         
+  $6BD6  inc                   
+  $6BD7  store   fA[A]         
+  $6BD8  load    fA[A]         
+  $6BD9  loadc   8             
+  $6BDA  ge.u                  
+  $6BDB  skipnz                
+  $6BDE  push    f[C]          
+  $6BDF  hostcall                ; -> rec_valid_chk
+  $6BE3  skipnz                
+  $6BE6  load    fA[C]         
+  $6BE7  loadc   14            
+  $6BE8  ldA.b[p]              
+  $6BE9  pushA                 
+  $6BEA  hostcall                ; -> castle_field
+  $6BEE  loadc   5             
+  $6BEF  ldA.b[p]              
+  $6BF0  pushA                 
+  $6BF1  hostcall                ; -> rec_ptr_lord
+  $6BF5  store   fA[B]         
+  $6BF6  loadc   1             
+  $6BF7  ret                   
+  $6BF8  loadc   0             
+  $6BF9  ret                   
+
+retreat_prompt:   ; $6BFA (native trampoline; body +5)
+  $6BFF  push    f[C]          
+  $6C00  hostcall                ; -> rec_idx_lord
+  $6C04  stA.b  L              
+  $6C07  ldA    g16'           
+  $6C0A  pushA                 
+  $6C0B  push.w L              
+  $6C0E  hostcall                ; -> lord_name_out_b
+  $6C12  loadc   0             
+  $6C13  stA    g8             
+  $6C15  ldA    g16'           
+  $6C18  pushA                 
+  $6C19  ldA    g8             
+  $6C1B  popC                  
+  $6C1C  add                   
+  $6C1D  ldA.b[p]              
+  $6C1E  stA.b  L              
+  $6C21  ldC    #i16           
+  $6C24  ne                    
+  $6C25  skipnz                
+  $6C28  loadc   0             
+  $6C29  ret                   
+  $6C2A  ldA.b  L              
+  $6C2D  pushA                 
+  $6C2E  ldA.b  L              
+  $6C31  popC                  
+  $6C32  eq                    
+  $6C33  brz                     ; -> $6C6D
+  $6C35  loadc   12            
+  $6C36  loadc   1             
+  $6C37  ret                   
+  $6C38  ldA    g8             
+  $6C3A  inc                   
+  $6C3B  jmp                   
+
+retreat_move_loop:   ; $6C3E (native trampoline; body +5)
+  $6C43  ldA.w  L              
+  $6C46  skipnz                
+  $6C49  push   #i16             ; = retreat_to_which_province_n_
+  $6C4C  hostcall                ; -> show_prompt
+  $6C50  loadc   2             
+  $6C51  loadc   0             
+  $6C52  loadc   6             
+  $6C53  push   #i8            
+  $6C55  loadc   2             
+  $6C56  hostcall                ; -> menu_select
+  $6C5A  stA    g8             
+  $6C5C  ldC    #i8            
+  $6C5E  eq                    
+  $6C5F  skipnz                
+  $6C62  ldA    g8             
+  $6C64  skipnz                
+  $6C67  ldA.w  L              
+  $6C6A  loadc   14            
+  $6C6B  ldA.b[p]              
+  $6C6C  pushA                 
+  $6C6D  hostcall                ; -> castle_field
+  $6C71  loadc   5             
+  $6C72  ldA.b[p]              
+  $6C73  pushA                 
+  $6C74  hostcall                ; -> rec_ptr_lord
+  $6C78  store   fA[B]         
+  $6C79  load    fA[B]         
+  $6C7A  ldC.w  L              
+  $6C7D  eq                    
+  $6C7E  brz                     ; -> $6C1C
+  $6C80  loadc   12            
+  $6C81  push   #i16           
+  $6C84  hostcall                ; -> show_prompt
+  $6C88  jmp                   
+  $6C8B  push   #i16             ; = most_abandon_men_and_goods_n
+  $6C8E  hostcall                ; -> confirm_dialog
+  $6C92  brz                     ; -> $6CD7
+  $6C94  loadc   12            
+  $6C95  load    fA[B]         
+  $6C96  stA.w  L              
+  $6C99  jmp                   
+  $6C9C  push    f[B]          
+  $6C9D  hostcall                ; -> retreat_prompt
+  $6CA1  brz                     ; -> $6C2E
+  $6CA3  loadc   12            
+  $6CA4  jmp                   
+  $6CA7  ldA    g8             
+  $6CA9  inc                   
+  $6CAA  stA    g8             
+  $6CAC  ldA    g8             
+  $6CAE  loadc   8             
+  $6CAF  ge.u                  
+  $6CB0  skipnz                
+  $6CB3  ldA.w  L              
+  $6CB6  skipnz                
+  $6CB9  push.w L              
+  $6CBC  hostcall                ; -> select_lord
+  $6CC0  store   fA[B]         
+  $6CC1  brz                     ; -> $6D06
+  $6CC3  loadc   12            
+  $6CC4  push    f[B]          
+  $6CC5  hostcall                ; -> rec_idx_lord
+  $6CC9  stA.b  L              
+  $6CCC  loadc   0             
+  $6CCD  stA    g8             
+  $6CCF  ldA.b  L              
+  $6CD2  pushA                 
+  $6CD3  ldA    g8             
+  $6CD5  ldC    #i16           
+  $6CD8  add                   
+  $6CD9  ldA.b[p]              
+  $6CDA  popC                  
+  $6CDB  eq                    
+  $6CDC  brz                     ; -> $6C85
+  $6CDE  loadc   12            
+  $6CDF  push    f[B]          
+  $6CE0  push.w L              
+  $6CE3  hostcall                ; -> msg_dispatch
+  $6CE7  skipnz                
+  $6CEA  load    fA[B]         
+  $6CEB  stA.w  L              
+  $6CEE  jmp                   
+  $6CF1  ret                   
+
+finalize_retreat:   ; $6CF2 (native trampoline; body +5)
+  $6CF7  loadc   0             
+  $6CF8  store   fA[A]         
+  $6CF9  loadc   0             
+  $6CFA  store   fA[1]         
+  $6CFB  load    fA[1]         
+  $6CFC  ldC    #i16           
+  $6CFF  add                   
+  $6D00  ldA.b[p]              
+  $6D01  ldC    #i16           
+  $6D04  eq                    
+  $6D05  skipnz                
+  $6D08  load    fA[1]         
+  $6D09  ldC    #i16           
+  $6D0C  add                   
+  $6D0D  ldA.b[p]              
+  $6D0E  pushA                 
+  $6D0F  hostcall                ; -> rec_ptr_lord
+  $6D13  store   fA[B]         
+  $6D14  push    f[B]          
+  $6D15  push.w L              
+  $6D18  hostcall                ; -> msg_dispatch
+  $6D1C  skipnz                
+  $6D1F  load    fA[A]         
+  $6D20  brz                     ; -> $6D5B
+  $6D22  loadc   13            
+  $6D23  push    f[A]          
+  $6D24  push.w L              
+  $6D27  hostcall                ; -> check_castle_msg
+  $6D2B  skipnz                
+  $6D2E  push    f[B]          
+  $6D2F  push.w L              
+  $6D32  hostcall                ; -> check_castle_msg
+  $6D36  brz                     ; -> $6D97
+  $6D38  loadc   13            
+  $6D39  load    fA[B]         
+  $6D3A  store   fA[A]         
+  $6D3B  load    fA[1]         
+  $6D3C  inc                   
+  $6D3D  store   fA[1]         
+  $6D3E  load    fA[1]         
+  $6D3F  loadc   8             
+  $6D40  ge.u                  
+  $6D41  skipnz                
+  $6D44  load    fA[A]         
+  $6D45  skipnz                
+  $6D48  ldA.w  L              
+  $6D4B  loadc   14            
+  $6D4C  ldA.b[p]              
+  $6D4D  pushA                 
+  $6D4E  hostcall                ; -> castle_field
+  $6D52  loadc   5             
+  $6D53  ldA.b[p]              
+  $6D54  pushA                 
+  $6D55  hostcall                ; -> rec_ptr_lord
+  $6D59  store   fA[A]         
+  $6D5A  load    fA[A]         
+  $6D5B  stA.w  L              
+  $6D5E  ret                   
+  $6D5F  push    f[B]          
+  $6D60  push.w L              
+  $6D63  hostcall                ; -> check_castle_msg
+  $6D67  brz                     ; -> $6DA4
+  $6D69  loadc   13            
+  $6D6A  load    fA[B]         
+  $6D6B  loadc   6             
+  $6D6C  ldA.mem               
+  $6D6D  pushA                 
+  $6D6E  load    fA[A]         
+  $6D6F  loadc   6             
+  $6D70  ldA.mem               
+  $6D71  popC                  
+  $6D72  ge.u                  
+  $6D73  skipnz                
+  $6D76  load    fA[A]         
+  $6D77  jmp                   
+
+handle_retreat:   ; $6D7A (native trampoline; body +5)
+  $6D7F  ldA.w  L              
+  $6D82  brz                     ; -> $6D0F
+  $6D84  loadc   13            
+  $6D85  call.n                  ; -> retreat_move_loop
+  $6D88  jmp                   
+  $6D8B  call.n                  ; -> finalize_retreat
+  $6D8E  loadc   1             
+  $6D8F  stA.b  L              
+  $6D92  loadc   1             
+  $6D93  stA.b  L              
+  $6D96  loadc   3             
+  $6D97  stA.b  L              
+  $6D9A  ret                   
+
+set_outcome_flags:   ; $6D9B (native trampoline; body +5)
+  $6DA0  loadc   1             
+  $6DA1  stA.b  L              
+  $6DA4  loadc   2             
+  $6DA5  stA.b  L              
+  $6DA8  loadc   3             
+  $6DA9  stA.b  L              
+  $6DAC  ret                   
+
+draw_battle_intro:   ; $6DAD (native trampoline; body +5)
+  $6DB2  ldA.w  L              
+  $6DB5  loadc   2             
+  $6DB6  ldA.mem               
+  $6DB7  skipnz                
+  $6DBA  ldA.w  L              
+  $6DBD  loadc   14            
+  $6DBE  ldA.b[p]              
+  $6DBF  pushA                 
+  $6DC0  hostcall                ; -> castle_field
+  $6DC4  jmp                   
+  $6DC7  ldA.w  L              
+  $6DCA  loadc   2             
+  $6DCB  ldA.mem               
+  $6DCC  store   fA[B]         
+  $6DCD  ldA.w  L              
+  $6DD0  loadc   2             
+  $6DD1  ldA.mem               
+  $6DD2  skipnz                
+  $6DD5  ldA.w  L              
+  $6DD8  loadc   14            
+  $6DD9  ldA.b[p]              
+  $6DDA  pushA                 
+  $6DDB  hostcall                ; -> castle_field
+  $6DDF  jmp                   
+  $6DE2  ldA.w  L              
+  $6DE5  loadc   2             
+  $6DE6  ldA.mem               
+  $6DE7  store   fA[A]         
+  $6DE8  push   #i8            
+  $6DEA  loadc   13            
+  $6DEB  loadc   6             
+  $6DEC  loadc   2             
+  $6DED  hostcall                ; -> draw_two
+  $6DF1  push.w L              
+  $6DF4  hostcall                ; -> draw_province_info
+  $6DF8  push   #i16           
+  $6DFB  hostcall                ; -> print_string
+  $6DFF  loadc   0             
+  $6E00  push    f[A]          
+  $6E01  loadc   9             
+  $6E02  loadc   2             
+  $6E03  hostcall                ; -> draw_unit_status
+  $6E07  loadc   1             
+  $6E08  push    f[B]          
+  $6E09  loadc   9             
+  $6E0A  loadc   10            
+  $6E0B  hostcall                ; -> draw_unit_status
+  $6E0F  loadc   2             
+  $6E10  loadc   15            
+  $6E11  loadc   7             
+  $6E12  hostcall                ; -> draw_cursor_sprite
+  $6E16  loadc   1             
+  $6E17  push   #i8            
+  $6E19  loadc   7             
+  $6E1A  hostcall                ; -> draw_cursor_sprite
+  $6E1E  loadc   7             
+  $6E1F  push   #i8            
+  $6E21  loadc   7             
+  $6E22  hostcall                ; -> draw_cursor_sprite
+  $6E26  ldA.w  L              
+  $6E29  loadc   6             
+  $6E2A  ldA.mem               
+  $6E2B  pushA                 
+  $6E2C  ldA.w  L              
+  $6E2F  loadc   6             
+  $6E30  ldA.mem               
+  $6E31  pushA                 
+  $6E32  ldA.w  L              
+  $6E35  loadc   9             
+  $6E36  ldA.b[p]              
+  $6E37  ldC    #i16           
+  $6E3A  ne                    
+  $6E3B  brz                     ; -> $6E81
+  $6E3D  loadc   14            
+  $6E3E  ldA    #i16           
+  $6E41  jmp                   
+  $6E44  ldA    #i16           
+  $6E47  pushA                 
+  $6E48  push   #i16           
+  $6E4B  hostcall                ; -> format_print
+  $6E4F  ldA.w  L              
+  $6E52  loadc   4             
+  $6E53  ldA.mem               
+  $6E54  pushA                 
+  $6E55  ldA.w  L              
+  $6E58  loadc   4             
+  $6E59  ldA.mem               
+  $6E5A  pushA                 
+  $6E5B  push   #i16           
+  $6E5E  hostcall                ; -> format_print
+  $6E62  ldA.w  L              
+  $6E65  loadc   8             
+  $6E66  ldA.b[p]              
+  $6E67  pushA                 
+  $6E68  ldA.w  L              
+  $6E6B  loadc   8             
+  $6E6C  ldA.b[p]              
+  $6E6D  pushA                 
+  $6E6E  push   #i16           
+  $6E71  hostcall                ; -> format_print
+  $6E75  ret                   
+
+battle_decision_menu:   ; $6E76 (native trampoline; body +5)
+  $6E7B  loadc   1             
+  $6E7C  push   #i8            
+  $6E7E  hostcall                ; -> show_msg_465c
+  $6E82  call.n                  ; -> classify_c007
+  $6E85  loadc   6             
+  $6E86  stA.b  L              
+  $6E89  ldA.w  L              
+  $6E8C  loadc   2             
+  $6E8D  ldA.mem               
+  $6E8E  skipnz                
+  $6E91  ldA.w  L              
+  $6E94  loadc   14            
+  $6E95  ldA.b[p]              
+  $6E96  pushA                 
+  $6E97  hostcall                ; -> castle_field
+  $6E9B  jmp                   
+  $6E9E  ldA.w  L              
+  $6EA1  loadc   2             
+  $6EA2  ldA.mem               
+  $6EA3  store   fA[B]         
+  $6EA4  ldA.w  L              
+  $6EA7  loadc   2             
+  $6EA8  ldA.mem               
+  $6EA9  skipnz                
+  $6EAC  ldA.w  L              
+  $6EAF  loadc   14            
+  $6EB0  ldA.b[p]              
+  $6EB1  pushA                 
+  $6EB2  hostcall                ; -> castle_field
+  $6EB6  jmp                   
+  $6EB9  ldA.w  L              
+  $6EBC  loadc   2             
+  $6EBD  ldA.mem               
+  $6EBE  store   fA[A]         
+  $6EBF  push    f[A]          
+  $6EC0  hostcall                ; -> c0b1_name_out
+  $6EC4  pushA                 
+  $6EC5  ldA    g16'           
+  $6EC8  pushA                 
+  $6EC9  hostcall                ; -> shift_bytes
+  $6ECD  push.w L              
+  $6ED0  push.w L              
+  $6ED3  loadc   1             
+  $6ED4  hostcall                ; -> show_two_lords
+  $6ED8  call.n                  ; -> draw_battle_intro
+  $6EDB  loadc   1             
+  $6EDC  store   fA[9]         
+  $6EDD  ldA    g16'           
+  $6EE0  pushA                 
+  $6EE1  push    f[B]          
+  $6EE2  hostcall                ; -> build_unit_label
+  $6EE6  pushA                 
+  $6EE7  push   #i16           
+  $6EEA  hostcall                ; -> show_prompt_str
+  $6EEE  jmp                   
+  $6EF1  loadc   0             
+  $6EF2  stA.w  L              
+  $6EF5  push   #i16             ; = what_shall_we_do_n_fight_ret
+  $6EF8  hostcall                ; -> show_prompt
+  $6EFC  loadc   3             
+  $6EFD  loadc   0             
+  $6EFE  loadc   9             
+  $6EFF  push   #i8            
+  $6F01  loadc   2             
+  $6F02  hostcall                ; -> menu_select
+  $6F06  switch2               
+  $6F09  load    fA[0]         
+  $6F0A  load    fA[0]         
+  $6F0B  load    fC[7]         
+  $6F0C  loadc   15            
+  $6F0D  load    fA[1]         
+  $6F0E  load    fA[0]         
+  $6F0F  loadc   12            
+  $6F10  loadc   15            
+  $6F11  load    fA[2]         
+  $6F12  load    fA[0]         
+  $6F13  loadc   9             
+  $6F14  loadc   15            
+  $6F15  call.n                  ; -> $606F
+  $6F18  hostcall                ; -> unit_slot_active
+  $6F1C  brz                     ; -> $6F45
+  $6F1E  loadc   15            
+  $6F1F  loadc   0             
+  $6F20  hostcall                ; -> side_has_units
+  $6F24  skipnz                
+  $6F27  push   #i16           
+  $6F2A  hostcall                ; -> show_prompt
+  $6F2E  jmp                   
+  $6F31  push   #i16             ; = fight
+  $6F34  push.w L                ; = ssok_to_s_n_yea_nay
+  $6F37  hostcall                ; -> show_prompt_str
+  $6F3B  loadc   2             
+  $6F3C  loadc   0             
+  $6F3D  loadc   5             
+  $6F3E  push   #i8            
+  $6F40  loadc   2             
+  $6F41  hostcall                ; -> menu_select
+  $6F45  skipnz                
+  $6F48  loadc   0             
+  $6F49  jmp                   
+  $6F4C  ldA.w  L              
+  $6F4F  ldA.mem               
+  $6F50  pushA                 
+  $6F51  hostcall                ; -> find_attacking_lord
+  $6F55  skipnz                
+  $6F58  push   #i16           
+  $6F5B  jmp                   
+  $6F5E  push   #i16             ; = retreat
+  $6F61  push.w L                ; = ssok_to_s_n_yea_nay
+  $6F64  hostcall                ; -> show_prompt_str
+  $6F68  loadc   2             
+  $6F69  loadc   0             
+  $6F6A  loadc   5             
+  $6F6B  push   #i8            
+  $6F6D  loadc   2             
+  $6F6E  hostcall                ; -> menu_select
+  $6F72  skipnz                
+  $6F75  loadc   1             
+  $6F76  jmp                   
+  $6F79  loadc   0             
+  $6F7A  hostcall                ; -> unit_slot_active
+  $6F7E  brz                     ; -> $6F0F
+  $6F80  loadc   15            
+  $6F81  loadc   0             
+  $6F82  hostcall                ; -> side_has_units
+  $6F86  brz                     ; -> $6F17
+  $6F88  loadc   15            
+  $6F89  push   #i16           
+  $6F8C  jmp                   
+  $6F8F  push   #i16             ; = surrender
+  $6F92  push.w L                ; = ssok_to_s_n_yea_nay
+  $6F95  hostcall                ; -> show_prompt_str
+  $6F99  loadc   2             
+  $6F9A  loadc   0             
+  $6F9B  loadc   5             
+  $6F9C  push   #i8            
+  $6F9E  loadc   2             
+  $6F9F  hostcall                ; -> menu_select
+  $6FA3  skipnz                
+  $6FA6  loadc   2             
+  $6FA7  stA.b  L              
+  $6FAA  loadc   0             
+  $6FAB  store   fA[9]         
+  $6FAC  load    fA[9]         
+  $6FAD  skipnz                
+  $6FB0  loadc   0             
+  $6FB1  loadc   0             
+  $6FB2  loadc   0             
+  $6FB3  hostcall                ; -> show_two_lords
+  $6FB7  ret                   
+
+calc_battle_odds:   ; $6FB8 (native trampoline; body +5)
+  $6FBD  ldA.w  L              
+  $6FC0  ldA.mem               
+  $6FC1  pushA                 
+  $6FC2  hostcall                ; -> find_attacking_lord
+  $6FC6  skipnz                
+  $6FC9  loadc   0             
+  $6FCA  hostcall                ; -> unit_slot_active
+  $6FCE  brz                     ; -> $6FA9
+  $6FD0  loadc   15            
+  $6FD1  loadc   0             
+  $6FD2  hostcall                ; -> side_has_units
+  $6FD6  skipnz                
+  $6FD9  loadc   2             
+  $6FDA  jmp                   
+  $6FDD  loadc   0             
+  $6FDE  store   fA[B]         
+  $6FDF  ldA.w  L              
+  $6FE2  loadc   6             
+  $6FE3  ldA.mem               
+  $6FE4  store   fA[9]         
+  $6FE5  ldA.w  L              
+  $6FE8  loadc   6             
+  $6FE9  ldA.mem               
+  $6FEA  store   fA[8]         
+  $6FEB  ldA.w  L              
+  $6FEE  loadc   4             
+  $6FEF  ldA.mem               
+  $6FF0  store   fA[A]         
+  $6FF1  load    fA[9]         
+  $6FF2  ldC    #i8            
+  $6FF4  udivmod               
+  $6FF5  store   fA[7]         
+  $6FF6  loadc   0             
+  $6FF7  hostcall                ; -> side_has_units
+  $6FFB  skipnz                
+  $6FFE  ldA    #i8            
+  $7000  store   fA[B]         
+  $7001  load    fA[A]         
+  $7002  brz                     ; -> $7013
+  $7004  loadc   0             
+  $7005  load    fA[7]         
+  $7006  brz                     ; -> $701C
+  $7008  loadc   0             
+  $7009  load    fA[A]         
+  $700A  load    fC[7]         
+  $700B  ge.u                  
+  $700C  brz                     ; -> $7022
+  $700E  loadc   0             
+  $700F  ldA    #i8            
+  $7011  jmp                   
+  $7014  load    fA[7]         
+  $7015  brz                     ; -> $7035
+  $7017  loadc   0             
+  $7018  load    fA[A]         
+  $7019  load    fC[7]         
+  $701A  lt.u                  
+  $701B  skipnz                
+  $701E  load    fA[7]         
+  $701F  skipnz                
+  $7022  load    fA[A]         
+  $7023  brz                     ; -> $707D
+  $7025  loadc   0             
+  $7026  load    fA[8]         
+  $7027  loadc   5             
+  $7028  udivmod               
+  $7029  pushA                 
+  $702A  load    fA[9]         
+  $702B  popC                  
+  $702C  gt.u                  
+  $702D  brz                     ; -> $706F
+  $702F  loadc   0             
+  $7030  loadc   1             
+  $7031  push.w L              
+  $7034  hostcall                ; -> calc_c_loop
+  $7038  skipnz                
+  $703B  ldA    #i8            
+  $703D  jmp                   
+  $7040  load    fA[8]         
+  $7041  loadc   5             
+  $7042  udivmod               
+  $7043  pushA                 
+  $7044  load    fA[9]         
+  $7045  popC                  
+  $7046  gt.u                  
+  $7047  brz                     ; -> $70A1
+  $7049  loadc   0             
+  $704A  loadc   1             
+  $704B  push.w L              
+  $704E  hostcall                ; -> calc_c_loop
+  $7052  brz                     ; -> $70AC
+  $7054  loadc   0             
+  $7055  ldA    #i8            
+  $7057  store   fA[B]         
+  $7058  push    f[B]          
+  $7059  hostcall                ; -> check_flag_ge
+  $705D  brz                     ; -> $70C3
+  $705F  loadc   0             
+  $7060  loadc   1             
+  $7061  jmp                   
+  $7064  loadc   0             
+  $7065  stA.b  L              
+  $7068  ret                   
+
+battle_decision_loop:   ; $7069 (native trampoline; body +5)
+  $706E  ldA    #i16           
+  $7071  stA.b  L              
+  $7074  ldA.w  L              
+  $7077  brz                     ; -> $6FFE
+  $7079  loadc   0             
+  $707A  loadc   2             
+  $707B  hostcall                ; -> cursor_move
+  $707F  call.n                  ; -> battle_decision_menu
+  $7082  jmp                   
+  $7085  call.n                  ; -> calc_battle_odds
+  $7088  ldA.b  L'             
+  $708B  skipnz                
+  $708E  ldA.w  L              
+  $7091  skipnz                
+  $7094  call.n                  ; -> chk_c028_c029
+  $7097  brz                     ; -> $7038
+  $7099  loadc   0             
+  $709A  loadc   2             
+  $709B  hostcall                ; -> cursor_move
+  $709F  ret                   
+
+check_side_present:   ; $70A0 (native trampoline; body +5)
+  $70A5  load    fA[C]         
+  $70A6  loadc   14            
+  $70A7  ldA.b[p]              
+  $70A8  stA.b  L              
+  $70AB  ldA.b  L              
+  $70AE  pushA                 
+  $70AF  hostcall                ; -> lord_slot_refresh
+  $70B3  brz                     ; -> $7075
+  $70B5  loadc   0             
+  $70B6  load    fA[C]         
+  $70B7  loadc   15            
+  $70B8  ldA.b[p]              
+  $70B9  loadc   2             
+  $70BA  and                   
+  $70BB  skipnz                
+  $70BE  loadc   1             
+  $70BF  ret                   
+  $70C0  loadc   0             
+  $70C1  ret                   
+
+prebattle_main:   ; $70C2 (native trampoline; body +5)
+  $70C7  ldA    #i16           
+  $70CA  stA.w  L              
+  $70CD  ldA    #i16           
+  $70D0  stA.w  L              
+  $70D3  loadc   0             
+  $70D4  stA.w  L              
+  $70D7  loadc   0             
+  $70D8  stA.b  L              
+  $70DB  loadc   0             
+  $70DC  stA.b  L              
+  $70DF  ldA.w  L              
+  $70E2  ldA.mem               
+  $70E3  stA.w  L              
+  $70E6  ldA.w  L              
+  $70E9  ldA.mem               
+  $70EA  stA.w  L              
+  $70ED  push.w L              
+  $70F0  hostcall                ; -> check_side_present
+  $70F4  stA.w  L              
+  $70F7  push.w L              
+  $70FA  hostcall                ; -> check_side_present
+  $70FE  stA.w  L              
+  $7101  loadc   4             
+  $7102  ldA.w  L              
+  $7105  loadc   9             
+  $7106  pushA                 
+  $7107  push   #i16           
+  $710A  hostcall                ; -> name_output
+  $710E  push   #i16           
+  $7111  push.w L              
+  $7114  hostcall                ; -> lord_name_out_b
+  $7118  push.w L              
+  $711B  loadc   0             
+  $711C  stA.w[pop]            
+  $711D  ldA.w  L              
+  $7120  loadc   14            
+  $7121  ldA.b[p]              
+  $7122  pushA                 
+  $7123  hostcall                ; -> castle_field
+  $7127  store   fA[B]         
+  $7128  push.w L              
+  $712B  hostcall                ; -> lord_name_out
+  $712F  pushA                 
+  $7130  push.w L              
+  $7133  hostcall                ; -> rec_idx_lord
+  $7137  inc                   
+  $7138  pushA                 
+  $7139  push    f[B]          
+  $713A  hostcall                ; -> c0b1_name_out
+  $713E  pushA                 
+  $713F  push   #i16           
+  $7142  hostcall                ; -> show_prompt_str
+  $7146  push.w L              
+  $7149  hostcall                ; -> lord_name_out
+  $714D  pushA                 
+  $714E  push.w L              
+  $7151  hostcall                ; -> rec_idx_lord
+  $7155  inc                   
+  $7156  pushA                 
+  $7157  push   #i16             ; = invaded_d_s
+  $715A  hostcall                ; -> format_print
+  $715E  ldA.w  L              
+  $7161  skipnz                
+  $7164  ldA.w  L              
+  $7167  skipnz                
+  $716A  call.n                  ; -> chk_c028_c029
+  $716D  skipnz                
+  $7170  push.w L              
+  $7173  hostcall                ; -> draw_province_info
+  $7177  call.n                  ; -> draw_two_wrap
+  $717A  loadc   1             
+  $717B  push   #i16           
+  $717E  loadc   1             
+  $717F  loadc   13            
+  $7180  push   #i8            
+  $7182  loadc   2             
+  $7183  hostcall                ; -> draw_window
+  $7187  push   #i8            
+  $7189  push   #i8            
+  $718B  push   #i8            
+  $718D  push   #i16           
+  $7190  loadc   3             
+  $7191  hostcall                ; -> syscall_bridge
+  $7195  loadc   1             
+  $7196  push   #i8            
+  $7198  push   #i16           
+  $719B  push   #i8            
+  $719D  push   #i8            
+  $719F  loadc   11            
+  $71A0  hostcall                ; -> syscall_bridge
+  $71A4  loadc   1             
+  $71A5  push   #i16           
+  $71A8  loadc   6             
+  $71A9  loadc   8             
+  $71AA  loadc   9             
+  $71AB  loadc   5             
+  $71AC  hostcall                ; -> draw_window
+  $71B0  call.n                  ; -> battle_decision_loop
+  $71B3  ldA.b  L'             
+  $71B6  switch2               
+  $71B9  load    fA[0]         
+  $71BA  load    fA[0]         
+  $71BB  gt.u                  
+  $71BC  loadc   1             
+  $71BD  load    fA[1]         
+  $71BE  load    fA[0]         
+  $71BF  loadc   1             
+  $71C0  loadc   2             
+  $71C1  load    fA[2]         
+  $71C2  load    fA[0]         
+  $71C3  loadc   7             
+  $71C4  loadc   2             
+  $71C5  ldC    g16'           
+  $71C8  loadc   10            
+  $71C9  loadc   11            
+  $71CA  ldA.w  L              
+  $71CD  skipnz                
+  $71D0  ldA.w  L              
+  $71D3  skipnz                
+  $71D6  call.n                  ; -> chk_c028_c029
+  $71D9  skipnz                
+  $71DC  call.n                  ; -> present_forces
+  $71DF  call.n                  ; -> check_commanders
+  $71E2  ret                   
+  $71E3  loadc   0             
+  $71E4  stA.b  L              
+  $71E7  loadc   1             
+  $71E8  store   fA[8]         
+  $71E9  load    fA[8]         
+  $71EA  loadc   13            
+  $71EB  mul16                 
+  $71EC  ldC    #i16           
+  $71EF  add                   
+  $71F0  store   fA[A]         
+  $71F1  load    fA[A]         
+  $71F2  loadc   9             
+  $71F3  store   fA[9]         
+  $71F4  load    fA[9]         
+  $71F5  ldA.b[p]              
+  $71F6  switch2               
+  $71F9  load    fA[8]         
+  $71FA  load    fA[0]         
+  $71FB  load    fA[7]         
+  $71FC  loadc   2             
+  $71FD  load    fC[5]         
+  $71FE  load    fA[0]         
+  $71FF  push    f[9]          
+  $7200  loadc   2             
+  $7201  load    fC[6]         
+  $7202  load    fA[0]         
+  $7203  push    f[D]          
+  $7204  loadc   2             
+  $7205  load    fA[B]         
+  $7206  loadc   2             
+  $7207  loadc   10            
+  $7208  stA.b  L              
+  $720B  ldA.b  L'             
+  $720E  skipnz                
+  $7211  load    fA[8]         
+  $7212  dec                   
+  $7213  store   fA[8]         
+  $7214  load    fA[8]         
+  $7215  loadc   0             
+  $7216  lt.s                  
+  $7217  skipnz                
+  $721A  ldA.b  L'             
+  $721D  skipnz                
+  $7220  ldA.w  L              
+  $7223  skipnz                
+  $7226  call.n                  ; -> classify_c007
+  $7229  loadc   6             
+  $722A  stA.b  L              
+  $722D  call.n                  ; -> msg_music_stop
+  $7230  jmp                   
+  $7233  call.n                  ; -> msg_music_stop
+  $7236  jmp                   
+  $7239  loadc   11            
+  $723A  jmp                   
+  $723D  loadc   12            
+  $723E  jmp                   
+  $7241  call.n                  ; -> handle_retreat
+  $7244  jmp                   
+  $7247  call.n                  ; -> set_outcome_flags
+  $724A  jmp                   
+  $724D  load    fA[0]         
+  $724E  load    fC[0]         
+  $724F  push    f[8]          
+  $7250  load    fC[1]         
+  $7251  push    f[8]          
+  $7252  load    fC[2]         
+  $7253  push    f[8]          
+  $7254  load    fC[3]         
+  $7255  push    f[8]          
+  $7256  load    fC[4]         
+  $7257  push    f[8]          
+  $7258  load    fA[0]         
+  $7259  load    fA[0]         
+  $725A  mul                   
+  $725B  loadc   7             
+  $725C  push    f[9]          
+  $725D  loadc   7             
+  $725E  load    fC[F]         
+  $725F  load    fA[0]         
+  $7260  loadc   3             
+  $7261  loadc   14            
+  $7262  store   fA[C]         
+  $7263  push    f[3]          
+  $7264  push    f[5]          
+  $7265  load    fC[3]         
+  $7266  op_FF                 
+  $7267  loadc   15            
+  $7268  op_FD                 
+  $7269  store   fA[A]         
+  $726A  push    f[7]          
+  $726B  load    fC[A]         
+  $726C  op_93                 
+  $726D  load    fA[9]         
+  $726E  loadc   15            
+  $726F  loadc   15            
+  $7270  load    fA[0]         
+  $7271  load    fA[0]         
+  $7272  load    fA[0]         
+  $7273  push    f[9]          
+  $7274  op_FF                 
+  $7275  loadc   15            
+  $7276  loadc   12            
+  $7277  loadc   15            
+  $7278  load    fA[0]         
+  $7279  load    fA[1]         
+  $727A  load    fA[2]         
+  $727B  load    fA[1]         
+  $727C  store   fA[8]         
+  $727D  loadc   0             
+  $727E  loadc   1             
+  $727F  loadc   7             
+  $7280  loadc   5             
+  $7281  store   fA[0]         
+  $7282  store   fA[5]         
+  $7283  loadc   4             
+  $7284  store   fA[F]         
+  $7285  store   fA[5]         
+  $7286  loadc   4             
+  $7287  store   fA[9]         
+  $7288  load    fA[0]         
+  $7289  store   fA[5]         
+  $728A  store   fA[D]         
+  $728B  push    f[7]          
+  $728C  loadc   3             
+  $728D  load    fA[0]         
+  $728E  push    f[5]          
+  $728F  loadc   4             
+  $7290  loadc   8             
+  $7291  store   fA[0]         
+  $7292  loadc   5             
+  $7293  loadc   14            
+  $7294  loadc   9             
+  $7295  loadc   4             
+  $7296  push    f[A]          
+  $7297  store   fA[0]         
+  $7298  store   fA[5]         
+  $7299  loadc   3             
+  $729A  load    fC[B]         
+  $729B  loadc   7             
+  $729C  load    fA[0]         
+  $729D  loadc   3             
+  $729E  loadc   8             
+  $729F  loadc   15            
+  $72A0  loadc   15            
+  $72A1  loadc   3             
+  $72A2  loadc   5             
+  $72A3  store   fA[0]         
+  $72A4  loadc   1             
+  $72A5  store   fA[0]         
+  $72A6  push    f[5]          
+  $72A7  loadc   4             
+  $72A8  loadc   8             
+  $72A9  store   fA[0]         
+  $72AA  loadc   5             
+  $72AB  loadc   14            
+  $72AC  loadc   9             
+  $72AD  loadc   4             
+  $72AE  load    fA[0]         
+  $72AF  loadc   2             
+  $72B0  loadc   5             
+  $72B1  loadc   4             
+  $72B2  loadc   2             
+  $72B3  loadc   5             
+  $72B4  loadc   1             
+  $72B5  loadc   4             
+  $72B6  store   fA[0]         
+  $72B7  loadc   4             
+  $72B8  loadc   15            
+  $72B9  store   fA[0]         
+  $72BA  loadc   7             
+  $72BB  loadc   8             
+  $72BC  loadc   9             
+  $72BD  loadc   3             
+  $72BE  loadc   8             
+  $72BF  store   fA[0]         
+  $72C0  loadc   0             
+  $72C1  loadc   2             
+  $72C2  loadc   15            
+  $72C3  loadc   6             
+  $72C4  loadc   9             
+  $72C5  loadc   14            
+  $72C6  loadc   3             
+  $72C7  loadc   5             
+  $72C8  push    f[F]          
+  $72C9  load    fA[A]         
+  $72CA  store   fA[0]         
+  $72CB  loadc   8             
+  $72CC  loadc   15            
+  $72CD  loadc   13            
+  $72CE  loadc   5             
+  $72CF  store   fA[0]         
+  $72D0  store   fA[0]         
+  $72D1  loadc   14            
+  $72D2  loadc   5             
+  $72D3  loadc   9             
+  $72D4  loadc   7             
+  $72D5  loadc   8             
+  $72D6  loadc   2             
+  $72D7  loadc   15            
+  $72D8  loadc   2             
+  $72D9  loadc   9             
+  $72DA  loadc   14            
+  $72DB  loadc   7             
+  $72DC  load    fA[0]         
+  $72DD  loadc   4             
+  $72DE  loadc   8             
+  $72DF  loadc   9             
+  $72E0  loadc   3             
+  $72E1  store   fA[0]         
+  $72E2  loadc   9             
+  $72E3  loadc   3             
+  $72E4  store   fA[0]         
+  $72E5  loadc   9             
+  $72E6  loadc   15            
+  $72E7  loadc   5             
+  $72E8  loadc   2             
+  $72E9  store   fA[0]         
+  $72EA  loadc   8             
+  $72EB  loadc   15            
+  $72EC  loadc   13            
+  $72ED  loadc   5             
+  $72EE  store   fA[0]         
+  $72EF  loadc   0             
+  $72F0  loadc   2             
+  $72F1  loadc   15            
+  $72F2  loadc   6             
+  $72F3  loadc   9             
+  $72F4  loadc   14            
+  $72F5  loadc   3             
+  $72F6  loadc   5             
+  $72F7  store   fA[1]         
+  $72F8  load    fC[B]         
+  $72F9  loadc   7             
+  $72FA  load    fA[0]         
+  $72FB  loadc   13            
+  $72FC  loadc   15            
+  $72FD  loadc   3             
+  $72FE  loadc   4             
+  $72FF  store   fA[0]         
+  $7300  loadc   1             
+  $7301  loadc   2             
+  $7302  loadc   1             
+  $7303  loadc   14            
+  $7304  loadc   4             
+  $7305  loadc   15            
+  $7306  loadc   14            
+  $7307  store   fA[0]         
+  $7308  loadc   13            
+  $7309  loadc   5             
+  $730A  loadc   14            
+  $730B  store   fA[0]         
+  $730C  loadc   1             
+  $730D  loadc   14            
+  $730E  loadc   4             
+  $730F  store   fA[0]         
+  $7310  loadc   7             
+  $7311  loadc   15            
+  $7312  loadc   15            
+  $7313  loadc   4             
+  $7314  loadc   3             
+  $7315  store   fA[E]         
+  $7316  load    fA[A]         
+  $7317  loadc   15            
+  $7318  loadc   11            
+  $7319  store   fA[0]         
+  $731A  loadc   4             
+  $731B  loadc   15            
+  $731C  store   fA[0]         
+  $731D  loadc   2             
+  $731E  loadc   5             
+  $731F  loadc   4             
+  $7320  loadc   2             
+  $7321  loadc   5             
+  $7322  loadc   1             
+  $7323  loadc   4             
+  $7324  push    f[F]          
+  $7325  load    fA[0]         
+  $7326  load    fC[B]         
+  $7327  push    f[D]          
+  $7328  store   fA[7]         
+  $7329  store   fA[2]         
+  $732A  store   fA[0]         
+  $732B  loadc   1             
+  $732C  loadc   4             
+  $732D  loadc   11            
+  $732E  store   fA[E]         
+  $732F  store   fA[0]         
+  $7330  store   fA[0]         
+  $7331  store   fA[0]         
+  $7332  loadc   4             
+  $7333  loadc   5             
+  $7334  loadc   6             
+  $7335  store   fA[E]         
+  $7336  store   fA[0]         
+  $7337  load    fA[0]         
+  $7338  load    fC[B]         
+  $7339  push    f[D]          
+  $733A  store   fA[F]         
+  $733B  store   fA[2]         
+  $733C  store   fA[5]         
+  $733D  loadc   3             
+  $733E  load    fC[B]         
+  $733F  loadc   6             
+  $7340  store   fA[5]         
+  $7341  push    f[3]          
+  $7342  loadc   4             
+  $7343  load    fC[B]         
+  $7344  push    f[D]          
+  $7345  store   fA[F]         
+  $7346  store   fA[B]         
+  $7347  store   fA[5]         
+  $7348  push    f[3]          
+  $7349  loadc   4             
+  $734A  load    fA[0]         
+  $734B  loadc   13            
+  $734C  load    fA[0]         
+  $734D  store   fA[0]         
+  $734E  load    fA[0]         
+  $734F  load    fC[B]         
+  $7350  loadc   6             
+  $7351  load    fC[B]         
+  $7352  push    f[D]          
+  $7353  push    f[1]          
+  $7354  store   fA[3]         
+  $7355  store   fA[5]         
+  $7356  push    f[3]          
+  $7357  loadc   4             
+  $7358  load    fC[B]         
+  $7359  push    f[D]          
+  $735A  push    f[1]          
+  $735B  store   fA[B]         
+  $735C  store   fA[5]         
+  $735D  push    f[3]          
+  $735E  loadc   4             
+  $735F  load    fA[0]         
+  $7360  load    fC[B]         
+  $7361  loadc   6             
+  $7362  load    fC[B]         
+  $7363  push    f[D]          
+  $7364  push    f[3]          
+  $7365  store   fA[3]         
+  $7366  store   fA[5]         
+  $7367  push    f[3]          
+  $7368  loadc   4             
+  $7369  load    fC[B]         
+  $736A  push    f[D]          
+  $736B  push    f[3]          
+  $736C  store   fA[B]         
+  $736D  store   fA[5]         
+  $736E  push    f[3]          
+  $736F  loadc   4             
+  $7370  load    fA[0]         
+  $7371  loadc   3             
+  $7372  loadc   3             
+  $7373  loadc   15            
+  $7374  loadc   11            
+  $7375  store   fA[0]         
+  $7376  loadc   4             
+  $7377  loadc   15            
+  $7378  store   fA[0]         
+  $7379  store   fA[5]         
+  $737A  loadc   3             
+  $737B  push    f[F]          
+  $737C  load    fA[A]         
+  $737D  store   fA[0]         
+  $737E  loadc   9             
+  $737F  loadc   5             
+  $7380  loadc   1             
+  $7381  store   fA[0]         
+  $7382  store   fA[0]         
+  $7383  loadc   14            
+  $7384  loadc   1             
+  $7385  loadc   9             
+  $7386  load    fA[0]         
+  $7387  store   fA[5]         
+  $7388  loadc   3             
+  $7389  store   fA[C]         
+  $738A  store   fA[0]         
+  $738B  store   fA[5]         
+  $738C  loadc   3             
+  $738D  store   fA[0]         
+  $738E  loadc   9             
+  $738F  loadc   3             
+  $7390  load    fA[A]         
+  $7391  loadc   1             
+  $7392  loadc   4             
+  $7393  loadc   4             
+  $7394  loadc   1             
+  $7395  loadc   3             
+  $7396  loadc   11            
+  $7397  loadc   9             
+  $7398  loadc   14            
+  $7399  loadc   7             
+  $739A  store   fA[0]         
+  $739B  loadc   5             
+  $739C  loadc   3             
+  $739D  store   fA[1]         
+  $739E  load    fC[B]         
+  $739F  loadc   4             
+  $73A0  load    fA[0]         
+  $73A1  loadc   7             
+  $73A2  loadc   8             
+  $73A3  loadc   1             
+  $73A4  loadc   4             
+  $73A5  store   fA[0]         
+  $73A6  loadc   3             
+  $73A7  loadc   8             
+  $73A8  loadc   1             
+  $73A9  loadc   12            
+  $73AA  loadc   12            
+  $73AB  store   fA[0]         
+  $73AC  loadc   7             
+  $73AD  loadc   5             
+  $73AE  store   fA[0]         
+  $73AF  loadc   4             
+  $73B0  loadc   15            
+  $73B1  push    f[F]          
+  $73B2  load    fA[A]         
+  $73B3  store   fA[0]         
+  $73B4  loadc   6             
+  $73B5  loadc   9             
+  $73B6  loadc   7             
+  $73B7  loadc   8             
+  $73B8  loadc   4             
+  $73B9  store   fA[0]         
+  $73BA  store   fA[0]         
+  $73BB  store   fA[0]         
+  $73BC  store   fA[0]         
+  $73BD  loadc   2             
+  $73BE  loadc   5             
+  $73BF  loadc   4             
+  $73C0  loadc   2             
+  $73C1  loadc   5             
+  $73C2  loadc   1             
+  $73C3  loadc   4             
+  $73C4  store   fA[0]         
+  $73C5  store   fA[0]         
+  $73C6  loadc   3             
+  $73C7  loadc   5             
+  $73C8  loadc   2             
+  $73C9  loadc   2             
+  $73CA  loadc   5             
+  $73CB  loadc   14            
+  $73CC  loadc   4             
+  $73CD  loadc   5             
+  $73CE  loadc   2             
+  $73CF  load    fA[0]         
+  $73D0  loadc   7             
+  $73D1  loadc   5             
+  $73D2  store   fA[0]         
+  $73D3  loadc   3             
+  $73D4  loadc   1             
+  $73D5  loadc   14            
+  $73D6  loadc   14            
+  $73D7  loadc   15            
+  $73D8  loadc   4             
+  $73D9  store   fA[0]         
+  $73DA  loadc   6             
+  $73DB  loadc   9             
+  $73DC  loadc   7             
+  $73DD  loadc   8             
+  $73DE  loadc   4             
+  $73DF  store   fA[1]         
+  $73E0  load    fC[B]         
+  $73E1  loadc   7             
+  $73E2  load    fA[0]         
+  $73E3  loadc   6             
+  $73E4  loadc   9             
+  $73E5  loadc   7             
+  $73E6  loadc   8             
+  $73E7  loadc   4             
+  $73E8  load    fA[0]         
+  $73E9  loadc   7             
+  $73EA  loadc   5             
+  $73EB  store   fA[0]         
+  $73EC  loadc   8             
+  $73ED  loadc   1             
+  $73EE  loadc   6             
+  $73EF  loadc   5             
+  $73F0  store   fA[0]         
+  $73F1  loadc   14            
+  $73F2  loadc   15            
+  $73F3  loadc   7             
+  $73F4  loadc   8             
+  $73F5  loadc   5             
+  $73F6  loadc   2             
+  $73F7  loadc   5             
+  $73F8  store   fA[0]         
+  $73F9  loadc   4             
+  $73FA  loadc   15            
+  $73FB  store   fA[0]         
+  $73FC  loadc   7             
+  $73FD  loadc   15            
+  $73FE  store   fA[1]         
+  $73FF  load    fC[B]         
+  $7400  loadc   7             
+  $7401  load    fA[0]         
+  $7402  loadc   2             
+  $7403  loadc   5             
+  $7404  loadc   4             
+  $7405  loadc   2             
+  $7406  loadc   5             
+  $7407  loadc   1             
+  $7408  loadc   4             
+  $7409  load    fA[0]         
+  $740A  loadc   7             
+  $740B  loadc   5             
+  $740C  store   fA[0]         
+  $740D  loadc   3             
+  $740E  loadc   1             
+  $740F  loadc   14            
+  $7410  loadc   14            
+  $7411  loadc   15            
+  $7412  loadc   4             
+  $7413  store   fA[0]         
+  $7414  loadc   3             
+  $7415  loadc   5             
+  $7416  loadc   2             
+  $7417  loadc   2             
+  $7418  loadc   5             
+  $7419  loadc   14            
+  $741A  loadc   4             
+  $741B  loadc   5             
+  $741C  loadc   2             
+  $741D  store   fA[0]         
+  $741E  loadc   7             
+  $741F  loadc   8             
+  $7420  loadc   9             
+  $7421  loadc   12            
+  $7422  loadc   5             
+  $7423  store   fA[0]         
+  $7424  loadc   7             
+  $7425  loadc   5             
+  $7426  load    fA[A]         
+  $7427  loadc   3             
+  $7428  loadc   4             
+  $7429  loadc   9             
+  $742A  loadc   12            
+  $742B  loadc   12            
+  $742C  store   fA[0]         
+  $742D  loadc   8             
+  $742E  loadc   1             
+  $742F  loadc   6             
+  $7430  loadc   5             
+  $7431  store   fA[0]         
+  $7432  loadc   13            
+  $7433  loadc   5             
+  $7434  loadc   14            
+  $7435  store   fA[0]         
+  $7436  loadc   1             
+  $7437  loadc   14            
+  $7438  loadc   4             
+  $7439  store   fA[0]         
+  $743A  loadc   6             
+  $743B  loadc   15            
+  $743C  loadc   15            
+  $743D  loadc   4             
+  $743E  store   fA[1]         
+  $743F  load    fC[B]         
+  $7440  loadc   7             
+  $7441  load    fA[0]         
+  $7442  loadc   3             
+  $7443  loadc   5             
+  $7444  loadc   2             
+  $7445  loadc   2             
+  $7446  loadc   5             
+  $7447  loadc   14            
+  $7448  loadc   4             
+  $7449  loadc   5             
+  $744A  loadc   2             
+  $744B  load    fA[0]         
+  $744C  load    fA[0]         
+  $744D  load    fA[0]         
+  $744E  loadc   6             
+  $744F  store   fA[9]         
+  $7450  loadc   12            
+  $7451  loadc   14            
+  $7452  op_F3                 
+  $7453  loadc   6             
+  $7454  op_9D                 
+  $7455  load    fA[9]         
+  $7456  loadc   13            
+  $7457  load    fA[0]         
+  $7458  add                   
+  $7459  loadc   7             
+  $745A  mul                   
+  $745B  loadc   7             
+  $745C  load    fA[0]         
+  $745D  load    fA[0]         
+  $745E  loadc   9             
+  $745F  load    fA[2]         
+  $7460  push    f[D]          
+  $7461  loadc   7             
+  $7462  store   fA[E]         
+  $7463  load    fC[A]         
+  $7464  op_F5                 
+  $7465  push    f[2]          
+  $7466  skipnz                
+  $7469  load    fC[1]         
+  $746A  op_97                 
+  $746B  store   fA[1]         
+  $746C  store   fA[5]         
+  $746D  loadc   3             
+  $746E  store   fA[0]         
+  $746F  loadc   6             
+  $7470  loadc   2             
+  $7471  loadc   15            
+  $7472  loadc   13            
+  $7473  store   fA[0]         
+  $7474  store   fA[5]         
+  $7475  loadc   4             
+  $7476  push    f[A]          
+  $7477  store   fA[5]         
+  $7478  loadc   3             
+  $7479  store   fA[0]         
+  $747A  loadc   8             
+  $747B  loadc   1             
+  $747C  loadc   3             
+  $747D  load    fA[A]         
+  $747E  load    fA[0]         
+  $747F  loadc   9             
+  $7480  loadc   14            
+  $7481  loadc   6             
+  $7482  loadc   1             
+  $7483  loadc   4             
+  $7484  loadc   5             
+  $7485  loadc   4             
+  $7486  store   fA[0]         
+  $7487  store   fA[5]         
+  $7488  loadc   4             
+  $7489  push    f[A]          
+  $748A  store   fA[5]         
+  $748B  loadc   3             
+  $748C  store   fA[1]         
+  $748D  load    fA[0]         

@@ -1,0 +1,90 @@
+# Gemfire EVENT overlay -- bytecode routines (WRAM $7E, base $7E:5303, overlay slot 3).
+# Keyed by trampoline addr; bytecode body = addr + 5. Walk params:
+#   --start 03:C93F --base 7E:5303 --scan 0x83E6
+# Story/event scripts: random creature events, disasters, recruitment, succession,
+# battle-event animations. Delegates to root (print_string, format_print, draw_window,
+# name_output, show_prompt_str, record accessors, syscall_bridge) and shares WRAM with
+# the command overlay. Strings in strings.toml (0x7595..0x83C4): recruit lines
+# ("I shall serve you well"), disasters (plague/flood/fire), 20+ fairy-tale creature
+# events, succession ("Who shall succeed as head of the %s family?").
+
+# ---- level 6 (top-level entry) ----
+0x5303 = "entry"   # "module entry trampoline; body = call >event_main / ret [high]"
+
+# ---- frontier (callees all named in root) ----
+0x530C = "recalc_lord_ratings"   # "redraw lord bar (>list_lords) then recompute each lord's 3 word stats scaled by /$03E7 (999), capped (>stat_add_cap_w) over $C331 stride $24 [med]"
+0x533E = "recalc_lord_ratings_b"   # "variant of recalc_lord_ratings (near-identical body; called from $53D4) [low]"
+0x53E5 = "event_scale_c008"   # "read $C008 game-phase, 3-way switch2 -> scaled value in $FFFF (>set_flag_51F6) [low]"
+0x541B = "build_lord_unit_table"   # "iterate lords ($C331 stride $24); for flagged units write name/field pairs into $785E buffer (>unit_field_get2, >calc_c_loop) [low]"
+0x5489 = "build_recruit_candidates"   # "scan lords + $C773 recruit table, dedup, emit candidate lord/officer names (>name_output, >lord_name_out_b, >check_flag_ge) [low]"
+0x55F8 = "apply_lord_penalty"   # "iterate lords, subtract from 3 record fields by ratio (udivmod $14/$23, $64 cap, >field_sub) [low]"
+0x5654 = "draw_recruit_person_panel"   # "draw window + unit status, print name/age/stats via >format_print (strings 0x7925 %s / 0x792C 'Age %d' / stat lines) [med]"
+0x58A6 = "draw_unit_detail_panel"   # "full unit detail: >draw_status_panel + >draw_icon + >draw_panel_b, print stats (strings 0x7AA2..), >unit_field_get/set [med]"
+0x5C5C = "notify_province_lord_a"   # ">show_prompt_str (province + lord name) then clear record bit ($00FD mask) [low]"
+0x5C94 = "notify_province_lord_b"   # ">show_prompt_str (province + lord name) then >rec_pair_get on castle field [low]"
+0x5DA7 = "apply_province_bonus"   # "3-way switch on field&3; probability-gated (>check_flag_ge $50/$32) >field_add_cap +$C8 (200) to 3 province fields [med]"
+0x5E17 = "apply_province_penalty"   # "subtract from 3 province fields (>field_sub x3) [med]"
+0x5E83 = "event_reinforce_lords"   # "iterate lords, rebalance unit counts (>field_sub / >$439D), announce via >show_status_msg + >lord_name_out + >build_unit_label + >show_prompt_str (0x7BD2) [low]"
+0x5F9B = "draw_event_backdrop"   # ">draw_two_wrap + copy tile block ($8000, sys $2C) + >draw_window ($01A4) [low]"
+0x6410 = "build_active_unit_list"   # "iterate lords, collect units with flag&$0B into $FE22 list (>name_output, >rec_ptr_unit); returns count [low]"
+0x6497 = "build_active_unit_list_b"   # "variant/tail of build_active_unit_list ($FFF2 list) [low]"
+0x6AA1 = "deduct_all_c032"   # "loop: >field_sub against the $C032 record table (apply a cost to all) [low]"
+0x6BD3 = "reset_unit_slots"   # ">set_rec_bits then write $FF to 3 record fields (clear unit slots) [med]"
+0x6BF4 = "vacate_castle_units"   # ">rec_ptr_c039: set province unit fields to $FF, follow $FFFB link, clear again [low]"
+0x6C3B = "transfer_castle_unit"   # "move a unit between c0b1/c039 records; 'ERROR' prompt (0x819B) on no free slot; name-copy loop [low]"
+0x6C85 = "set_province_field_0d"   # ">rec_ptr_c039: write $0D to province+1 field [low]"
+0x6C9B = "reset_castle_state"   # "clear castle record fields ($00FD mask, $FF, shr halves) + name-copy loop [low]"
+0x6D93 = "draw_succession_panel"   # "draw unit status + print name/age/stats (strings 0x81A3.., 0x81D5) for a succession candidate [med]"
+0x6F47 = "play_event_anim_a"   # "event animation: >show_status_msg + sprite move (tables $8241/$8245/$8247, sys $24/$11) + sfx [low]"
+0x7001 = "play_event_anim_b"   # "extended event animation (superset of anim_a; tables $82F9, sprites $8058/$8080/$809E) [low]"
+0x712E = "play_event_anim_c"   # "event animation with scroll (tables $8339/$833D, sys $11 x3) [low]"
+0x7298 = "play_event_anim_d"   # "event animation (tables $8341/$8343, addA $D640) [low]"
+0x7346 = "blit_event_sprite"   # "single sprite blit helper ($E040 gfx, $8058 coords) [low]"
+0x7378 = "play_event_anim_e"   # "looped sprite animation (table $838D, $E040, >anim_step x$40) [low]"
+0x73B4 = "play_event_anim_f"   # "particle/troop animation (tables $8391/$8395, $FFEE array, sys $44 collision, $F800) [low]"
+
+# ---- level 2 (frontier after pass 1) ----
+0x53D4 = "recalc_lords_seasonal"   # "recalc_lord_ratings loop then $C007-gated >recalc_lord_ratings_b (seasonal recompute) [low]"
+0x55BF = "prepare_recruit_list"   # "build candidate name list ($FFD7 buffer) then $C007-gated dispatch to >event_scale_c008 / >build_lord_unit_table / >build_recruit_candidates [med]"
+0x56FA = "recruit_officer_dialog"   # "officer recruitment: >draw_recruit_person_panel + '%s wishes to join us' + 'What shall we do? Accept Reject' (>menu_select); accept -> >rec_update_bits + 'I shall serve you well' prompt [high]"
+0x595A = "announce_unit_gained"   # "iterate provinces, >draw_unit_detail_panel + show_status_msg $21 + '%s, we gained %s%s!' (announce acquired unit/item) [med]"
+0x5E35 = "apply_province_damage"   # "iterate provinces ($C0B1 stride $10); those with field < $41 get >apply_province_penalty (disaster damage) [med]"
+0x6513 = "event_reduce_troops"   # ">build_active_unit_list + field_sub troops/$19 + >recalc_lord_ratings + >draw_province_info + show_status_msg $22 + prompt $7CC0 [low]"
+0x65EF = "event_two_lords_a"   # "two-lord event: >build_active_unit_list + >show_two_lords + message from table $7D13 (creature events) + >cursor_move [low]"
+0x6664 = "show_two_lord_event"   # ">show_two_lords + >draw_unit_panel + event backdrop + message from table $7D13 (shared two-lord display) [med]"
+0x6A5F = "event_add_troops"   # ">rec_pair_get + >reset_unit_slots + prompt $802A + loop >stat_add_cap_w (grant troops to a lord) [low]"
+0x6E03 = "succession_dialog"   # "heir succession: 'Who shall succeed as head of the %s family?' (>menu_select) + >draw_succession_panel + 'Is %s OK?' (>yea_nay_menu) + >start_battle_screen/>battle_anim_seq [high]"
+0x74C4 = "dispatch_disaster_anim"   # "switch2 over 5 disaster/event animations: preload gfx addr then >play_event_anim_a..f; leads with >recalc_lord_ratings [high]"
+
+# ---- level 3 ----
+0x6706 = "apply_event_effect"   # "switch2 event-outcome dispatcher: >field_add_cap/>stat_add_cap_w bonuses, unit transfer (>rec_ptr_unit/>name_output/>rec_ptr_c039), then >show_two_lord_event [med]"
+0x68E1 = "event_two_lords_effect"   # "top-level two-lord event: switch2 applies field_sub/>$439D/field bonuses + >show_two_lord_event + >build_unit_label + 'W%s,' prompt (0x7FE7) [med]"
+0x6F29 = "check_heir_succession"   # ">lord_slot_refresh gate -> >succession_dialog when the lord is active [med]"
+
+# ---- level 4 ----
+0x5A6A = "process_succession_takeover"   # "big province-change handler: heir succession (>check_heir_succession), castle vacate/transfer (>vacate_castle_units/>transfer_castle_unit/>reset_castle_state), announce gains (>announce_unit_gained), recruit (>recruit_officer_dialog); prompts 0x7AE3/0x7B02/0x7B49/0x7B87 [med]"
+0x6A21 = "event_effect_gated"   # "probability-gated (>check_flag_ge $28) event outcome: >rec_pair_get/>reset_unit_slots or >apply_event_effect, else >stat_add_cap_w troop grant [med]"
+
+# ---- level 5 ----
+0x5CC4 = "run_province_event"   # "draw province info + backdrop ($9E00) then switch2 dispatch: >process_succession_takeover / >notify_province_lord_a / >notify_province_lord_b + >reset_unit_slots + >list_lords [med]"
+0x6ABD = "run_lord_events_batch"   # ">event_reduce_troops + >event_two_lords_a then per-lord loop (>event_effect_gated + >event_add_troops) + >deduct_all_c032 [med]"
+0x5D37 = "run_province_event_scan"   # ">process_succession_takeover then scan provinces ($C0B1 stride $10) triggering >run_province_event where value<=$4A; final loop checks game-over ('Everyone has died! Press any button' -> set $C771) [med]"
+
+# ---- level 6 (top-level event turns) ----
+0x5E74 = "run_event_turn"   # "top-level: >apply_lord_penalty + >run_province_event_scan + >apply_province_damage (a periodic event/disaster pass) [med]"
+
+# ---- disaster handlers (recursive cluster; strings confirm each) ----
+0x5FD9 = "disaster_province_row"   # "per-province disaster line: switch2 on disaster type, lord name via >lord_altname_ptr/>name_output ($3DED/$4372); self-recursive over the affected list [low]"
+0x6086 = "apply_disaster_effect"   # "iterate flagged provinces ($FE04 bitset over $C331), >disaster_province_row per entry + >dispatch_disaster_anim ($74C4) [med]"
+0x623B = "event_plague"   # "Plague disaster: flag all 30 provinces, >draw_event_backdrop + 'Plague is sweeping through the country' (0x7BEE) + >apply_disaster_effect [high]"
+0x6279 = "event_earthquake"   # "Earthquake disaster: flag provinces from region table $7855 + 'A violent earthquake is rocking the southwest' (0x7C15) + >apply_disaster_effect [high]"
+0x62C8 = "event_flood"   # "Flood disaster: region table $784C + 'Terrible floods are devastating the southeast' (0x7C43) + >apply_disaster_effect [high]"
+0x6317 = "event_fire"   # "Fire disaster: region table $7843, damages lord troops (>rec_ptr_lord, -$64) + 'Fires are ravaging the woodlands' (0x7C71) + >apply_disaster_effect [high]"
+0x637D = "event_snowstorm"   # "Snow disaster: region table $783A + 'Heavy snows are damaging the northern regions' (0x7C92) + >apply_disaster_effect [high]"
+
+# ---- level 6 (top-level dispatchers / turn loop) ----
+0x63CD = "dispatch_seasonal_disaster"   # ">event_reinforce_lords + >event_plague, then switch2 on $C007 (month) -> >event_earthquake/>event_flood/>event_fire/>event_snowstorm [high]"
+0x6AF0 = "compact_c00a_roster"   # "print field then compact the $C00A list (drop $FF holes over $1E entries), clear $C009 [med]"
+0x6B4F = "event_main"   # "turn/calendar loop: draw prompt, advance $C007 (month) + $C005/$C006 (year), >show_date, >recalc_lords_seasonal, >run_event_turn, >call_overlay, >dispatch_seasonal_disaster, >run_lord_events_batch, >prepare_recruit_list, >recalc_lord_ratings, >compact_c00a_roster [high]"
+0x6D11 = "draw_tree_node"   # "recursive tree-node renderer: sum 3 fields of two child pointers (fA[C]/fA[D]), >print_string + >draw_cursor_sprite, recurse [low]"
+0x6D54 = "draw_relation_tree"   # "walk $C0B1 records linking via the $FFFB parent field, render via >draw_tree_node (recursive family/relation chart) [low]"

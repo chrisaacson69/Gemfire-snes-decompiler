@@ -1,0 +1,33 @@
+# Gemfire command overlay -- bytecode routines (WRAM $7E:5300 slot 3). Keyed by trampoline addr.
+# Command-screen handlers; delegate heavily to root's shared routines.
+
+0x530C = "draw_gauge_bar"   # "draw a gauge/bar (sys $1B sprite + $4510 tile calc + sys $1F) [med]"
+0x5352 = "build_castle_unit_list"   # "build castle unit list (>call_overlay, >name_output, >rec_ptr_c039, >unit_field_get2) [med]"
+0x537A = "build_castle_unit_list_b"   # "variant of build_castle_unit_list [low]"
+0x544B = "list_units_paged"   # "paged unit list (>set_word_51F2 + 'page_d_d' + >c0b1_name_out + >format_print) [med]"
+0x54CB = "unit_stat_screen"   # "unit stats screen (>unit_class, >draw_scaled, >unit_field_get, >menu_select) [med]"
+0x5595 = "unit_stat_screen_b"   # "variant of unit_stat_screen [low]"
+0x5611 = "draw_unit_detail"   # "unit detail panel (>rec_ptr_unit, >name_output, >draw_status_panel, >draw_icon, >draw_panel_b) [med]"
+0x56C6 = "print_unit_stats"   # "print 6 unit stat fields of $FDA4 (>format_print x6, tables $6127..$615C) [med]"
+0x571A = "inc_unit_field"   # "increment a $FDA4 unit field [med]"
+0x5732 = "list_castle_officers"   # "iterate castle officers ($C77B table + >name_output + >$439D) [med]"
+0x5767 = "list_castle_officers_b"   # "variant of list_castle_officers [low]"
+0x58B3 = "adjust_lord_stat"   # ">castle_field + >field_add_cap + >show_lord_info (adjust a lord stat) [med]"
+0x58DF = "show_message_prompt"   # ">build_unit_label + 'we have received a message' + >show_prompt_str + >poll_cursor [high]"
+0x5BE7 = "show_indexed_msg"   # "indexed message via $6279 table + >format_print [med]"
+0x5E07 = "dispatch_command"   # ">call_overlay dispatch (stores $FDA6 selector) [high]"
+
+# ---- top level ----
+0x5303 = "entry"   # "module entry -> >command_main [high]"
+0x57F8 = "list_names"   # "name list loop (>name_output) [med]"
+0x5832 = "show_lord_stats"   # "show lord stats (>$439D field getter + >stat_add_cap_w x3) [med]"
+0x58F5 = "show_province_msg"   # ">show_message_prompt + >province_name_ptr prompt [med]"
+0x5912 = "check_castle_owner"   # "castle owner lookup (>rec_ptr_c039, >lord_slot_refresh, >rec_ptr_c0b1) [med]"
+0x5AB0 = "scan_lords"   # "iterate lord table $C331 stride $24 (like root list_lords) [med]"
+0x5AE1 = "build_battle_units"   # "build battle unit list (>draw_map_c_wrap, >unit_field_get2) [med]"
+0x5B7C = "is_lord_active"   # ">rec_field_is_ff + >lord_slot_refresh predicate [med]"
+0x5BA0 = "check_flag_c771"   # "test $C771 flag [low]"
+0x5C16 = "prompt_choice_window"   # "draw window + >show_indexed_msg + >check_query_ne choice loop [med]"
+0x5D17 = "command_menu"   # "'what is your command' menu (>build_unit_label, >show_prompt_str, >confirm_dialog) [high]"
+0x5DD5 = "draw_command_screen"   # ">show_two_lords + >draw_unit_panel + >print_unit_stats + >draw_prompt_box [high]"
+0x5E17 = "command_main"   # "command loop: >rec_ptr_lord + >dispatch_command + >call_overlay, gated on $C771 [high]"

@@ -1,0 +1,66 @@
+# Gemfire "sengo" overlay -- post-war / after-battle resolution (WRAM $7E:6403, slot loaded 05:DED5).
+# Keyed by the routine's CALL TARGET (native trampoline addr); bytecode body = addr + 5.
+# sengo = "post-war": casualty tally, territory/castle transfer, spoils (gold/food), captured-lord
+# recruit/release/banish/ransom, succession. Vocabulary matches data/root & data/command tomls.
+
+0x6403 = "entry"   # "module entry -> dispatch ($8024) post-war handlers [high]"
+
+# ---- leaves ----
+0x6780 = "or_record_field"   # "read two record bytes, OR them, store back (bit-field merge) [med]"
+0x79BF = "clamp_records_field"   # "loop records (stride 16): where field!=$FF and >= bound, write clamped value [med]"
+
+# ---- frontier level 1 (callees all named) ----
+0x640C = "clear_record_slots"   # ">set_rec_bits then write $FF (empty marker) to 3 record fields -- vacate a slot [med]"
+0x642D = "settle_castle_owner"   # "rec_ptr_c039 (castle) reassign owner field (!=$FF re-point) + name_output; falls into troop-tally tail [low]"
+0x6474 = "settle_unit_troops"   # "rec_ptr_c0b1/c039 record fixup with $80BD 'wERROR' bounds path; falls into troop-tally tail [low]"
+0x64BE = "set_castle_field_0d"   # "rec_ptr_c039 -> set field [$0D] to (val+1) [med]"
+0x64D4 = "apply_troop_losses"   # "halve two record fields (shr = losses) then sum-loop two fields across records -> casualty tally [med]"
+0x654A = "apply_troop_losses_b"   # "variant entry into the halve+tally casualty tail [low]"
+0x65CC = "draw_lord_info_panel"   # "draw name/age/3-stat panel: c0b1_name_out + draw_unit_status + format_print $80C4/$80CB/$80D6/$80E1/$80EC [med]"
+0x6798 = "battle_scene_refresh"   # "screen off/on + wait + anim_step ($28/$30) + syscall_bridge sequence -- post-battle scene transition [med]"
+0x6875 = "draw_and_print_8163"   # "draw obj (sys $1C/$11) then print_string $8163 -- small titled message box [low]"
+0x68ED = "format_ctrl_string"   # "set param $000D then >expand_ctrl_string on $688F -- expand a message macro [low]"
+0x6900 = "resolve_combat_spoils"   # "gather both combatants ($C7E5/$C7E7 castles, their lords, stats into $FF00..$FF1E); on winner flag $C7DB apply field_add_cap (winner gains) / field_sub (loser loses) -> $C888 [med]"
+0x6B81 = "apply_defender_casualties"   # "show 'repelled the attack by %s' then loop unit_field_get2 + udivmod $32/$64 + field_sub -- subtract troop losses [med]"
+0x6CE6 = "draw_unit_gain_panel"   # "draw unit detail (name/icon/stats via draw_status_panel/draw_icon/draw_panel_b) + format_print $830D/$8314/$831E/$8328; unit_field_set [med]"
+0x6E38 = "draw_unit_stats_row"   # "draw_two + draw_unit_status + 3x draw_cursor_sprite + format_print $834B ('F%3d\\n%3d\\n%3d') + c0b1_name_out $8360 [med]"
+0x6E87 = "draw_unit_stats_row_b"   # "variant of draw_unit_stats_row (no leading draw_two) [low]"
+0x6EE2 = "reassign_captured_units"   # "scan lord table $C331 (stride $24) matching castle $C884, prompt $8391, then scan $C0B1 clearing/reassigning garrison units [med]"
+0x798F = "list_flagged_names"   # "loop records (stride 16); for each with field&mask set, name_output -> list matching units/lords [med]"
+0x7DE2 = "draw_captive_lord_panel"   # "draw captured-lord panel: name/age/stats + $8720 status-text lookup, format_print $878B..$87C5 (Recruit/Release/Banish data) [med]"
+
+# ---- frontier level 2 ----
+0x658D = "tally_army_casualties"   # "loop a lord's $C0B1 units (stride 10, match $FFFB owner) -> apply_troop_losses_b each; falls through casualty tail [med]"
+0x663C = "select_successor"   # "succession: build heir list from $C028/$C0B1, prompt 'Who shall succeed as head of the %s family?' + menu_select + draw_lord_info_panel + 'Is %s OK?' [high]"
+0x67F1 = "setup_postwar_screen"   # "post-war scene setup (guard $FF20): battle_scene_refresh + load_scene_gfx + draw_main_screen + list_lords + draw_prompt_box; then record-print loop [med]"
+0x6829 = "refresh_map_scene"   # "reload map/scene gfx (load_draw_map_gfx/load_scene_gfx/gfx_config_bg/show_msg_4696/draw_map_units_a) + $816B record list [low]"
+0x688F = "draw_list_with_title"   # ">draw_and_print_8163 title then $816B record-print loop [low]"
+0x6D9A = "award_gained_units"   # "spoils loop: per flagged unit draw_unit_gain_panel + show_status_msg $21 + build_unit_label + prompt '%s, we gained\\n%s%s' + poll_cursor [high]"
+0x7E88 = "process_captured_lords"   # "captured-lord disposition: draw_captive_lord_panel + prompt 'What shall we do?\\n Accept Reject' + menu_select + rec_update_bits (recruit) / clear_record_slots (release) [high]"
+
+# ---- frontier level 3 ----
+0x6762 = "check_succession"   # "if lord slot vacant (lord_slot_refresh) -> select_successor, else syscall_bridge [high]"
+0x707C = "transfer_conquered_castle"   # "conquest transfer: both provinces' names ($83B0/$83DB msgs), award_gained_units, settle_castle_owner, reassign $C0B1 units loser->winner, field_add_cap winner lords ($C331) [high]"
+0x71F4 = "transfer_captured_castle"   # "variant conquest settle: rec_ptr_c039 both sides + reassign_captured_units + award_gained_units + settle_castle_owner + rec_update_bits lord records ($8418 msg) [med]"
+
+# ---- frontier level 4 ----
+0x6FFF = "settle_castle_capture"   # "orchestrate one castle's aftermath: name_output + reassign_captured_units + check_succession + rec_field/set_rec_bits, then transfer castle (province names, units->winner, lords field_add_cap) [high]"
+
+# ---- frontier level 5 ----
+0x72C4 = "resolve_conquest_aftermath"   # "full post-battle settle: >settle_castle_capture + province/lord cleanup (rec_ptr_lord, set_castle_field_0d, settle_castle_owner over $C331) + apply_troop_losses + settle_unit_troops + show_lord_info + clear_record_slots ($8437/$8439/$843D msgs) [high]"
+
+# ---- frontier level 6 (top-level) ----
+0x75A2 = "dispatch_battle_outcome"   # "post-battle outcome dispatch: setup_postwar_screen then switch2 -> transfer_conquered_castle / transfer_captured_castle / resolve_conquest_aftermath; then gold/food label menu ($85AE table, $85B2) [high]"
+
+# ---- recursive / mutually-recursive cluster (named by direct body read; no clean frontier) ----
+0x8024 = "postwar_sequence"   # "top-level post-war run: announce_battle_results + apply_defender_casualties + resolve_lord_fates + show_unit_casualties + settle_lord_rewards, then draw windows + captured-lord ($7E88) + msg dispatch, gated on $C771/$C7DC [high]"
+0x6A3A = "announce_battle_results"   # "battle-result banner: took/repelled/were-repelled/enemy-captured messages ($816D/$8180/$819B/$81BE) via count + name; recurses with draw_battle_report over castles [high]"
+0x69EE = "draw_battle_report"   # "draw report windows (draw_two/draw_window $328B) then fall into announce_battle_results body -- per-castle recursive report [med]"
+0x6BF2 = "report_lord_fates"   # "iterate lord list $C773 (<=8): rec_ptr_lord + msg_dispatch per lord -> ran-away / surrendered / defeated messages ($81DC/$8202/$821A) [high]"
+0x6C73 = "resolve_lord_fates"   # "driver: on winner flag $C7DB pick castle $C884/$C886, call report_lord_fates, then rec_ptr_unit/$4372 field checks per lord (fate classification) [high]"
+0x7696 = "show_unit_casualties"   # "post-battle unit report: draw_map_units_b + draw_unit_stats_row + build_unit_label + show_msg_465c, hands to browse_battle_units [med]"
+0x7485 = "browse_battle_units"   # "interactive unit review: cursor_move + menu_select over draw_map_units_b, draw_unit_stats_row_b, recurses draw_battle_report [med]"
+0x786C = "award_lord_gains"   # "per-lord stat award: rec_idx_lord + rec_field_get + field_add_cap + rec_update_bits + show_lord_info -- raise lord stats/rank after battle [med]"
+0x7A3E = "adjust_lord_stats"   # "recursive lord stat adjust: calc_c_loop + stat_add_cap_w/field_sub + award_lord_gains + list_flagged_names + clamp_records_field [med]"
+0x79FE = "update_lord_stats"   # "lord stat/loyalty update entry ($4372 field access + list_flagged_names), shares worker path with adjust_lord_stats [med]"
+0x7B82 = "settle_lord_rewards"   # "post-battle lord reward phase: rec_ptr_lord + set_flag_51F6 + stat_add_cap_w/field_sub via award_lord_gains + adjust_lord_stats [med]"

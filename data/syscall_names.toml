@@ -1,0 +1,646 @@
+# Gemfire (USA) SNES syscall table ($00:9A82, 82 entries). id = param-block byte 0 ($52).
+# dispatch = $8E64: LDA $0052 / ASL / JSR ($9A82,X).
+#
+# METHOD (per the derive-fresh discipline):
+#  - Every `addr` and the register fingerprint (`writes/reads`) come from Gemfire's own handlers
+#    via `KOEI_SNES_GAME=gemfire syscall_probe`. Names for hardware syscalls are read off the
+#    registers they write (VMDATAL->vram, M7*->mode7, APUIO*->sound, WRMPY/WRDIV->math).
+#  - $00-$44 align 1:1 with rot3k2-SNES by id + fingerprint + (often exact) instruction count
+#    ($09=168, $12=169, $1F=166, $32=313, $35=207, $40=157, $43=137 all identical) => same engine
+#    recompiled. Their names are ADOPTED from rot3k2 for cross-title consistency (a verified match,
+#    not a blind copy). Logic/WRAM syscalls keep low/med confidence pending a Gemfire WRAM pass.
+#  - $26 is a REPURPOSED slot (was rot3k2 sys_window_mask; here a pan/scroll descriptor builder).
+#  - $45-$51 are Gemfire-ONLY (rot3k2 stops at $44). They form a battle-animation / visual-effect
+#    subsystem (cf. archive modules sntanm1-5 / sendisp / senzen-sensou-sengo). Derived by disasm.
+# confidence: high (register-proven) / med (function clear, variant/params TBD) / low (WRAM-logic, pending).
+
+# ---- shared engine ABI, $00-$44 (adopted from rot3k2, fingerprint-verified) ----
+[[syscall]]
+id = 0x00
+addr = 0x800F
+name = "sys_full_init"
+category = "init"
+confidence = "high"
+note = "PPU:62 DMA:20 CPU:13 — full hardware init; = reset path reused"
+
+[[syscall]]
+id = 0x01
+addr = 0x8EC5
+name = "sys_set_bg_mode"
+category = "PPU"
+confidence = "high"
+note = "BGMODE, BGxSC, BG12/34NBA, OBSEL"
+
+[[syscall]]
+id = 0x02
+addr = 0x8F9C
+name = "sys_display_on"
+category = "PPU"
+confidence = "high"
+note = "INIDISP/TM/TS/HDMAEN/MDMAEN/SETINI"
+
+[[syscall]]
+id = 0x03
+addr = 0x9120
+name = "sys_palette_addr"
+category = "PPU/CGRAM"
+confidence = "med"
+note = "CGADD"
+
+[[syscall]]
+id = 0x04
+addr = 0x9158
+name = "sys_vram_write"
+category = "PPU/VRAM"
+confidence = "high"
+note = "VMADDL/VMAIN/VMDATAL"
+
+[[syscall]]
+id = 0x05
+addr = 0x91F5
+name = "sys_vram_write_b"
+category = "PPU/VRAM"
+confidence = "high"
+
+[[syscall]]
+id = 0x06
+addr = 0x924C
+name = "sys_vram_set_addr"
+category = "PPU/VRAM"
+confidence = "high"
+note = "VMADDL/VMAIN"
+
+[[syscall]]
+id = 0x07
+addr = 0x9277
+name = "sys_ptr_setup_a"
+category = "logic/ptr"
+confidence = "low"
+note = "45 insns (rot3k2 42)"
+
+[[syscall]]
+id = 0x08
+addr = 0x9293
+name = "sys_clear_oam"
+category = "logic/OAM"
+confidence = "high"
+note = "fills OAM shadow offscreen"
+
+[[syscall]]
+id = 0x09
+addr = 0x92CA
+name = "sys_build_oam"
+category = "PPU/OAM"
+confidence = "high"
+note = "OAMADDL + mul/div; 168 insns (=rot3k2)"
+
+[[syscall]]
+id = 0x0A
+addr = 0x941C
+name = "sys_ptr_setup_b"
+category = "logic/ptr"
+confidence = "low"
+note = "initializes pointer/param block $0B62/$0B64/$0B66/$0B6C, calls helper $93C8."
+
+[[syscall]]
+id = 0x0B
+addr = 0x9478
+name = "sys_vram_setaddr_1"
+category = "PPU/VRAM"
+confidence = "med"
+
+[[syscall]]
+id = 0x0C
+addr = 0x94C5
+name = "sys_vram_setaddr_2"
+category = "PPU/VRAM"
+confidence = "med"
+
+[[syscall]]
+id = 0x0D
+addr = 0x9511
+name = "sys_vram_setaddr_3"
+category = "PPU/VRAM"
+confidence = "med"
+
+[[syscall]]
+id = 0x0E
+addr = 0x953C
+name = "sys_vram_setaddr_4"
+category = "PPU/VRAM"
+confidence = "med"
+
+[[syscall]]
+id = 0x0F
+addr = 0x9567
+name = "sys_get_var"
+category = "logic/state"
+confidence = "high"
+note = "return $0B4B[p0*2] -> $68 (rot3k2); 7 insns (=rot3k2)"
+
+[[syscall]]
+id = 0x10
+addr = 0x9573
+name = "sys_wait_vblank"
+category = "logic/sync"
+confidence = "high"
+note = "12 insns (=rot3k2)"
+
+[[syscall]]
+id = 0x11
+addr = 0x958C
+name = "sys_set_scroll"
+category = "logic/state"
+confidence = "med"
+note = "20 insns (rot3k2 13)"
+
+[[syscall]]
+id = 0x12
+addr = 0xB53F
+name = "sys_div_calc_a"
+category = "logic/math"
+confidence = "med"
+note = "169 insns (=rot3k2)"
+
+[[syscall]]
+id = 0x13
+addr = 0x95B3
+name = "sys_div_calc_b"
+category = "logic/math"
+confidence = "med"
+note = "47 insns (=rot3k2)"
+
+[[syscall]]
+id = 0x14
+addr = 0x95C1
+name = "sys_set_layers"
+category = "PPU"
+confidence = "high"
+note = "TM/TS"
+
+[[syscall]]
+id = 0x15
+addr = 0x9DB2
+name = "sys_ppu_read"
+category = "PPU/read"
+confidence = "low"
+note = "reads PPU status/MPY, no writes"
+
+[[syscall]]
+id = 0x16
+addr = 0x95D4
+name = "sys_set_var79"
+category = "logic/state"
+confidence = "med"
+
+[[syscall]]
+id = 0x17
+addr = 0x9B3C
+name = "sys_mem_setup"
+category = "logic/mem"
+confidence = "med"
+note = "MVN src/dst/len setup"
+
+[[syscall]]
+id = 0x18
+addr = 0x9B56
+name = "sys_find_module"
+category = "logic/loader"
+confidence = "med"
+note = "archive name lookup: scans the $F800 directory for the module named at [$54], then JSR $9D14 to find its $1E00 runtime slot; returns slot -> $68. (This IS the routine games.toml labels loader=$9B64, whose real entry is $9B56.)"
+
+[[syscall]]
+id = 0x19
+addr = 0x9BCC
+name = "sys_zero_word"
+category = "logic/mem"
+confidence = "high"
+
+[[syscall]]
+id = 0x1A
+addr = 0x9BE6
+name = "sys_mem_op_b"
+category = "logic/mem"
+confidence = "low"
+
+[[syscall]]
+id = 0x1B
+addr = 0x9C4D
+name = "sys_copy_to_wram"
+category = "logic/mem"
+confidence = "high"
+note = "resource -> WRAM copy"
+
+[[syscall]]
+id = 0x1C
+addr = 0x9C65
+name = "sys_copy_block"
+category = "logic/mem"
+confidence = "high"
+
+[[syscall]]
+id = 0x1D
+addr = 0x9C7C
+name = "sys_copy_c"
+category = "logic/mem"
+confidence = "med"
+
+[[syscall]]
+id = 0x1E
+addr = 0x9C93
+name = "sys_copy_d"
+category = "logic/mem"
+confidence = "med"
+
+[[syscall]]
+id = 0x1F
+addr = 0x9CA2
+name = "sys_multiply"
+category = "CPU/math"
+confidence = "high"
+note = "WRMPYA/B; 166 insns (=rot3k2)"
+
+[[syscall]]
+id = 0x20
+addr = 0x9CB5
+name = "sys_copy_e"
+category = "logic/mem"
+confidence = "med"
+note = "74 insns (rot3k2 67)"
+
+[[syscall]]
+id = 0x21
+addr = 0x9CC6
+name = "sys_copy_f"
+category = "logic/mem"
+confidence = "med"
+
+[[syscall]]
+id = 0x22
+addr = 0x95DC
+name = "sys_screen_off"
+category = "PPU"
+confidence = "high"
+note = "INIDISP/NMITIMEN/TM/TS"
+
+[[syscall]]
+id = 0x23
+addr = 0x95F9
+name = "sys_screen_on"
+category = "PPU"
+confidence = "high"
+
+[[syscall]]
+id = 0x24
+addr = 0x9DCE
+name = "sys_mem_op_c"
+category = "logic/mem"
+confidence = "low"
+
+[[syscall]]
+id = 0x25
+addr = 0x9DE8
+name = "sys_set_mode38"
+category = "logic/state"
+confidence = "med"
+
+[[syscall]]
+id = 0x26
+addr = 0x9DFF
+name = "sys_scroll_path_a"
+category = "logic/anim"
+confidence = "med"
+note = "REPURPOSED vs rot3k2 (was sys_window_mask). Decomposes a move delta (params $56/$5A) into $7F-max steps, writing a step descriptor at $0DEC + a 3-byte dir/flag record at $0DE5 (dir bit $10). Target accum $0DE8. Matched pair with $50."
+
+[[syscall]]
+id = 0x27
+addr = 0x9FCE
+name = "sys_set_windows"
+category = "PPU/window"
+confidence = "high"
+note = "HDMAEN/TMW/TSW/WH0/WH1 — rot3k2's window setup + HDMA enable"
+
+[[syscall]]
+id = 0x28
+addr = 0xA04A
+name = "sys_set_anim_coords"
+category = "logic/anim"
+confidence = "med"
+note = "builds a $0E3C-$0E42 coord struct from game state $0B29/$0B32 (feeds the effect/anim region). 43 insns."
+
+[[syscall]]
+id = 0x29
+addr = 0xA1E3
+name = "sys_mode7_setup"
+category = "PPU/mode7"
+confidence = "high"
+note = "M7A-D/M7SEL/M7Y/BG1HOFS/BG1VOFS/BGMODE; 32 insns (=rot3k2)"
+
+[[syscall]]
+id = 0x2A
+addr = 0xA09B
+name = "sys_dma_vram_hi_a"
+category = "DMA/VRAM"
+confidence = "high"
+note = "high-byte plane (BBAD2=VMDATAH, VMAIN inc-after-high)"
+
+[[syscall]]
+id = 0x2B
+addr = 0xA112
+name = "sys_dma_vram_lo_a"
+category = "DMA/VRAM"
+confidence = "high"
+note = "low-byte plane (BBAD2=VMDATAL)"
+
+[[syscall]]
+id = 0x2C
+addr = 0xA270
+name = "sys_dma_vram_hi_b"
+category = "DMA/VRAM"
+confidence = "high"
+
+[[syscall]]
+id = 0x2D
+addr = 0xA27F
+name = "sys_dma_vram_lo_b"
+category = "DMA/VRAM"
+confidence = "high"
+
+[[syscall]]
+id = 0x2E
+addr = 0xA238
+name = "sys_mode7_center"
+category = "PPU/mode7"
+confidence = "high"
+note = "M7X/M7Y"
+
+[[syscall]]
+id = 0x2F
+addr = 0xA24F
+name = "sys_set_rect"
+category = "logic/state"
+confidence = "med"
+
+[[syscall]]
+id = 0x30
+addr = 0xA28E
+name = "sys_color_math"
+category = "PPU"
+confidence = "high"
+note = "CGADSUB/CGWSEL/COLDATA"
+
+[[syscall]]
+id = 0x31
+addr = 0xAFA2
+name = "sys_blit_setup"
+category = "logic/draw"
+confidence = "med"
+
+[[syscall]]
+id = 0x32
+addr = 0xAFE7
+name = "sys_blit_rect"
+category = "logic/draw"
+confidence = "high"
+note = "rectangular tilemap blit; 313 insns (=rot3k2)"
+
+[[syscall]]
+id = 0x33
+addr = 0xB43E
+name = "sys_calc_1"
+category = "CPU/math"
+confidence = "med"
+note = "WRMPYA"
+
+[[syscall]]
+id = 0x34
+addr = 0xB44F
+name = "sys_calc_2"
+category = "CPU/math"
+confidence = "med"
+
+[[syscall]]
+id = 0x35
+addr = 0xB534
+name = "sys_draw_op"
+category = "logic/draw"
+confidence = "med"
+note = "207 insns (=rot3k2)"
+
+[[syscall]]
+id = 0x36
+addr = 0xB698
+name = "sys_calc_3"
+category = "CPU/math"
+confidence = "med"
+note = "WRMPYA; 178 insns (=rot3k2)"
+
+[[syscall]]
+id = 0x37
+addr = 0xB6A3
+name = "sys_calc_4"
+category = "CPU/math"
+confidence = "med"
+note = "140 insns (=rot3k2)"
+
+[[syscall]]
+id = 0x38
+addr = 0xB7C4
+name = "sys_sound_mode"
+category = "logic/sound"
+confidence = "med"
+
+[[syscall]]
+id = 0x39
+addr = 0xB7DA
+name = "sys_calc_c"
+category = "logic/math"
+confidence = "low"
+
+[[syscall]]
+id = 0x3A
+addr = 0xB85A
+name = "sys_clear_oam_range"
+category = "logic/OAM"
+confidence = "high"
+
+[[syscall]]
+id = 0x3B
+addr = 0xB87A
+name = "sys_set_effect"
+category = "logic/anim"
+confidence = "med"
+note = "builds an 8-byte effect descriptor at $0DD7-$0DE0 (rot3k2's analog used $0CB7-$0CBF — Gemfire's anim region moved)."
+
+[[syscall]]
+id = 0x3C
+addr = 0xBB15
+name = "sys_music_play"
+category = "logic/sound"
+confidence = "high"
+
+[[syscall]]
+id = 0x3D
+addr = 0xBB27
+name = "sys_music_stop"
+category = "logic/sound"
+confidence = "high"
+
+[[syscall]]
+id = 0x3E
+addr = 0xBB36
+name = "sys_apu_poll"
+category = "APU"
+confidence = "med"
+
+[[syscall]]
+id = 0x3F
+addr = 0xBB43
+name = "sys_sfx_play"
+category = "logic/sound"
+confidence = "high"
+
+[[syscall]]
+id = 0x40
+addr = 0xBB5B
+name = "sys_sound_command"
+category = "APU"
+confidence = "high"
+note = "APUIO0-3; 157 insns (=rot3k2)"
+
+[[syscall]]
+id = 0x41
+addr = 0xBB66
+name = "sys_sound_load"
+category = "APU"
+confidence = "high"
+note = "APUIO0-3; 119 insns (=rot3k2)"
+
+[[syscall]]
+id = 0x42
+addr = 0xB8A7
+name = "sys_set_obj"
+category = "PPU/OAM"
+confidence = "high"
+note = "OBSEL"
+
+[[syscall]]
+id = 0x43
+addr = 0xB8DA
+name = "sys_divide"
+category = "CPU/math"
+confidence = "high"
+note = "WRDIVB/L; 137 insns (=rot3k2)"
+
+[[syscall]]
+id = 0x44
+addr = 0x961D
+name = "sys_get_status"
+category = "logic/state"
+confidence = "high"
+note = "return $0B27 -> $68 (rot3k2)"
+
+# ---- Gemfire-only, $45-$51 (rot3k2 stops at $44). Battle-animation / effect subsystem. ----
+[[syscall]]
+id = 0x45
+addr = 0x9645
+name = "sys_effect_register"
+category = "logic/anim"
+confidence = "med"
+note = "NEW. Registers a 6-param descriptor at $0E4F ($0E4F = active-slot flag). p0=$54 mode selector."
+
+[[syscall]]
+id = 0x46
+addr = 0x9692
+name = "sys_vram_write_c"
+category = "PPU/VRAM"
+confidence = "med"
+note = "NEW. VMADDL/VMAIN 127-insn VRAM writer."
+
+[[syscall]]
+id = 0x47
+addr = 0x96D2
+name = "sys_set_bgmode"
+category = "PPU"
+confidence = "high"
+note = "NEW. Quick BGMODE switch (5 insns)."
+
+[[syscall]]
+id = 0x48
+addr = 0xB8CB
+name = "sys_calc_div"
+category = "CPU/math"
+confidence = "med"
+note = "NEW. WRDIVB/L 104-insn divide calc."
+
+[[syscall]]
+id = 0x49
+addr = 0xA2A0
+name = "sys_effect_request"
+category = "logic/anim"
+confidence = "med"
+note = "NEW. Params -> $0E37+, sets bit $20 of request-flags $0DE4. Pairs with $4A."
+
+[[syscall]]
+id = 0x4A
+addr = 0xA2C6
+name = "sys_effect_cancel"
+category = "logic/anim"
+confidence = "med"
+note = "NEW. Clears request-flags $0DE4 (AND $C0), zeros $0E36. Cancels $49."
+
+[[syscall]]
+id = 0x4B
+addr = 0x96DD
+name = "sys_set_bg1_map"
+category = "PPU"
+confidence = "high"
+note = "NEW. BG1SC (BG1 tilemap base)."
+
+[[syscall]]
+id = 0x4C
+addr = 0x96F6
+name = "sys_decompress"
+category = "logic/gfx"
+confidence = "med"
+note = "NEW. Marshals src/dst/len (params $54/$56/$58 + SP) to the bitstream decompressor $9885 (control-byte ASL loop copying [$0E]->[$0A]). Unpacks compressed gfx (battle-anim resources)."
+
+[[syscall]]
+id = 0x4D
+addr = 0xB97B
+name = "sys_effect_place"
+category = "logic/anim"
+confidence = "med"
+note = "NEW. Transforms a coord via $9CD5 (fixed-pt: 15-bit mag + $8000 sign, add to base), then builds the $0CC7-$0CD3 effect descriptor + flips page flag $0B92/$0B93. Falls into $4E's body."
+
+[[syscall]]
+id = 0x4E
+addr = 0xB98C
+name = "sys_effect_place_lite"
+category = "logic/anim"
+confidence = "med"
+note = "NEW. Alt-entry INTO $4D at $B98C — skips the $9CD5 transform; builds the $0CC7 descriptor + page-flip only."
+
+[[syscall]]
+id = 0x4F
+addr = 0x9DF2
+name = "sys_window_logic"
+category = "PPU/window"
+confidence = "high"
+note = "NEW. WBGLOG/WOBJLOG — window-mask combine logic (AND/OR/XOR of window regions)."
+
+[[syscall]]
+id = 0x50
+addr = 0x9EE6
+name = "sys_scroll_path_b"
+category = "logic/anim"
+confidence = "med"
+note = "NEW. Sibling of $26 (same $7F-step decomposition), into buffer $0E12 + $0DE5 dir record (dir bit $40); accum $0DE9. The second axis/layer of the scroll-path pair."
+
+[[syscall]]
+id = 0x51
+addr = 0xA00C
+name = "sys_set_windows_hdma"
+category = "PPU/window"
+confidence = "high"
+note = "NEW. HDMAEN/TMW/TSW/WH0/WH1 — = $27 variant (HDMA-driven window)."
