@@ -7,17 +7,17 @@ entry:   ; $5303 (native trampoline; body +5)
 draw_gauge_bar:   ; $530C (native trampoline; body +5)
   $5311  push   #i8            
   $5313  push   #i16           
-  $5316  loadc   9             
+  $5316  push   #$9            
   $5317  push   #i8            
-  $5319  loadc   13            
+  $5319  push   #$D            
   $531A  hostcall                ; -> syscall_bridge
   $531E  load    fA[D]         
   $531F  brz                     ; -> $534A
-  $5321  loadc   3             
-  $5322  loadc   0             
+  $5321  ldC    #$3            
+  $5322  push   #$0            
   $5323  ldA    #i16           
   $5326  jmp                   
-  $5329  loadc   0             
+  $5329  push   #$0            
   $532A  ldA    #i16           
   $532D  op_B7                 
   $532F  op_B7                 
@@ -25,37 +25,37 @@ draw_gauge_bar:   ; $530C (native trampoline; body +5)
   $5334  push   #i8            
   $5336  hostcall                ; -> syscall_bridge
   $533A  push.w L              
-  $533D  loadc   0             
-  $533E  loadc   3             
-  $533F  loadc   3             
+  $533D  push   #$0            
+  $533E  push   #$3            
+  $533F  push   #$3            
   $5340  push   #i16           
   $5343  load    fA[C]         
   $5344  ldC    #i8            
   $5346  mul16                 
   $5347  addA   #i8            
   $5349  pushA                 
-  $534A  loadc   8             
+  $534A  push   #$8            
   $534B  push   #i8            
   $534D  hostcall                ; -> syscall_bridge
   $5351  ret                   
 
 build_castle_unit_list:   ; $5352 (native trampoline; body +5)
-  $5357  loadc   0             
+  $5357  ldA    #$0            
   $5358  stA.w  L              
   $535B  ldA.w  L              
-  $535E  loadc   2             
+  $535E  ldC    #$2            
   $535F  eq                    
   $5360  skipnz                
   $5363  ldA.w  L              
-  $5366  loadc   3             
+  $5366  ldC    #$3            
   $5367  eq                    
   $5368  brz                     ; -> $53DA
-  $536A  loadc   3             
-  $536B  loadc   1             
-  $536C  loadc   4             
+  $536A  ldC    #$3            
+  $536B  push   #$1            
+  $536C  push   #$4            
   $536D  jmp                   
-  $5370  loadc   1             
-  $5371  loadc   3             
+  $5370  push   #$1            
+  $5371  push   #$3            
   $5372  hostcall                ; -> call_overlay
   $5376  ldA.w  L              
   $5379  ret                   
@@ -63,7 +63,7 @@ build_castle_unit_list:   ; $5352 (native trampoline; body +5)
 build_castle_unit_list_b:   ; $537A (native trampoline; body +5)
   $537F  ldA    #i16           
   $5382  store   fA[9]         
-  $5383  loadc   0             
+  $5383  ldA    #$0            
   $5384  stA    g8             
   $5386  stA    g8             
   $5388  load    fA[C]         
@@ -71,14 +71,14 @@ build_castle_unit_list_b:   ; $537A (native trampoline; body +5)
   $538B  store   fA[A]         
   $538C  jmp                   
   $538F  load    fA[A]         
-  $5390  loadc   3             
+  $5390  addA   #$3            
   $5391  ldA.b[p]              
   $5392  load    fC[D]         
   $5393  and                   
   $5394  brz                     ; -> $533A
-  $5396  loadc   3             
+  $5396  ldC    #$3            
   $5397  load    fA[9]         
-  $5398  loadc   2             
+  $5398  addA   #$2            
   $5399  store   fA[9]         
   $539A  addA   #i8            
   $539C  pushA                 
@@ -92,22 +92,22 @@ build_castle_unit_list_b:   ; $537A (native trampoline; body +5)
   $53A7  stA    g8             
   $53A9  dec                   
   $53AA  load    fA[A]         
-  $53AB  loadc   4             
+  $53AB  addA   #$4            
   $53AC  store   fA[A]         
   $53AD  addA   #i8            
   $53AF  ldA    g8             
-  $53B1  loadc   5             
+  $53B1  ldC    #$5            
   $53B2  ge.u                  
   $53B3  skipnz                
   $53B6  load    fA[E]         
   $53B7  brz                     ; -> $53FE
-  $53B9  loadc   4             
-  $53BA  loadc   0             
+  $53B9  ldC    #$4            
+  $53BA  ldA    #$0            
   $53BB  stA    g8             
   $53BD  ldA    #i16           
   $53C0  store   fA[A]         
   $53C1  jmp                   
-  $53C4  loadc   4             
+  $53C4  push   #$4            
   $53C5  push    f[A]          
   $53C6  push   #i16           
   $53C9  hostcall                ; -> name_output
@@ -116,45 +116,45 @@ build_castle_unit_list_b:   ; $537A (native trampoline; body +5)
   $53D0  stA    g8             
   $53D2  dec                   
   $53D3  load    fA[A]         
-  $53D4  loadc   4             
+  $53D4  addA   #$4            
   $53D5  store   fA[A]         
   $53D6  addA   #i8            
   $53D8  ldA    g8             
-  $53DA  loadc   7             
+  $53DA  ldC    #$7            
   $53DB  ge.u                  
   $53DC  skipnz                
   $53DF  ldA    #i16           
   $53E2  store   fA[A]         
   $53E3  load    fA[C]         
-  $53E4  loadc   14            
+  $53E4  addA   #$E            
   $53E5  ldA.b[p]              
   $53E6  pushA                 
   $53E7  hostcall                ; -> rec_ptr_c039
   $53EB  store   fA[B]         
-  $53EC  loadc   0             
+  $53EC  ldA    #$0            
   $53ED  stA    g8             
-  $53EF  loadc   1             
+  $53EF  ldA    #$1            
   $53F0  jmp                   
   $53F3  ldA.b  L              
   $53F6  pushA                 
   $53F7  load    fA[B]         
-  $53F8  loadc   3             
+  $53F8  addA   #$3            
   $53F9  ldA.b[p]              
   $53FA  popC                  
   $53FB  and                   
   $53FC  brz                     ; -> $542F
-  $53FE  loadc   4             
+  $53FE  ldC    #$4            
   $53FF  ldA    g8             
-  $5401  loadc   6             
+  $5401  ldC    #$6            
   $5402  eq                    
   $5403  brz                     ; -> $5411
-  $5405  loadc   4             
+  $5405  ldC    #$4            
   $5406  push    f[A]          
   $5407  ldA    #i8            
   $5409  jmp                   
   $540C  push    f[A]          
   $540D  ldA    g8             
-  $540F  loadc   15            
+  $540F  addA   #$F            
   $5410  stA.b[pop]            
   $5411  load    fA[A]         
   $5412  inc                   
@@ -165,22 +165,22 @@ build_castle_unit_list_b:   ; $537A (native trampoline; body +5)
   $5417  hostcall                ; -> unit_field_get2
   $541B  stA.w[pop]            
   $541C  load    fA[A]         
-  $541D  loadc   3             
+  $541D  addA   #$3            
   $541E  pushA                 
-  $541F  loadc   1             
+  $541F  ldA    #$1            
   $5420  stA.b[pop]            
   $5421  ldA    g8             
   $5423  inc                   
   $5424  stA    g8             
   $5426  load    fA[9]         
-  $5427  loadc   2             
+  $5427  addA   #$2            
   $5428  store   fA[9]         
   $5429  addA   #i8            
   $542B  pushA                 
   $542C  load    fA[A]         
   $542D  stA.w[pop]            
   $542E  load    fA[A]         
-  $542F  loadc   4             
+  $542F  addA   #$4            
   $5430  store   fA[A]         
   $5431  ldA    g8             
   $5433  inc                   
@@ -190,31 +190,31 @@ build_castle_unit_list_b:   ; $537A (native trampoline; body +5)
   $543A  shl                   
   $543B  stA.b  L              
   $543E  ldA    g8             
-  $5440  loadc   7             
+  $5440  ldC    #$7            
   $5441  ge.u                  
   $5442  skipnz                
   $5445  push    f[9]          
-  $5446  loadc   0             
+  $5446  ldA    #$0            
   $5447  stA.w[pop]            
   $5448  ldA    g8             
   $544A  ret                   
 
 list_units_paged:   ; $544B (native trampoline; body +5)
-  $5450  loadc   0             
+  $5450  push   #$0            
   $5451  push   #i8            
-  $5453  loadc   13            
-  $5454  loadc   5             
+  $5453  push   #$D            
+  $5454  push   #$5            
   $5455  push   #i8            
-  $5457  loadc   3             
-  $5458  loadc   5             
+  $5457  push   #$3            
+  $5458  push   #$5            
   $5459  hostcall                ; -> syscall_bridge
-  $545D  loadc   6             
+  $545D  ldA    #$6            
   $545E  store   fA[7]         
   $545F  ldA.w  L              
   $5462  brz                     ; -> $53F4
-  $5464  loadc   4             
+  $5464  ldC    #$4            
   $5465  ldA.w  L              
-  $5468  loadc   14            
+  $5468  ldC    #$E            
   $5469  mul16                 
   $546A  ldC    #i16           
   $546D  add                   
@@ -230,31 +230,31 @@ list_units_paged:   ; $544B (native trampoline; body +5)
   $547F  pushA                 
   $5480  push   #i16             ; = page_d_d
   $5483  hostcall                ; -> format_print
-  $5487  loadc   2             
+  $5487  ldA    #$2            
   $5488  swapAC                
   $5489  load    fA[7]         
   $548A  add                   
   $548B  store   fA[7]         
-  $548C  loadc   1             
+  $548C  ldA    #$1            
   $548D  jmp                   
-  $5490  loadc   0             
+  $5490  ldA    #$0            
   $5491  store   fA[9]         
   $5492  ldA    #i16           
   $5495  store   fA[B]         
   $5496  jmp                   
   $5499  load    fA[B]         
-  $549A  loadc   2             
+  $549A  addA   #$2            
   $549B  store   fA[B]         
   $549C  addA   #i8            
   $549E  ldA.mem               
   $549F  store   fA[A]         
   $54A0  brz                     ; -> $546C
-  $54A2  loadc   4             
+  $54A2  ldC    #$4            
   $54A3  push    f[7]          
   $54A4  push   #i8            
   $54A6  hostcall                ; -> set_word_51F2
   $54AA  load    fA[A]         
-  $54AB  loadc   5             
+  $54AB  addA   #$5            
   $54AC  ldA.b[p]              
   $54AD  inc                   
   $54AE  pushA                 
@@ -263,7 +263,7 @@ list_units_paged:   ; $544B (native trampoline; body +5)
   $54B4  pushA                 
   $54B5  push   #i16             ; = 7s_2d
   $54B8  hostcall                ; -> format_print
-  $54BC  loadc   2             
+  $54BC  ldA    #$2            
   $54BD  swapAC                
   $54BE  load    fA[7]         
   $54BF  add                   
@@ -272,30 +272,30 @@ list_units_paged:   ; $544B (native trampoline; body +5)
   $54C2  inc                   
   $54C3  store   fA[9]         
   $54C4  load    fA[9]         
-  $54C5  loadc   8             
+  $54C5  ldC    #$8            
   $54C6  ge.u                  
   $54C7  skipnz                
   $54CA  ret                   
 
 unit_stat_screen:   ; $54CB (native trampoline; body +5)
   $54D0  push   #i8            
-  $54D2  loadc   8             
+  $54D2  push   #$8            
   $54D3  hostcall                ; -> anim_step
-  $54D7  loadc   0             
+  $54D7  push   #$0            
   $54D8  push   #i8            
-  $54DA  loadc   13            
-  $54DB  loadc   5             
+  $54DA  push   #$D            
+  $54DB  push   #$5            
   $54DC  push   #i8            
-  $54DE  loadc   3             
-  $54DF  loadc   5             
+  $54DE  push   #$3            
+  $54DF  push   #$5            
   $54E0  hostcall                ; -> syscall_bridge
-  $54E4  loadc   6             
+  $54E4  ldA    #$6            
   $54E5  store   fA[6]         
   $54E6  ldA.w  L              
   $54E9  brz                     ; -> $5502
-  $54EB  loadc   5             
+  $54EB  ldC    #$5            
   $54EC  ldA.w  L              
-  $54EF  loadc   14            
+  $54EF  ldC    #$E            
   $54F0  mul16                 
   $54F1  ldC    #i16           
   $54F4  add                   
@@ -311,33 +311,33 @@ unit_stat_screen:   ; $54CB (native trampoline; body +5)
   $5506  pushA                 
   $5507  push   #i16             ; = page_d_d_5EB6
   $550A  hostcall                ; -> format_print
-  $550E  loadc   2             
+  $550E  ldA    #$2            
   $550F  swapAC                
   $5510  load    fA[6]         
   $5511  add                   
   $5512  store   fA[6]         
-  $5513  loadc   1             
+  $5513  ldA    #$1            
   $5514  jmp                   
-  $5517  loadc   0             
+  $5517  ldA    #$0            
   $5518  store   fA[8]         
   $5519  ldA    #i16           
   $551C  store   fA[B]         
   $551D  jmp                   
   $5520  load    fA[B]         
-  $5521  loadc   2             
+  $5521  addA   #$2            
   $5522  store   fA[B]         
   $5523  addA   #i8            
   $5525  ldA.mem               
   $5526  store   fA[A]         
   $5527  brz                     ; -> $54BD
-  $5529  loadc   5             
+  $5529  ldC    #$5            
   $552A  push    f[A]          
   $552B  hostcall                ; -> unit_class
   $552F  store   fA[9]         
   $5530  ldC    #i16           
   $5533  ne                    
   $5534  brz                     ; -> $55A8
-  $5536  loadc   5             
+  $5536  ldC    #$5            
   $5537  push    f[9]          
   $5538  push    f[6]          
   $5539  push   #i8            
@@ -350,7 +350,7 @@ unit_stat_screen:   ; $54CB (native trampoline; body +5)
   $554A  add                   
   $554B  ldA.b[p]              
   $554C  brz                     ; -> $55B4
-  $554E  loadc   5             
+  $554E  ldC    #$5            
   $554F  load    fA[9]         
   $5550  ldC    #i16           
   $5553  add                   
@@ -375,7 +375,7 @@ unit_stat_screen:   ; $54CB (native trampoline; body +5)
   $557E  pushA                 
   $557F  push   #i16           
   $5582  hostcall                ; -> format_print
-  $5586  loadc   2             
+  $5586  ldA    #$2            
   $5587  swapAC                
   $5588  load    fA[6]         
   $5589  add                   
@@ -384,7 +384,7 @@ unit_stat_screen:   ; $54CB (native trampoline; body +5)
   $558C  inc                   
   $558D  store   fA[8]         
   $558E  load    fA[8]         
-  $558F  loadc   8             
+  $558F  ldC    #$8            
   $5590  ge.u                  
   $5591  skipnz                
   $5594  ret                   
@@ -392,14 +392,14 @@ unit_stat_screen:   ; $54CB (native trampoline; body +5)
 unit_stat_screen_b:   ; $5595 (native trampoline; body +5)
   $559A  ldA.w  L              
   $559D  brz                     ; -> $555A
-  $559F  loadc   5             
+  $559F  ldC    #$5            
   $55A0  ldA.w  L              
   $55A3  ldC.w  L              
   $55A6  eq                    
   $55A7  brz                     ; -> $5560
-  $55A9  loadc   5             
+  $55A9  ldC    #$5            
   $55AA  ldA.w  L              
-  $55AD  loadc   7             
+  $55AD  ldC    #$7            
   $55AE  mul16                 
   $55AF  pushA                 
   $55B0  load    fA[C]         
@@ -407,35 +407,35 @@ unit_stat_screen_b:   ; $5595 (native trampoline; body +5)
   $55B2  sub                   
   $55B3  inc                   
   $55B4  jmp                   
-  $55B7  loadc   8             
+  $55B7  ldA    #$8            
   $55B8  jmp                   
   $55BB  load    fA[C]         
   $55BC  store   fA[A]         
   $55BD  push    f[A]          
-  $55BE  loadc   2             
-  $55BF  loadc   0             
-  $55C0  loadc   6             
+  $55BE  push   #$2            
+  $55BF  push   #$0            
+  $55C0  push   #$6            
   $55C1  push   #i8            
   $55C3  hostcall                ; -> menu_select
   $55C7  store   fA[B]         
   $55C8  ldC    #i8            
   $55CA  eq                    
   $55CB  brz                     ; -> $559D
-  $55CD  loadc   5             
-  $55CE  loadc   0             
+  $55CD  ldC    #$5            
+  $55CE  ldA    #$0            
   $55CF  ret                   
   $55D0  load    fA[B]         
   $55D1  skipnz                
   $55D4  ldA.w  L              
   $55D7  brz                     ; -> $55CF
-  $55D9  loadc   5             
+  $55D9  ldC    #$5            
   $55DA  ldA.w  L              
   $55DD  inc                   
   $55DE  ldC.w  L              
   $55E1  le.u                  
   $55E2  brz                     ; -> $55CD
-  $55E4  loadc   5             
-  $55E5  loadc   0             
+  $55E4  ldC    #$5            
+  $55E5  ldA    #$0            
   $55E6  jmp                   
   $55E9  ldA.w  L              
   $55EC  inc                   
@@ -444,9 +444,9 @@ unit_stat_screen_b:   ; $5595 (native trampoline; body +5)
   $55F3  jmp                   
   $55F6  ldA.w  L              
   $55F9  brz                     ; -> $5602
-  $55FB  loadc   6             
+  $55FB  ldC    #$6            
   $55FC  ldA.w  L              
-  $55FF  loadc   7             
+  $55FF  ldC    #$7            
   $5600  mul16                 
   $5601  load    fC[B]         
   $5602  add                   
@@ -468,7 +468,7 @@ draw_unit_detail:   ; $5611 (native trampoline; body +5)
   $561B  load    fA[C]         
   $561C  ldA.b[p]              
   $561D  stA.b  L              
-  $5620  loadc   1             
+  $5620  push   #$1            
   $5621  ldA    g16'           
   $5624  pushA                 
   $5625  load    fA[C]         
@@ -479,32 +479,32 @@ draw_unit_detail:   ; $5611 (native trampoline; body +5)
   $562E  pushA                 
   $562F  hostcall                ; -> name_output
   $5633  ldA.b  L              
-  $5636  loadc   12            
+  $5636  ldC    #$C            
   $5637  and                   
-  $5638  loadc   2             
+  $5638  ldC    #$2            
   $5639  shr                   
   $563A  stA.b  L              
-  $563D  loadc   8             
-  $563E  loadc   13            
-  $563F  loadc   6             
-  $5640  loadc   2             
+  $563D  push   #$8            
+  $563E  push   #$D            
+  $563F  push   #$6            
+  $5640  push   #$2            
   $5641  hostcall                ; -> draw_two
-  $5645  loadc   8             
-  $5646  loadc   13            
-  $5647  loadc   14            
-  $5648  loadc   2             
+  $5645  push   #$8            
+  $5646  push   #$D            
+  $5647  push   #$E            
+  $5648  push   #$2            
   $5649  hostcall                ; -> draw_two
-  $564D  loadc   1             
+  $564D  push   #$1            
   $564E  ldA.b  L              
   $5651  addA   #i8            
   $5653  pushA                 
-  $5654  loadc   6             
-  $5655  loadc   2             
+  $5654  push   #$6            
+  $5655  push   #$2            
   $5656  hostcall                ; -> draw_status_panel
   $565A  ldA.b  L              
   $565D  pushA                 
-  $565E  loadc   13            
-  $565F  loadc   3             
+  $565E  push   #$D            
+  $565F  push   #$3            
   $5660  hostcall                ; -> draw_icon
   $5664  ldA.b  L              
   $5667  pushA                 
@@ -514,17 +514,17 @@ draw_unit_detail:   ; $5611 (native trampoline; body +5)
   $5671  pushA                 
   $5672  push   #i16           
   $5675  hostcall                ; -> format_print
-  $5679  loadc   10            
-  $567A  loadc   8             
-  $567B  loadc   8             
+  $5679  push   #$A            
+  $567A  push   #$8            
+  $567B  push   #$8            
   $567C  hostcall                ; -> draw_cursor_sprite
   $5680  load    fA[C]         
-  $5681  loadc   3             
+  $5681  addA   #$3            
   $5682  ldA.b[p]              
-  $5683  loadc   1             
+  $5683  ldC    #$1            
   $5684  and                   
   $5685  brz                     ; -> $561D
-  $5687  loadc   6             
+  $5687  ldC    #$6            
   $5688  load    fA[C]         
   $5689  inc                   
   $568A  ldA.mem               
@@ -534,9 +534,9 @@ draw_unit_detail:   ; $5611 (native trampoline; body +5)
   $5693  jmp                   
   $5696  push   #i16           
   $5699  hostcall                ; -> print_string
-  $569D  loadc   11            
-  $569E  loadc   10            
-  $569F  loadc   8             
+  $569D  push   #$B            
+  $569E  push   #$A            
+  $569F  push   #$8            
   $56A0  hostcall                ; -> draw_cursor_sprite
   $56A4  ldA.b  L              
   $56A7  pushA                 
@@ -556,37 +556,37 @@ draw_unit_detail:   ; $5611 (native trampoline; body +5)
 
 print_unit_stats:   ; $56C6 (native trampoline; body +5)
   $56CB  ldA.w  L              
-  $56CE  loadc   2             
+  $56CE  addA   #$2            
   $56CF  ldA.mem               
   $56D0  pushA                 
   $56D1  push   #i16           
   $56D4  hostcall                ; -> format_print
   $56D8  ldA.w  L              
-  $56DB  loadc   4             
+  $56DB  addA   #$4            
   $56DC  ldA.mem               
   $56DD  pushA                 
   $56DE  push   #i16           
   $56E1  hostcall                ; -> format_print
   $56E5  ldA.w  L              
-  $56E8  loadc   6             
+  $56E8  addA   #$6            
   $56E9  ldA.mem               
   $56EA  pushA                 
   $56EB  push   #i16           
   $56EE  hostcall                ; -> format_print
   $56F2  ldA.w  L              
-  $56F5  loadc   8             
+  $56F5  addA   #$8            
   $56F6  ldA.b[p]              
   $56F7  pushA                 
   $56F8  push   #i16           
   $56FB  hostcall                ; -> format_print
   $56FF  ldA.w  L              
-  $5702  loadc   9             
+  $5702  addA   #$9            
   $5703  ldA.b[p]              
   $5704  pushA                 
   $5705  push   #i16           
   $5708  hostcall                ; -> format_print
   $570C  ldA.w  L              
-  $570F  loadc   10            
+  $570F  addA   #$A            
   $5710  ldA.b[p]              
   $5711  pushA                 
   $5712  push   #i16           
@@ -595,14 +595,14 @@ print_unit_stats:   ; $56C6 (native trampoline; body +5)
 
 inc_unit_field:   ; $571A (native trampoline; body +5)
   $571F  ldA.w  L              
-  $5722  loadc   13            
+  $5722  addA   #$D            
   $5723  pushA                 
   $5724  ldA.b[p]              
   $5725  inc                   
   $5726  stA.b[pop]            
   $5727  push    f[C]          
   $5728  ldA.w  L              
-  $572B  loadc   11            
+  $572B  addA   #$B            
   $572C  popC                  
   $572D  pushA                 
   $572E  ldA.mem               
@@ -611,21 +611,21 @@ inc_unit_field:   ; $571A (native trampoline; body +5)
   $5731  ret                   
 
 list_castle_officers:   ; $5732 (native trampoline; body +5)
-  $5737  loadc   0             
+  $5737  ldA    #$0            
   $5738  store   fA[B]         
-  $5739  loadc   0             
+  $5739  ldA    #$0            
   $573A  stA    g8             
   $573C  ldA    #i8            
   $573E  jmp                   
   $5741  ldA.b  L              
   $5744  pushA                 
   $5745  load    fA[C]         
-  $5746  loadc   3             
+  $5746  addA   #$3            
   $5747  ldA.b[p]              
   $5748  popC                  
   $5749  and                   
   $574A  brz                     ; -> $579C
-  $574C  loadc   7             
+  $574C  ldC    #$7            
   $574D  load    fA[B]         
   $574E  inc                   
   $574F  store   fA[B]         
@@ -634,11 +634,11 @@ list_castle_officers:   ; $5732 (native trampoline; body +5)
   $5753  stA    g8             
   $5755  dec                   
   $5756  ldA.b  L              
-  $5759  loadc   1             
+  $5759  ldC    #$1            
   $575A  shr                   
   $575B  stA.b  L              
   $575E  ldA    g8             
-  $5760  loadc   7             
+  $5760  ldC    #$7            
   $5761  ge.u                  
   $5762  skipnz                
   $5765  load    fA[B]         
@@ -649,22 +649,22 @@ list_castle_officers_b:   ; $5767 (native trampoline; body +5)
   $576D  ldA.mem               
   $576E  skipnz                
   $5771  load    fA[D]         
-  $5772  loadc   14            
+  $5772  addA   #$E            
   $5773  ldA.b[p]              
   $5774  pushA                 
   $5775  hostcall                ; -> castle_field
-  $5779  loadc   3             
+  $5779  addA   #$3            
   $577A  ldA.b[p]              
-  $577B  loadc   1             
+  $577B  ldC    #$1            
   $577C  shr                   
   $577D  jmp                   
   $5780  load    fA[D]         
   $5781  ldA.mem               
-  $5782  loadc   3             
+  $5782  addA   #$3            
   $5783  ldA.b[p]              
   $5784  stA.b  L              
   $5787  load    fA[C]         
-  $5788  loadc   13            
+  $5788  ldC    #$D            
   $5789  mul16                 
   $578A  ldC    #i16           
   $578D  add                   
@@ -673,70 +673,70 @@ list_castle_officers_b:   ; $5767 (native trampoline; body +5)
   $5790  load    fA[D]         
   $5791  stA.w[pop]            
   $5792  load    fA[B]         
-  $5793  loadc   2             
+  $5793  addA   #$2            
   $5794  pushA                 
   $5795  load    fA[D]         
   $5796  ldA.mem               
   $5797  stA.w[pop]            
   $5798  load    fA[B]         
-  $5799  loadc   4             
+  $5799  addA   #$4            
   $579A  pushA                 
   $579B  load    fA[F]         
   $579C  stA.w[pop]            
   $579D  load    fA[B]         
-  $579E  loadc   6             
+  $579E  addA   #$6            
   $579F  pushA                 
   $57A0  ldA    g8             
   $57A2  stA.w[pop]            
   $57A3  load    fA[B]         
-  $57A4  loadc   8             
+  $57A4  addA   #$8            
   $57A5  pushA                 
   $57A6  ldA.b  L              
   $57A9  stA.b[pop]            
   $57AA  load    fA[C]         
-  $57AB  loadc   1             
+  $57AB  ldC    #$1            
   $57AC  eq                    
   $57AD  brz                     ; -> $576D
-  $57AF  loadc   7             
+  $57AF  ldC    #$7            
   $57B0  ldA    g8             
   $57B2  brz                     ; -> $5772
-  $57B4  loadc   7             
-  $57B5  loadc   4             
+  $57B4  ldC    #$7            
+  $57B5  push   #$4            
   $57B6  load    fA[B]         
-  $57B7  loadc   9             
+  $57B7  addA   #$9            
   $57B8  pushA                 
   $57B9  push   g8             
   $57BB  jmp                   
-  $57BE  loadc   4             
+  $57BE  push   #$4            
   $57BF  load    fA[B]         
-  $57C0  loadc   9             
+  $57C0  addA   #$9            
   $57C1  pushA                 
   $57C2  push   #i16           
   $57C5  hostcall                ; -> name_output
   $57C9  push    f[E]          
   $57CA  load    fA[D]         
-  $57CB  loadc   2             
+  $57CB  addA   #$2            
   $57CC  pushA                 
   $57CD  hostcall                ; -> $439D
   $57D1  push    f[F]          
   $57D2  load    fA[D]         
-  $57D3  loadc   4             
+  $57D3  addA   #$4            
   $57D4  pushA                 
   $57D5  hostcall                ; -> $439D
   $57D9  push   g8             
   $57DB  load    fA[D]         
-  $57DC  loadc   6             
+  $57DC  addA   #$6            
   $57DD  pushA                 
   $57DE  hostcall                ; -> $439D
   $57E2  load    fA[C]         
-  $57E3  loadc   1             
+  $57E3  ldC    #$1            
   $57E4  eq                    
   $57E5  brz                     ; -> $57DE
-  $57E7  loadc   7             
+  $57E7  ldC    #$7            
   $57E8  ldA    g8             
   $57EA  brz                     ; -> $57E3
-  $57EC  loadc   7             
-  $57ED  loadc   4             
+  $57EC  ldC    #$7            
+  $57ED  push   #$4            
   $57EE  push   g8             
   $57F0  push   #i16           
   $57F3  hostcall                ; -> name_output
@@ -745,37 +745,37 @@ list_castle_officers_b:   ; $5767 (native trampoline; body +5)
 list_names:   ; $57F8 (native trampoline; body +5)
   $57FD  load    fA[C]         
   $57FE  brz                     ; -> $5831
-  $5800  loadc   8             
-  $5801  loadc   0             
+  $5800  ldC    #$8            
+  $5801  ldA    #$0            
   $5802  store   fA[B]         
   $5803  load    fA[D]         
   $5804  addA   #i8            
   $5806  store   fA[A]         
   $5807  jmp                   
   $580A  load    fA[A]         
-  $580B  loadc   3             
+  $580B  addA   #$3            
   $580C  ldA.b[p]              
-  $580D  loadc   3             
+  $580D  ldC    #$3            
   $580E  and                   
   $580F  brz                     ; -> $5832
-  $5811  loadc   8             
+  $5811  ldC    #$8            
   $5812  load    fA[B]         
   $5813  inc                   
   $5814  store   fA[B]         
   $5815  dec                   
   $5816  load    fA[A]         
-  $5817  loadc   4             
+  $5817  addA   #$4            
   $5818  store   fA[A]         
   $5819  addA   #i8            
   $581B  load    fA[B]         
-  $581C  loadc   5             
+  $581C  ldC    #$5            
   $581D  ge.u                  
   $581E  skipnz                
-  $5821  loadc   4             
+  $5821  push   #$4            
   $5822  push    f[A]          
   $5823  push    f[C]          
   $5824  hostcall                ; -> name_output
-  $5828  loadc   4             
+  $5828  push   #$4            
   $5829  push    f[C]          
   $582A  push   #i16           
   $582D  hostcall                ; -> name_output
@@ -784,35 +784,35 @@ list_names:   ; $57F8 (native trampoline; body +5)
 show_lord_stats:   ; $5832 (native trampoline; body +5)
   $5837  push    f[C]          
   $5838  ldA.w  L              
-  $583B  loadc   2             
+  $583B  addA   #$2            
   $583C  pushA                 
   $583D  hostcall                ; -> $439D
   $5841  push   #i16           
   $5844  push    f[C]          
   $5845  ldA    g8             
-  $5847  loadc   2             
+  $5847  addA   #$2            
   $5848  pushA                 
   $5849  hostcall                ; -> stat_add_cap_w
   $584D  push    f[D]          
   $584E  ldA.w  L              
-  $5851  loadc   4             
+  $5851  addA   #$4            
   $5852  pushA                 
   $5853  hostcall                ; -> $439D
   $5857  push   #i16           
   $585A  push    f[D]          
   $585B  ldA    g8             
-  $585D  loadc   4             
+  $585D  addA   #$4            
   $585E  pushA                 
   $585F  hostcall                ; -> stat_add_cap_w
   $5863  push    f[E]          
   $5864  ldA.w  L              
-  $5867  loadc   6             
+  $5867  addA   #$6            
   $5868  pushA                 
   $5869  hostcall                ; -> $439D
   $586D  push   #i16           
   $5870  push    f[E]          
   $5871  ldA    g8             
-  $5873  loadc   6             
+  $5873  addA   #$6            
   $5874  pushA                 
   $5875  hostcall                ; -> stat_add_cap_w
   $5879  push   g8             
@@ -821,27 +821,27 @@ show_lord_stats:   ; $5832 (native trampoline; body +5)
   $5880  push   g8             
   $5882  hostcall                ; -> rec_field_is_ff
   $5886  brz                     ; -> $583A
-  $5888  loadc   8             
+  $5888  ldC    #$8            
   $5889  ldA.w  L              
-  $588C  loadc   14            
+  $588C  addA   #$E            
   $588D  ldA.b[p]              
   $588E  pushA                 
   $588F  hostcall                ; -> castle_field
   $5893  store   fA[B]         
   $5894  push   #i8            
-  $5896  loadc   3             
+  $5896  push   #$3            
   $5897  load    fA[B]         
-  $5898  loadc   9             
+  $5898  addA   #$9            
   $5899  pushA                 
   $589A  hostcall                ; -> field_add_cap
   $589E  push   g8             
-  $58A0  loadc   0             
+  $58A0  ldA    #$0            
   $58A1  stA.w[pop]            
   $58A2  ldA    g8             
-  $58A4  loadc   14            
+  $58A4  addA   #$E            
   $58A5  pushA                 
   $58A6  ldA.w  L              
-  $58A9  loadc   14            
+  $58A9  addA   #$E            
   $58AA  ldA.b[p]              
   $58AB  stA.b[pop]            
   $58AC  push   g8             
@@ -851,26 +851,26 @@ show_lord_stats:   ; $5832 (native trampoline; body +5)
 adjust_lord_stat:   ; $58B3 (native trampoline; body +5)
   $58B8  load    fA[C]         
   $58B9  brz                     ; -> $588B
-  $58BB  loadc   8             
+  $58BB  ldC    #$8            
   $58BC  load    fA[D]         
-  $58BD  loadc   2             
+  $58BD  addA   #$2            
   $58BE  pushA                 
   $58BF  push    f[E]          
   $58C0  hostcall                ; -> rec_idx_c039
   $58C4  stA.b[pop]            
   $58C5  load    fA[E]         
-  $58C6  loadc   2             
+  $58C6  addA   #$2            
   $58C7  pushA                 
   $58C8  push    f[D]          
   $58C9  hostcall                ; -> rec_idx_c039
   $58CD  jmp                   
   $58D0  load    fA[D]         
-  $58D1  loadc   2             
+  $58D1  addA   #$2            
   $58D2  pushA                 
   $58D3  ldA    #i16           
   $58D6  stA.b[pop]            
   $58D7  load    fA[E]         
-  $58D8  loadc   2             
+  $58D8  addA   #$2            
   $58D9  pushA                 
   $58DA  ldA    #i16           
   $58DD  stA.b[pop]            
@@ -899,16 +899,16 @@ show_province_msg:   ; $58F5 (native trampoline; body +5)
 
 check_castle_owner:   ; $5912 (native trampoline; body +5)
   $5917  load    fA[E]         
-  $5918  loadc   2             
+  $5918  addA   #$2            
   $5919  ldA.b[p]              
   $591A  ldC    #i16           
   $591D  eq                    
   $591E  brz                     ; -> $5945
-  $5920  loadc   9             
-  $5921  loadc   0             
+  $5920  ldC    #$9            
+  $5921  ldA    #$0            
   $5922  jmp                   
   $5925  load    fA[E]         
-  $5926  loadc   2             
+  $5926  addA   #$2            
   $5927  ldA.b[p]              
   $5928  pushA                 
   $5929  hostcall                ; -> rec_ptr_c039
@@ -925,7 +925,7 @@ check_castle_owner:   ; $5912 (native trampoline; body +5)
   $5944  stA    g8             
   $5946  load    fA[B]         
   $5947  skipnz                
-  $594A  loadc   0             
+  $594A  ldA    #$0            
   $594B  jmp                   
   $594E  push    f[B]          
   $594F  hostcall                ; -> rec_idx_c039
@@ -946,7 +946,7 @@ check_castle_owner:   ; $5912 (native trampoline; body +5)
   $596B  store   fA[7]         
   $596C  load    fA[B]         
   $596D  skipnz                
-  $5970  loadc   0             
+  $5970  ldA    #$0            
   $5971  jmp                   
   $5974  load    fA[B]         
   $5975  inc                   
@@ -954,13 +954,13 @@ check_castle_owner:   ; $5912 (native trampoline; body +5)
   $5977  pushA                 
   $5978  hostcall                ; -> rec_ptr_c0b1
   $597C  store   fA[6]         
-  $597D  loadc   0             
+  $597D  ldA    #$0            
   $597E  stA    g8             
   $5980  load    fA[C]         
   $5981  skipnz                
   $5984  ldA    g8             
   $5986  brz                     ; -> $5920
-  $5988  loadc   9             
+  $5988  ldC    #$9            
   $5989  push   #i8            
   $598B  hostcall                ; -> show_status_msg
   $598F  push    f[D]          
@@ -969,24 +969,24 @@ check_castle_owner:   ; $5912 (native trampoline; body +5)
   $5995  call.n                  ; -> draw_prompt_box
   $5998  push    f[E]          
   $5999  push    f[D]          
-  $599A  loadc   0             
+  $599A  push   #$0            
   $599B  jmp                   
   $599E  ldA    g8             
   $59A0  brz                     ; -> $59F3
-  $59A2  loadc   10            
+  $59A2  ldC    #$A            
   $59A3  load    fA[E]         
   $59A4  inc                   
   $59A5  ldA.b[p]              
   $59A6  pushA                 
   $59A7  hostcall                ; -> rec_ptr_c0b1
-  $59AB  loadc   5             
+  $59AB  addA   #$5            
   $59AC  ldA.b[p]              
   $59AD  pushA                 
   $59AE  hostcall                ; -> rec_ptr_lord
   $59B2  store   fA[A]         
   $59B3  push    f[A]          
   $59B4  push.w L              
-  $59B7  loadc   1             
+  $59B7  push   #$1            
   $59B8  hostcall                ; -> show_two_lords
   $59BC  push    f[7]          
   $59BD  hostcall                ; -> show_message_prompt
@@ -1000,26 +1000,26 @@ check_castle_owner:   ; $5912 (native trampoline; body +5)
   $59D3  call.n                  ; -> poll_cursor
   $59D6  push   #i16             ; = what_shall_we_do_n_refuse_ac
   $59D9  hostcall                ; -> show_prompt
-  $59DD  loadc   2             
-  $59DE  loadc   0             
-  $59DF  loadc   8             
+  $59DD  push   #$2            
+  $59DE  push   #$0            
+  $59DF  push   #$8            
   $59E0  push   #i8            
-  $59E2  loadc   2             
+  $59E2  push   #$2            
   $59E3  hostcall                ; -> menu_select
   $59E7  stA    g8             
   $59E9  ldA    g8             
   $59EB  ldC    #i8            
   $59ED  ne                    
   $59EE  brz                     ; -> $59AC
-  $59F0  loadc   9             
+  $59F0  ldC    #$9            
   $59F1  ldA    g8             
-  $59F3  loadc   1             
+  $59F3  ldC    #$1            
   $59F4  eq                    
   $59F5  brz                     ; -> $5A1D
-  $59F7  loadc   10            
+  $59F7  ldC    #$A            
   $59F8  load    fA[B]         
   $59F9  brz                     ; -> $5A21
-  $59FB  loadc   10            
+  $59FB  ldC    #$A            
   $59FC  push    f[B]          
   $59FD  hostcall                ; -> rec_idx_c039
   $5A01  pushA                 
@@ -1029,20 +1029,20 @@ check_castle_owner:   ; $5912 (native trampoline; body +5)
   $5A0A  hostcall                ; -> show_prompt_str
   $5A0E  call.n                  ; -> yea_nay_menu
   $5A11  brz                     ; -> $59CF
-  $5A13  loadc   9             
+  $5A13  ldC    #$9            
   $5A14  push    f[B]          
   $5A15  push    f[E]          
-  $5A16  loadc   0             
+  $5A16  push   #$0            
   $5A17  hostcall                ; -> adjust_lord_stat
   $5A1B  ldA    g8             
   $5A1D  brz                     ; -> $5A45
-  $5A1F  loadc   10            
+  $5A1F  ldC    #$A            
   $5A20  push    f[E]          
   $5A21  push    f[6]          
   $5A22  hostcall                ; -> show_province_msg
   $5A26  ldA    g8             
   $5A28  brz                     ; -> $5A6A
-  $5A2A  loadc   10            
+  $5A2A  ldC    #$A            
   $5A2B  push    f[D]          
   $5A2C  hostcall                ; -> rec_idx_c039
   $5A30  pushA                 
@@ -1053,9 +1053,9 @@ check_castle_owner:   ; $5912 (native trampoline; body +5)
   $5A3D  jmp                   
   $5A40  push   #i16           
   $5A43  hostcall                ; -> show_prompt
-  $5A47  loadc   0             
-  $5A48  loadc   0             
-  $5A49  loadc   0             
+  $5A47  push   #$0            
+  $5A48  push   #$0            
+  $5A49  push   #$0            
   $5A4A  hostcall                ; -> show_two_lords
   $5A4E  jmp                   
   $5A51  push    f[D]          
@@ -1068,7 +1068,7 @@ check_castle_owner:   ; $5912 (native trampoline; body +5)
   $5A5E  load    fC[4]         
   $5A5F  le.s                  
   $5A60  brz                     ; -> $5ACA
-  $5A62  loadc   10            
+  $5A62  ldC    #$A            
   $5A63  load    fA[5]         
   $5A64  load    fC[4]         
   $5A65  jmp                   
@@ -1077,52 +1077,52 @@ check_castle_owner:   ; $5912 (native trampoline; body +5)
   $5A6A  sub                   
   $5A6B  store   fA[3]         
   $5A6C  load    fA[7]         
-  $5A6D  loadc   4             
+  $5A6D  addA   #$4            
   $5A6E  ldA.b[p]              
   $5A6F  pushA                 
   $5A70  load    fA[8]         
-  $5A71  loadc   4             
+  $5A71  addA   #$4            
   $5A72  ldA.b[p]              
   $5A73  popC                  
   $5A74  lt.u                  
   $5A75  brz                     ; -> $5AF5
-  $5A77  loadc   10            
+  $5A77  ldC    #$A            
   $5A78  load    fA[3]         
-  $5A79  loadc   2             
+  $5A79  ldC    #$2            
   $5A7A  gt.s                  
   $5A7B  skipnz                
-  $5A7E  loadc   0             
+  $5A7E  ldA    #$0            
   $5A7F  jmp                   
-  $5A82  loadc   1             
+  $5A82  ldA    #$1            
   $5A83  stA    g8             
   $5A85  brz                     ; -> $5A28
-  $5A87  loadc   10            
+  $5A87  ldC    #$A            
   $5A88  load    fA[B]         
   $5A89  brz                     ; -> $5A2C
-  $5A8B  loadc   10            
+  $5A8B  ldC    #$A            
   $5A8C  push    f[B]          
   $5A8D  push    f[E]          
-  $5A8E  loadc   0             
+  $5A8E  push   #$0            
   $5A8F  hostcall                ; -> adjust_lord_stat
   $5A93  ldA    g8             
   $5A95  brz                     ; -> $5A38
-  $5A97  loadc   10            
+  $5A97  ldC    #$A            
   $5A98  push    f[E]          
   $5A99  push    f[6]          
   $5A9A  hostcall                ; -> show_province_msg
   $5A9E  call.n                  ; -> draw_prompt_box
   $5AA1  ldA    g8             
   $5AA3  brz                     ; -> $5A52
-  $5AA5  loadc   10            
+  $5AA5  ldC    #$A            
   $5AA6  push    f[E]          
   $5AA7  push    f[D]          
-  $5AA8  loadc   1             
+  $5AA8  push   #$1            
   $5AA9  hostcall                ; -> adjust_lord_stat
   $5AAD  ldA    g8             
   $5AAF  ret                   
 
 scan_lords:   ; $5AB0 (native trampoline; body +5)
-  $5AB5  loadc   0             
+  $5AB5  ldA    #$0            
   $5AB6  store   fA[9]         
   $5AB7  store   fA[A]         
   $5AB8  ldA    #i16           
@@ -1131,12 +1131,12 @@ scan_lords:   ; $5AB0 (native trampoline; body +5)
   $5ABF  ldA.b  L              
   $5AC2  pushA                 
   $5AC3  load    fA[B]         
-  $5AC4  loadc   14            
+  $5AC4  addA   #$E            
   $5AC5  ldA.b[p]              
   $5AC6  popC                  
   $5AC7  eq                    
   $5AC8  brz                     ; -> $5A98
-  $5ACA  loadc   10            
+  $5ACA  ldC    #$A            
   $5ACB  load    fA[9]         
   $5ACC  inc                   
   $5ACD  store   fA[9]         
@@ -1158,31 +1158,31 @@ scan_lords:   ; $5AB0 (native trampoline; body +5)
 build_battle_units:   ; $5AE1 (native trampoline; body +5)
   $5AE6  ldA    g16'           
   $5AE9  stA    g8             
-  $5AEB  loadc   0             
+  $5AEB  ldA    #$0            
   $5AEC  stA    g8             
-  $5AEE  loadc   1             
+  $5AEE  ldA    #$1            
   $5AEF  jmp                   
   $5AF2  ldA.b  L              
   $5AF5  pushA                 
   $5AF6  load    fA[C]         
-  $5AF7  loadc   3             
+  $5AF7  addA   #$3            
   $5AF8  ldA.b[p]              
   $5AF9  popC                  
   $5AFA  and                   
   $5AFB  brz                     ; -> $5B64
-  $5AFD  loadc   11            
+  $5AFD  ldC    #$B            
   $5AFE  call.n                  ; -> draw_map_c_wrap
   $5B01  ldA    g8             
-  $5B03  loadc   6             
+  $5B03  ldC    #$6            
   $5B04  eq                    
   $5B05  brz                     ; -> $5B16
-  $5B07  loadc   11            
+  $5B07  ldC    #$B            
   $5B08  push   g8             
   $5B0A  ldA    #i8            
   $5B0C  jmp                   
   $5B0F  push   g8             
   $5B11  ldA    g8             
-  $5B13  loadc   15            
+  $5B13  addA   #$F            
   $5B14  stA.b[pop]            
   $5B15  ldA    g8             
   $5B17  inc                   
@@ -1193,9 +1193,9 @@ build_battle_units:   ; $5AE1 (native trampoline; body +5)
   $5B1D  hostcall                ; -> unit_field_get2
   $5B21  stA.w[pop]            
   $5B22  ldA    g8             
-  $5B24  loadc   3             
+  $5B24  addA   #$3            
   $5B25  pushA                 
-  $5B26  loadc   1             
+  $5B26  ldA    #$1            
   $5B27  stA.b[pop]            
   $5B28  push   g8             
   $5B2A  hostcall                ; -> draw_unit_detail
@@ -1205,10 +1205,10 @@ build_battle_units:   ; $5AE1 (native trampoline; body +5)
   $5B36  hostcall                ; -> unit_field_get
   $5B3A  pushA                 
   $5B3B  ldA    g8             
-  $5B3D  loadc   6             
+  $5B3D  ldC    #$6            
   $5B3E  eq                    
   $5B3F  brz                     ; -> $5B89
-  $5B41  loadc   11            
+  $5B41  ldC    #$B            
   $5B42  ldA    #i16             ; = the
   $5B45  jmp                   
   $5B48  ldA    #i16           
@@ -1233,7 +1233,7 @@ build_battle_units:   ; $5AE1 (native trampoline; body +5)
   $5B70  shl                   
   $5B71  stA.b  L              
   $5B74  ldA    g8             
-  $5B76  loadc   7             
+  $5B76  ldC    #$7            
   $5B77  ge.u                  
   $5B78  skipnz                
   $5B7B  ret                   
@@ -1243,51 +1243,51 @@ is_lord_active:   ; $5B7C (native trampoline; body +5)
   $5B82  hostcall                ; -> rec_field_is_ff
   $5B86  skipnz                
   $5B89  load    fA[C]         
-  $5B8A  loadc   14            
+  $5B8A  addA   #$E            
   $5B8B  ldA.b[p]              
   $5B8C  pushA                 
   $5B8D  hostcall                ; -> lord_slot_refresh
   $5B91  brz                     ; -> $5B31
-  $5B93  loadc   11            
+  $5B93  ldC    #$B            
   $5B94  load    fA[C]         
-  $5B95  loadc   15            
+  $5B95  addA   #$F            
   $5B96  ldA.b[p]              
-  $5B97  loadc   2             
+  $5B97  ldC    #$2            
   $5B98  and                   
   $5B99  skipnz                
-  $5B9C  loadc   1             
+  $5B9C  ldA    #$1            
   $5B9D  ret                   
-  $5B9E  loadc   0             
+  $5B9E  ldA    #$0            
   $5B9F  ret                   
 
 check_flag_c771:   ; $5BA0 (native trampoline; body +5)
   $5BA5  ldA.b  L'             
   $5BA8  brz                     ; -> $5B56
-  $5BAA  loadc   11            
+  $5BAA  ldC    #$B            
   $5BAB  ret                   
   $5BAC  ldA    #i16           
   $5BAF  store   fA[B]         
   $5BB0  load    fA[B]         
-  $5BB1  loadc   14            
+  $5BB1  addA   #$E            
   $5BB2  ldA.b[p]              
   $5BB3  stA.b  L              
   $5BB6  ldA.b  L              
   $5BB9  ldC    #i16           
   $5BBC  eq                    
   $5BBD  brz                     ; -> $5B80
-  $5BBF  loadc   11            
+  $5BBF  ldC    #$B            
   $5BC0  ret                   
-  $5BC1  loadc   0             
+  $5BC1  ldA    #$0            
   $5BC2  stA    g8             
   $5BC4  load    fA[B]         
-  $5BC5  loadc   14            
+  $5BC5  addA   #$E            
   $5BC6  ldA.b[p]              
   $5BC7  pushA                 
   $5BC8  ldA.b  L              
   $5BCB  popC                  
   $5BCC  ne                    
   $5BCD  brz                     ; -> $5BA0
-  $5BCF  loadc   11            
+  $5BCF  ldC    #$B            
   $5BD0  ret                   
   $5BD1  load    fA[B]         
   $5BD2  addA   #i8            
@@ -1299,27 +1299,27 @@ check_flag_c771:   ; $5BA0 (native trampoline; body +5)
   $5BDC  ldC    #i8            
   $5BDE  ge.u                  
   $5BDF  skipnz                
-  $5BE2  loadc   4             
+  $5BE2  ldA    #$4            
   $5BE3  stA.b  L              
   $5BE6  ret                   
 
 show_indexed_msg:   ; $5BE7 (native trampoline; body +5)
-  $5BEC  loadc   0             
-  $5BED  loadc   2             
+  $5BEC  push   #$0            
+  $5BED  push   #$2            
   $5BEE  push   #i8            
   $5BF0  push   #i8            
-  $5BF2  loadc   2             
-  $5BF3  loadc   3             
-  $5BF4  loadc   5             
+  $5BF2  push   #$2            
+  $5BF3  push   #$3            
+  $5BF4  push   #$5            
   $5BF5  hostcall                ; -> syscall_bridge
   $5BF9  push   #i8            
-  $5BFB  loadc   2             
+  $5BFB  push   #$2            
   $5BFC  hostcall                ; -> set_word_51F2
   $5C00  load    fA[D]         
   $5C01  shl                   
   $5C02  pushA                 
   $5C03  load    fA[C]         
-  $5C04  loadc   3             
+  $5C04  ldC    #$3            
   $5C05  mul                   
   $5C06  popC                  
   $5C07  add                   
@@ -1332,7 +1332,7 @@ show_indexed_msg:   ; $5BE7 (native trampoline; body +5)
   $5C15  ret                   
 
 prompt_choice_window:   ; $5C16 (native trampoline; body +5)
-  $5C1B  loadc   2             
+  $5C1B  push   #$2            
   $5C1C  push   #i8            
   $5C1E  load    fA[C]         
   $5C1F  ldC    #i16           
@@ -1341,28 +1341,28 @@ prompt_choice_window:   ; $5C16 (native trampoline; body +5)
   $5C26  pushA                 
   $5C27  push   #i8            
   $5C29  push   #i16           
-  $5C2C  loadc   11            
+  $5C2C  push   #$B            
   $5C2D  hostcall                ; -> syscall_bridge
-  $5C31  loadc   1             
+  $5C31  push   #$1            
   $5C32  push   #i16           
-  $5C35  loadc   3             
-  $5C36  loadc   12            
+  $5C35  push   #$3            
+  $5C36  push   #$C            
   $5C37  push   #i8            
-  $5C39  loadc   3             
+  $5C39  push   #$3            
   $5C3A  hostcall                ; -> draw_window
   $5C3E  ldA    #i8            
   $5C40  store   fA[A]         
-  $5C41  loadc   0             
+  $5C41  ldA    #$0            
   $5C42  store   fA[B]         
-  $5C43  loadc   0             
+  $5C43  ldA    #$0            
   $5C44  stA.b  L              
-  $5C47  loadc   0             
+  $5C47  ldA    #$0            
   $5C48  stA.w  L              
   $5C4B  stA.w  L              
   $5C4E  store   fA[9]         
   $5C4F  load    fA[C]         
   $5C50  brz                     ; -> $5CAD
-  $5C52  loadc   12            
+  $5C52  ldC    #$C            
   $5C53  push    f[B]          
   $5C54  load    fA[C]         
   $5C55  dec                   
@@ -1372,7 +1372,7 @@ prompt_choice_window:   ; $5C16 (native trampoline; body +5)
   $5C5E  skipnz                
   $5C61  load    fA[B]         
   $5C62  store   fA[A]         
-  $5C63  loadc   3             
+  $5C63  ldA    #$3            
   $5C64  swapAC                
   $5C65  ldA.b  L              
   $5C68  xor                   
@@ -1381,11 +1381,11 @@ prompt_choice_window:   ; $5C16 (native trampoline; body +5)
   $5C6F  pushA                 
   $5C70  push    f[B]          
   $5C71  hostcall                ; -> draw_gauge_bar
-  $5C75  loadc   3             
+  $5C75  push   #$3            
   $5C76  push   #i8            
   $5C78  hostcall                ; -> syscall_bridge
   $5C7C  push    f[9]          
-  $5C7D  loadc   10            
+  $5C7D  push   #$A            
   $5C7E  hostcall                ; -> cursor_blink
   $5C82  store   fA[9]         
   $5C83  switch2               
@@ -1394,53 +1394,53 @@ prompt_choice_window:   ; $5C16 (native trampoline; body +5)
   $5C88  stA.w  L              
   $5C8B  load    fA[0]         
   $5C8C  op_F0                 
-  $5C8D  loadc   12            
+  $5C8D  ldC    #$C            
   $5C8E  store   fA[0]         
   $5C8F  load    fA[0]         
   $5C90  op_F0                 
-  $5C91  loadc   12            
+  $5C91  ldC    #$C            
   $5C92  op_80                 
   $5C93  load    fA[0]         
   $5C94  push.b L              
   $5C97  load    fA[1]         
   $5C98  call.ind                ; -> *regA
-  $5C99  loadc   12            
+  $5C99  ldC    #$C            
   $5C9A  load    fA[0]         
   $5C9B  load    fA[2]         
   $5C9C  pushA                 
-  $5C9D  loadc   12            
+  $5C9D  ldC    #$C            
   $5C9E  load    fA[0]         
   $5C9F  load    fC[0]         
   $5CA0  load    fA[9]         
-  $5CA1  loadc   13            
+  $5CA1  ldC    #$D            
   $5CA2  load    fA[0]         
   $5CA3  store   fA[0]         
   $5CA4  load    fA[9]         
-  $5CA5  loadc   13            
+  $5CA5  ldC    #$D            
   $5CA6  load    fA[D]         
-  $5CA7  loadc   13            
+  $5CA7  ldC    #$D            
   $5CA8  ldA    #i8            
   $5CAA  store   fA[A]         
-  $5CAB  loadc   9             
-  $5CAC  loadc   8             
+  $5CAB  push   #$9            
+  $5CAC  push   #$8            
   $5CAD  hostcall                ; -> anim_step
   $5CB1  load    fA[A]         
   $5CB2  ret                   
-  $5CB3  loadc   1             
+  $5CB3  ldA    #$1            
   $5CB4  stA.w  L              
   $5CB7  load    fA[B]         
-  $5CB8  loadc   0             
+  $5CB8  ldC    #$0            
   $5CB9  le.u                  
   $5CBA  brz                     ; -> $5C7E
-  $5CBC  loadc   12            
+  $5CBC  ldC    #$C            
   $5CBD  load    fA[B]         
   $5CBE  dec                   
   $5CBF  jmp                   
-  $5CC2  loadc   3             
+  $5CC2  ldA    #$3            
   $5CC3  store   fA[B]         
   $5CC4  load    fA[C]         
   $5CC5  brz                     ; -> $5C97
-  $5CC7  loadc   12            
+  $5CC7  ldC    #$C            
   $5CC8  push    f[B]          
   $5CC9  load    fA[C]         
   $5CCA  dec                   
@@ -1448,37 +1448,37 @@ prompt_choice_window:   ; $5C16 (native trampoline; body +5)
   $5CCC  hostcall                ; -> show_indexed_msg
   $5CD0  ldA.w  L              
   $5CD3  brz                     ; -> $5D36
-  $5CD5  loadc   12            
-  $5CD6  loadc   0             
+  $5CD5  ldC    #$C            
+  $5CD6  ldA    #$0            
   $5CD7  stA.b  L              
   $5CDA  jmp                   
-  $5CDD  loadc   1             
+  $5CDD  ldA    #$1            
   $5CDE  stA.w  L              
   $5CE1  load    fA[B]         
-  $5CE2  loadc   3             
+  $5CE2  ldC    #$3            
   $5CE3  ge.u                  
   $5CE4  brz                     ; -> $5CD2
-  $5CE6  loadc   12            
+  $5CE6  ldC    #$C            
   $5CE7  load    fA[B]         
   $5CE8  inc                   
   $5CE9  jmp                   
-  $5CEC  loadc   0             
+  $5CEC  ldA    #$0            
   $5CED  jmp                   
-  $5CF0  loadc   9             
-  $5CF1  loadc   8             
+  $5CF0  push   #$9            
+  $5CF1  push   #$8            
   $5CF2  hostcall                ; -> anim_step
-  $5CF6  loadc   1             
+  $5CF6  ldA    #$1            
   $5CF7  stA.w  L              
-  $5CFA  loadc   1             
-  $5CFB  loadc   5             
+  $5CFA  push   #$1            
+  $5CFB  push   #$5            
   $5CFC  hostcall                ; -> call_overlay
   $5D00  call.n                  ; -> check_query_ne
   $5D03  brz                     ; -> $5CD5
-  $5D05  loadc   12            
+  $5D05  ldC    #$C            
   $5D06  jmp                   
-  $5D09  loadc   4             
+  $5D09  ldA    #$4            
   $5D0A  jmp                   
-  $5D0D  loadc   0             
+  $5D0D  ldA    #$0            
   $5D0E  stA.w  L              
   $5D11  stA.w  L              
   $5D14  jmp                   
@@ -1489,9 +1489,9 @@ command_menu:   ; $5D17 (native trampoline; body +5)
   $5D20  push.w L              
   $5D23  hostcall                ; -> rec_field_ne_ff
   $5D27  brz                     ; -> $5D60
-  $5D29  loadc   13            
+  $5D29  ldC    #$D            
   $5D2A  ldA.w  L              
-  $5D2D  loadc   14            
+  $5D2D  addA   #$E            
   $5D2E  ldA.b[p]              
   $5D2F  pushA                 
   $5D30  hostcall                ; -> castle_field
@@ -1504,29 +1504,29 @@ command_menu:   ; $5D17 (native trampoline; body +5)
   $5D41  pushA                 
   $5D42  push   #i16             ; = s_what_is_nyour_command
   $5D45  hostcall                ; -> show_prompt_str
-  $5D49  loadc   0             
+  $5D49  push   #$0            
   $5D4A  hostcall                ; -> prompt_choice_window
   $5D4E  stA.w  L              
   $5D51  ldC    #i8            
   $5D53  eq                    
   $5D54  brz                     ; -> $5DBA
-  $5D56  loadc   13            
+  $5D56  ldC    #$D            
   $5D57  push   #i16             ; = all_done_n
   $5D5A  hostcall                ; -> confirm_dialog
   $5D5E  brz                     ; -> $5D2C
-  $5D60  loadc   13            
+  $5D60  ldC    #$D            
   $5D61  jmp                   
   $5D64  ldA.w  L              
-  $5D67  loadc   4             
+  $5D67  ldC    #$4            
   $5D68  eq                    
   $5D69  brz                     ; -> $5DDE
-  $5D6B  loadc   13            
+  $5D6B  ldC    #$D            
   $5D6C  call.n                  ; -> build_castle_unit_list
   $5D6F  store   fA[A]         
   $5D70  jmp                   
-  $5D73  loadc   0             
+  $5D73  push   #$0            
   $5D74  push.w L              
-  $5D77  loadc   1             
+  $5D77  push   #$1            
   $5D78  hostcall                ; -> show_two_lords
   $5D7C  ldA.w  L              
   $5D7F  shl                   
@@ -1544,17 +1544,17 @@ command_menu:   ; $5D17 (native trampoline; body +5)
   $5D99  ldC    #i8            
   $5D9B  eq                    
   $5D9C  brz                     ; -> $5D43
-  $5D9E  loadc   13            
+  $5D9E  ldC    #$D            
   $5D9F  ldA    #i16           
   $5DA2  jmp                   
   $5DA5  ldA.w  L              
-  $5DA8  loadc   4             
+  $5DA8  ldC    #$4            
   $5DA9  eq                    
   $5DAA  brz                     ; -> $5D6C
-  $5DAC  loadc   13            
+  $5DAC  ldC    #$D            
   $5DAD  ldA.w  L              
   $5DB0  store   fA[9]         
-  $5DB1  loadc   4             
+  $5DB1  ldA    #$4            
   $5DB2  stA.w  L              
   $5DB5  call.n                  ; -> build_castle_unit_list
   $5DB8  store   fA[A]         
@@ -1574,34 +1574,34 @@ command_menu:   ; $5D17 (native trampoline; body +5)
   $5DD4  ret                   
 
 draw_command_screen:   ; $5DD5 (native trampoline; body +5)
-  $5DDA  loadc   0             
+  $5DDA  push   #$0            
   $5DDB  push.w L              
-  $5DDE  loadc   1             
+  $5DDE  push   #$1            
   $5DDF  hostcall                ; -> show_two_lords
   $5DE3  push.w L              
   $5DE6  hostcall                ; -> draw_unit_panel
   $5DEA  call.n                  ; -> command_menu
-  $5DED  loadc   0             
-  $5DEE  loadc   0             
-  $5DEF  loadc   0             
+  $5DED  push   #$0            
+  $5DEE  push   #$0            
+  $5DEF  push   #$0            
   $5DF0  hostcall                ; -> show_two_lords
   $5DF4  call.n                  ; -> print_unit_stats
-  $5DF7  loadc   0             
-  $5DF8  loadc   3             
-  $5DF9  loadc   13            
+  $5DF7  push   #$0            
+  $5DF8  push   #$3            
+  $5DF9  push   #$D            
   $5DFA  push   #i8            
-  $5DFC  loadc   2             
-  $5DFD  loadc   1             
-  $5DFE  loadc   5             
+  $5DFC  push   #$2            
+  $5DFD  push   #$1            
+  $5DFE  push   #$5            
   $5DFF  hostcall                ; -> syscall_bridge
   $5E03  call.n                  ; -> draw_prompt_box
   $5E06  ret                   
 
 dispatch_command:   ; $5E07 (native trampoline; body +5)
-  $5E0C  loadc   0             
+  $5E0C  ldA    #$0            
   $5E0D  stA.w  L              
-  $5E10  loadc   1             
-  $5E11  loadc   5             
+  $5E10  push   #$1            
+  $5E11  push   #$5            
   $5E12  hostcall                ; -> call_overlay
   $5E16  ret                   
 
@@ -1628,34 +1628,34 @@ command_main:   ; $5E17 (native trampoline; body +5)
   $5E46  push    f[B]          
   $5E47  hostcall                ; -> is_lord_active
   $5E4B  brz                     ; -> $5EA1
-  $5E4D  loadc   14            
+  $5E4D  ldC    #$E            
   $5E4E  call.n                  ; -> draw_command_screen
   $5E51  jmp                   
   $5E54  call.n                  ; -> dispatch_command
   $5E57  ldA.b  L'             
-  $5E5A  loadc   1             
+  $5E5A  ldC    #$1            
   $5E5B  eq                    
   $5E5C  brz                     ; -> $5ED7
-  $5E5E  loadc   14            
-  $5E5F  loadc   1             
-  $5E60  loadc   6             
+  $5E5E  ldC    #$E            
+  $5E5F  push   #$1            
+  $5E60  push   #$6            
   $5E61  hostcall                ; -> call_overlay
   $5E65  ldA.b  L'             
-  $5E68  loadc   2             
+  $5E68  ldC    #$2            
   $5E69  eq                    
   $5E6A  brz                     ; -> $5EDF
-  $5E6C  loadc   14            
-  $5E6D  loadc   1             
-  $5E6E  loadc   7             
+  $5E6C  ldC    #$E            
+  $5E6D  push   #$1            
+  $5E6E  push   #$7            
   $5E6F  hostcall                ; -> call_overlay
-  $5E73  loadc   1             
-  $5E74  loadc   8             
+  $5E73  push   #$1            
+  $5E74  push   #$8            
   $5E75  hostcall                ; -> call_overlay
   $5E79  call.n                  ; -> check_flag_c771
   $5E7C  ldA.b  L'             
   $5E7F  brz                     ; -> $5E10
-  $5E81  loadc   14            
-  $5E82  loadc   1             
+  $5E81  ldC    #$E            
+  $5E82  push   #$1            
   $5E83  push   #i8            
   $5E85  hostcall                ; -> call_overlay
   $5E89  ldA.b  L'             
@@ -1669,599 +1669,599 @@ command_main:   ; $5E17 (native trampoline; body +5)
   $5E9C  skipnz                
   $5E9F  ret                   
   $5EA0  store   fA[8]         
-  $5EA1  loadc   0             
-  $5EA2  loadc   1             
-  $5EA3  loadc   7             
-  $5EA4  loadc   5             
+  $5EA1  ldC    #$0            
+  $5EA2  push   #$1            
+  $5EA3  push   #$7            
+  $5EA4  push   #$5            
   $5EA5  store   fA[0]         
   $5EA6  store   fA[5]         
-  $5EA7  loadc   4             
+  $5EA7  push   #$4            
   $5EA8  store   fA[F]         
   $5EA9  store   fA[5]         
-  $5EAA  loadc   4             
+  $5EAA  push   #$4            
   $5EAB  store   fA[9]         
   $5EAC  load    fA[0]         
   $5EAD  store   fA[5]         
   $5EAE  store   fA[D]         
   $5EAF  push    f[7]          
-  $5EB0  loadc   3             
+  $5EB0  addA   #$3            
   $5EB1  store   fA[0]         
   $5EB2  store   fA[5]         
   $5EB3  push    f[2]          
-  $5EB4  loadc   4             
+  $5EB4  push   #$4            
   $5EB5  load    fA[0]         
   $5EB6  store   fA[8]         
-  $5EB7  loadc   0             
-  $5EB8  loadc   1             
-  $5EB9  loadc   7             
-  $5EBA  loadc   5             
+  $5EB7  ldC    #$0            
+  $5EB8  push   #$1            
+  $5EB9  push   #$7            
+  $5EBA  push   #$5            
   $5EBB  store   fA[0]         
   $5EBC  store   fA[5]         
-  $5EBD  loadc   4             
+  $5EBD  push   #$4            
   $5EBE  store   fA[F]         
   $5EBF  store   fA[5]         
-  $5EC0  loadc   4             
+  $5EC0  push   #$4            
   $5EC1  store   fA[9]         
   $5EC2  load    fA[0]         
   $5EC3  store   fA[5]         
   $5EC4  store   fA[D]         
   $5EC5  push    f[7]          
-  $5EC6  loadc   3             
+  $5EC6  addA   #$3            
   $5EC7  store   fA[0]         
   $5EC8  store   fA[5]         
-  $5EC9  loadc   4             
+  $5EC9  push   #$4            
   $5ECA  load    fA[0]         
   $5ECB  store   fA[5]         
-  $5ECC  loadc   3             
+  $5ECC  addA   #$3            
   $5ECD  load    fA[0]         
   $5ECE  store   fA[5]         
-  $5ECF  loadc   3             
+  $5ECF  addA   #$3            
   $5ED0  load    fA[0]         
   $5ED1  op_FF                 
-  $5ED2  loadc   14            
+  $5ED2  ldC    #$E            
   $5ED3  load    fC[3]         
-  $5ED4  loadc   15            
+  $5ED4  ldC    #$F            
   $5ED5  store   fA[7]         
-  $5ED6  loadc   15            
+  $5ED6  ldC    #$F            
   $5ED7  push    f[C]          
-  $5ED8  loadc   15            
-  $5ED9  loadc   12            
-  $5EDA  loadc   15            
-  $5EDB  loadc   2             
-  $5EDC  loadc   15            
-  $5EDD  loadc   10            
-  $5EDE  loadc   15            
+  $5ED8  ldC    #$F            
+  $5ED9  ldA    #$C            
+  $5EDA  ldC    #$F            
+  $5EDB  push   #$2            
+  $5EDC  ldC    #$F            
+  $5EDD  addA   #$A            
+  $5EDE  ldC    #$F            
   $5EDF  op_94                 
-  $5EE0  loadc   15            
+  $5EE0  ldC    #$F            
   $5EE1  stA.b  L              
-  $5EE4  loadc   15            
+  $5EE4  ldC    #$F            
   $5EE5  stA.b[pop]            
-  $5EE6  loadc   15            
+  $5EE6  ldC    #$F            
   $5EE7  op_EE                 
-  $5EE8  loadc   15            
+  $5EE8  ldC    #$F            
   $5EE9  load    fA[8]         
-  $5EEA  loadc   0             
+  $5EEA  push   #$0            
   $5EEB  load    fC[A]         
-  $5EEC  loadc   0             
+  $5EEC  push   #$0            
   $5EED  push    f[0]          
-  $5EEE  loadc   0             
-  $5EEF  loadc   2             
-  $5EF0  loadc   0             
-  $5EF1  loadc   7             
-  $5EF2  loadc   0             
-  $5EF3  loadc   11            
-  $5EF4  loadc   0             
+  $5EEE  push   #$0            
+  $5EEF  ldA    #$2            
+  $5EF0  push   #$0            
+  $5EF1  ldC    #$7            
+  $5EF2  push   #$0            
+  $5EF3  push   #$B            
+  $5EF4  push   #$0            
   $5EF5  ldC    g8             
   $5EF7  op_9C                 
-  $5EF8  loadc   0             
+  $5EF8  push   #$0            
   $5EF9  ldA.mem               
-  $5EFA  loadc   0             
+  $5EFA  push   #$0            
   $5EFB  lt.u                  
-  $5EFC  loadc   0             
+  $5EFC  push   #$0            
   $5EFD  sdiv32 #              
-  $5F00  loadc   12            
-  $5F01  loadc   5             
-  $5F02  loadc   2             
+  $5F00  push   #$C            
+  $5F01  addA   #$5            
+  $5F02  push   #$2            
   $5F03  store   fA[D]         
-  $5F04  loadc   3             
-  $5F05  loadc   7             
-  $5F06  loadc   9             
-  $5F07  loadc   14            
-  $5F08  loadc   7             
-  $5F09  loadc   9             
-  $5F0A  loadc   14            
-  $5F0B  loadc   7             
+  $5F04  addA   #$3            
+  $5F05  addA   #$7            
+  $5F06  push   #$9            
+  $5F07  push   #$E            
+  $5F08  push   #$7            
+  $5F09  push   #$9            
+  $5F0A  push   #$E            
+  $5F0B  push   #$7            
   $5F0C  load    fA[A]         
-  $5F0D  loadc   7             
-  $5F0E  loadc   9             
-  $5F0F  loadc   1             
-  $5F10  loadc   14            
-  $5F11  loadc   4             
+  $5F0D  push   #$7            
+  $5F0E  push   #$9            
+  $5F0F  push   #$1            
+  $5F10  push   #$E            
+  $5F11  addA   #$4            
   $5F12  load    fA[0]         
-  $5F13  loadc   1             
-  $5F14  loadc   8             
-  $5F15  loadc   5             
+  $5F13  ldA    #$1            
+  $5F14  addA   #$8            
+  $5F15  push   #$5            
   $5F16  store   fA[D]         
-  $5F17  loadc   7             
-  $5F18  loadc   9             
-  $5F19  loadc   5             
-  $5F1A  loadc   12            
-  $5F1B  loadc   4             
-  $5F1C  loadc   9             
-  $5F1D  loadc   14            
-  $5F1E  loadc   7             
+  $5F17  addA   #$7            
+  $5F18  push   #$9            
+  $5F19  push   #$5            
+  $5F1A  push   #$C            
+  $5F1B  push   #$4            
+  $5F1C  push   #$9            
+  $5F1D  push   #$E            
+  $5F1E  push   #$7            
   $5F1F  load    fA[A]         
-  $5F20  loadc   2             
-  $5F21  loadc   2             
-  $5F22  loadc   5             
-  $5F23  loadc   4             
-  $5F24  loadc   5             
-  $5F25  loadc   3             
+  $5F20  push   #$2            
+  $5F21  addA   #$2            
+  $5F22  addA   #$5            
+  $5F23  addA   #$4            
+  $5F24  push   #$5            
+  $5F25  addA   #$3            
   $5F26  load    fA[0]         
-  $5F27  loadc   3             
-  $5F28  loadc   8             
-  $5F29  loadc   1             
-  $5F2A  loadc   2             
-  $5F2B  loadc   0             
+  $5F27  ldC    #$3            
+  $5F28  push   #$8            
+  $5F29  push   #$1            
+  $5F2A  addA   #$2            
+  $5F2B  addA   #$0            
   $5F2C  store   fA[D]         
-  $5F2D  loadc   3             
-  $5F2E  loadc   12            
-  $5F2F  loadc   1             
-  $5F30  loadc   7             
-  $5F31  loadc   5             
-  $5F32  loadc   4             
+  $5F2D  push   #$3            
+  $5F2E  push   #$C            
+  $5F2F  push   #$1            
+  $5F30  addA   #$7            
+  $5F31  push   #$5            
+  $5F32  push   #$4            
   $5F33  load    fA[A]         
-  $5F34  loadc   3             
-  $5F35  loadc   1             
-  $5F36  loadc   6             
-  $5F37  loadc   1             
-  $5F38  loadc   7             
-  $5F39  loadc   5             
-  $5F3A  loadc   3             
+  $5F34  addA   #$3            
+  $5F35  push   #$1            
+  $5F36  addA   #$6            
+  $5F37  push   #$1            
+  $5F38  push   #$7            
+  $5F39  push   #$5            
+  $5F3A  addA   #$3            
   $5F3B  load    fA[0]         
-  $5F3C  loadc   7             
-  $5F3D  loadc   9             
-  $5F3E  loadc   14            
-  $5F3F  loadc   7             
-  $5F40  loadc   5             
-  $5F41  loadc   4             
+  $5F3C  ldC    #$7            
+  $5F3D  push   #$9            
+  $5F3E  push   #$E            
+  $5F3F  push   #$7            
+  $5F40  push   #$5            
+  $5F41  push   #$4            
   $5F42  load    fA[A]         
-  $5F43  loadc   13            
-  $5F44  loadc   15            
-  $5F45  loadc   14            
-  $5F46  loadc   3             
-  $5F47  loadc   4             
-  $5F48  loadc   5             
-  $5F49  loadc   2             
-  $5F4A  loadc   3             
+  $5F43  push   #$D            
+  $5F44  push   #$F            
+  $5F45  push   #$E            
+  $5F46  addA   #$3            
+  $5F47  addA   #$4            
+  $5F48  push   #$5            
+  $5F49  addA   #$2            
+  $5F4A  addA   #$3            
   $5F4B  load    fA[0]         
-  $5F4C  loadc   12            
-  $5F4D  loadc   5             
-  $5F4E  loadc   7             
-  $5F4F  loadc   5             
-  $5F50  loadc   14            
-  $5F51  loadc   4             
-  $5F52  loadc   1             
-  $5F53  loadc   2             
-  $5F54  loadc   9             
+  $5F4C  ldA    #$C            
+  $5F4D  push   #$5            
+  $5F4E  push   #$7            
+  $5F4F  push   #$5            
+  $5F50  push   #$E            
+  $5F51  push   #$4            
+  $5F52  push   #$1            
+  $5F53  addA   #$2            
+  $5F54  addA   #$9            
   $5F55  load    fA[A]         
-  $5F56  loadc   6             
-  $5F57  loadc   9             
-  $5F58  loadc   2             
-  $5F59  loadc   5             
+  $5F56  push   #$6            
+  $5F57  push   #$9            
+  $5F58  addA   #$2            
+  $5F59  push   #$5            
   $5F5A  store   fA[0]         
-  $5F5B  loadc   2             
-  $5F5C  loadc   5             
-  $5F5D  loadc   1             
-  $5F5E  loadc   3             
-  $5F5F  loadc   4             
-  $5F60  loadc   3             
+  $5F5B  push   #$2            
+  $5F5C  push   #$5            
+  $5F5D  push   #$1            
+  $5F5E  addA   #$3            
+  $5F5F  addA   #$4            
+  $5F60  addA   #$3            
   $5F61  load    fA[0]         
-  $5F62  loadc   3             
-  $5F63  loadc   7             
-  $5F64  loadc   15            
-  $5F65  loadc   2             
-  $5F66  loadc   4             
+  $5F62  ldC    #$3            
+  $5F63  addA   #$7            
+  $5F64  push   #$F            
+  $5F65  addA   #$2            
+  $5F66  push   #$4            
   $5F67  store   fA[D]         
-  $5F68  loadc   2             
-  $5F69  loadc   5             
-  $5F6A  loadc   1             
-  $5F6B  loadc   2             
-  $5F6C  loadc   9             
-  $5F6D  loadc   14            
-  $5F6E  loadc   7             
+  $5F68  push   #$2            
+  $5F69  push   #$5            
+  $5F6A  push   #$1            
+  $5F6B  addA   #$2            
+  $5F6C  push   #$9            
+  $5F6D  push   #$E            
+  $5F6E  push   #$7            
   $5F6F  load    fA[A]         
-  $5F70  loadc   3             
-  $5F71  loadc   11            
-  $5F72  loadc   5             
-  $5F73  loadc   12            
-  $5F74  loadc   5             
-  $5F75  loadc   4             
-  $5F76  loadc   15            
-  $5F77  loadc   14            
-  $5F78  loadc   3             
+  $5F70  addA   #$3            
+  $5F71  push   #$B            
+  $5F72  push   #$5            
+  $5F73  push   #$C            
+  $5F74  push   #$5            
+  $5F75  addA   #$4            
+  $5F76  push   #$F            
+  $5F77  push   #$E            
+  $5F78  addA   #$3            
   $5F79  load    fA[0]         
-  $5F7A  loadc   4             
-  $5F7B  loadc   8             
-  $5F7C  loadc   2             
-  $5F7D  loadc   15            
-  $5F7E  loadc   7             
-  $5F7F  loadc   3             
+  $5F7A  ldC    #$4            
+  $5F7B  push   #$8            
+  $5F7C  addA   #$2            
+  $5F7D  push   #$F            
+  $5F7E  addA   #$7            
+  $5F7F  addA   #$3            
   $5F80  store   fA[0]         
-  $5F81  loadc   5             
-  $5F82  loadc   14            
-  $5F83  loadc   5             
-  $5F84  loadc   13            
-  $5F85  loadc   9             
+  $5F81  push   #$5            
+  $5F82  push   #$E            
+  $5F83  push   #$5            
+  $5F84  push   #$D            
+  $5F85  addA   #$9            
   $5F86  load    fA[A]         
-  $5F87  loadc   9             
-  $5F88  loadc   14            
-  $5F89  loadc   4             
-  $5F8A  loadc   15            
+  $5F87  push   #$9            
+  $5F88  push   #$E            
+  $5F89  addA   #$4            
+  $5F8A  push   #$F            
   $5F8B  store   fA[0]         
-  $5F8C  loadc   1             
+  $5F8C  push   #$1            
   $5F8D  store   fA[0]         
-  $5F8E  loadc   0             
-  $5F8F  loadc   1             
-  $5F90  loadc   14            
-  $5F91  loadc   9             
-  $5F92  loadc   3             
+  $5F8E  addA   #$0            
+  $5F8F  push   #$1            
+  $5F90  push   #$E            
+  $5F91  push   #$9            
+  $5F92  push   #$3            
   $5F93  load    fA[0]         
-  $5F94  loadc   2             
-  $5F95  loadc   15            
-  $5F96  loadc   3             
-  $5F97  loadc   11            
+  $5F94  ldC    #$2            
+  $5F95  push   #$F            
+  $5F96  push   #$3            
+  $5F97  push   #$B            
   $5F98  store   fA[D]         
-  $5F99  loadc   8             
-  $5F9A  loadc   5             
-  $5F9B  loadc   1             
-  $5F9C  loadc   6             
-  $5F9D  loadc   9             
-  $5F9E  loadc   14            
-  $5F9F  loadc   7             
+  $5F99  push   #$8            
+  $5F9A  push   #$5            
+  $5F9B  push   #$1            
+  $5F9C  addA   #$6            
+  $5F9D  push   #$9            
+  $5F9E  push   #$E            
+  $5F9F  push   #$7            
   $5FA0  load    fA[A]         
-  $5FA1  loadc   3             
-  $5FA2  loadc   9             
-  $5FA3  loadc   3             
-  $5FA4  loadc   12            
-  $5FA5  loadc   15            
-  $5FA6  loadc   0             
-  $5FA7  loadc   3             
+  $5FA1  push   #$3            
+  $5FA2  addA   #$9            
+  $5FA3  push   #$3            
+  $5FA4  push   #$C            
+  $5FA5  push   #$F            
+  $5FA6  addA   #$0            
+  $5FA7  addA   #$3            
   $5FA8  load    fA[0]         
-  $5FA9  loadc   4             
-  $5FAA  loadc   2             
-  $5FAB  loadc   1             
-  $5FAC  loadc   7             
-  $5FAD  loadc   15            
-  $5FAE  loadc   14            
+  $5FA9  ldA    #$4            
+  $5FAA  addA   #$2            
+  $5FAB  push   #$1            
+  $5FAC  push   #$7            
+  $5FAD  push   #$F            
+  $5FAE  push   #$E            
   $5FAF  store   fA[0]         
-  $5FB0  loadc   7             
-  $5FB1  loadc   9             
-  $5FB2  loadc   4             
-  $5FB3  loadc   8             
+  $5FB0  addA   #$7            
+  $5FB1  push   #$9            
+  $5FB2  addA   #$4            
+  $5FB3  push   #$8            
   $5FB4  load    fA[A]         
-  $5FB5  loadc   4             
-  $5FB6  loadc   5             
-  $5FB7  loadc   1             
-  $5FB8  loadc   4             
-  $5FB9  loadc   12            
-  $5FBA  loadc   9             
+  $5FB5  push   #$4            
+  $5FB6  push   #$5            
+  $5FB7  push   #$1            
+  $5FB8  push   #$4            
+  $5FB9  push   #$C            
+  $5FBA  addA   #$9            
   $5FBB  store   fA[0]         
-  $5FBC  loadc   7             
-  $5FBD  loadc   9             
-  $5FBE  loadc   14            
-  $5FBF  loadc   7             
-  $5FC0  loadc   3             
+  $5FBC  addA   #$7            
+  $5FBD  push   #$9            
+  $5FBE  push   #$E            
+  $5FBF  push   #$7            
+  $5FC0  addA   #$3            
   $5FC1  load    fA[0]         
-  $5FC2  loadc   5             
-  $5FC3  loadc   8             
-  $5FC4  loadc   0             
-  $5FC5  loadc   5             
-  $5FC6  loadc   2             
-  $5FC7  loadc   4             
+  $5FC2  ldA    #$5            
+  $5FC3  addA   #$8            
+  $5FC4  addA   #$0            
+  $5FC5  push   #$5            
+  $5FC6  addA   #$2            
+  $5FC7  addA   #$4            
   $5FC8  load    fA[A]         
-  $5FC9  loadc   3             
-  $5FCA  loadc   1             
-  $5FCB  loadc   14            
-  $5FCC  loadc   14            
-  $5FCD  loadc   15            
-  $5FCE  loadc   14            
-  $5FCF  loadc   5             
-  $5FD0  loadc   5             
-  $5FD1  loadc   2             
-  $5FD2  loadc   3             
+  $5FC9  push   #$3            
+  $5FCA  push   #$1            
+  $5FCB  push   #$E            
+  $5FCC  push   #$E            
+  $5FCD  push   #$F            
+  $5FCE  push   #$E            
+  $5FCF  push   #$5            
+  $5FD0  push   #$5            
+  $5FD1  addA   #$2            
+  $5FD2  addA   #$3            
   $5FD3  load    fA[0]         
-  $5FD4  loadc   3             
-  $5FD5  loadc   8             
-  $5FD6  loadc   1             
-  $5FD7  loadc   2             
-  $5FD8  loadc   0             
-  $5FD9  loadc   3             
-  $5FDA  loadc   8             
-  $5FDB  loadc   15            
-  $5FDC  loadc   15            
-  $5FDD  loadc   4             
-  $5FDE  loadc   9             
-  $5FDF  loadc   14            
-  $5FE0  loadc   7             
+  $5FD4  ldC    #$3            
+  $5FD5  push   #$8            
+  $5FD6  push   #$1            
+  $5FD7  addA   #$2            
+  $5FD8  addA   #$0            
+  $5FD9  addA   #$3            
+  $5FDA  push   #$8            
+  $5FDB  push   #$F            
+  $5FDC  push   #$F            
+  $5FDD  addA   #$4            
+  $5FDE  push   #$9            
+  $5FDF  push   #$E            
+  $5FE0  push   #$7            
   $5FE1  load    fA[A]         
-  $5FE2  loadc   13            
-  $5FE3  loadc   5             
-  $5FE4  loadc   2             
-  $5FE5  loadc   3             
-  $5FE6  loadc   5             
-  $5FE7  loadc   14            
-  $5FE8  loadc   1             
-  $5FE9  loadc   2             
-  $5FEA  loadc   9             
-  $5FEB  loadc   5             
-  $5FEC  loadc   3             
+  $5FE2  push   #$D            
+  $5FE3  push   #$5            
+  $5FE4  addA   #$2            
+  $5FE5  push   #$3            
+  $5FE6  push   #$5            
+  $5FE7  push   #$E            
+  $5FE8  push   #$1            
+  $5FE9  addA   #$2            
+  $5FEA  push   #$9            
+  $5FEB  push   #$5            
+  $5FEC  addA   #$3            
   $5FED  load    fA[0]         
-  $5FEE  loadc   3             
-  $5FEF  loadc   0             
-  $5FF0  loadc   5             
-  $5FF1  loadc   1             
-  $5FF2  loadc   2             
+  $5FEE  ldC    #$3            
+  $5FEF  addA   #$0            
+  $5FF0  push   #$5            
+  $5FF1  push   #$1            
+  $5FF2  addA   #$2            
   $5FF3  store   fA[D]         
-  $5FF4  loadc   8             
-  $5FF5  loadc   5             
-  $5FF6  loadc   1             
-  $5FF7  loadc   6             
-  $5FF8  loadc   9             
-  $5FF9  loadc   14            
-  $5FFA  loadc   7             
+  $5FF4  push   #$8            
+  $5FF5  push   #$5            
+  $5FF6  push   #$1            
+  $5FF7  addA   #$6            
+  $5FF8  push   #$9            
+  $5FF9  push   #$E            
+  $5FFA  push   #$7            
   $5FFB  load    fA[A]         
-  $5FFC  loadc   13            
-  $5FFD  loadc   5             
-  $5FFE  loadc   2             
-  $5FFF  loadc   3             
-  $6000  loadc   5             
-  $6001  loadc   14            
-  $6002  loadc   1             
-  $6003  loadc   2             
-  $6004  loadc   9             
-  $6005  loadc   5             
-  $6006  loadc   3             
+  $5FFC  push   #$D            
+  $5FFD  push   #$5            
+  $5FFE  addA   #$2            
+  $5FFF  push   #$3            
+  $6000  push   #$5            
+  $6001  push   #$E            
+  $6002  push   #$1            
+  $6003  addA   #$2            
+  $6004  push   #$9            
+  $6005  push   #$5            
+  $6006  addA   #$3            
   $6007  load    fA[0]         
-  $6008  loadc   10            
-  $6009  loadc   5             
-  $600A  loadc   1             
-  $600B  loadc   12            
-  $600C  loadc   15            
-  $600D  loadc   5             
-  $600E  loadc   3             
+  $6008  ldC    #$A            
+  $6009  push   #$5            
+  $600A  push   #$1            
+  $600B  push   #$C            
+  $600C  push   #$F            
+  $600D  addA   #$5            
+  $600E  addA   #$3            
   $600F  load    fA[A]         
-  $6010  loadc   3             
-  $6011  loadc   2             
-  $6012  loadc   5             
-  $6013  loadc   3             
-  $6014  loadc   1             
-  $6015  loadc   4             
-  $6016  loadc   5             
-  $6017  loadc   2             
-  $6018  loadc   3             
+  $6010  push   #$3            
+  $6011  addA   #$2            
+  $6012  addA   #$5            
+  $6013  addA   #$3            
+  $6014  push   #$1            
+  $6015  push   #$4            
+  $6016  push   #$5            
+  $6017  addA   #$2            
+  $6018  addA   #$3            
   $6019  load    fA[0]         
-  $601A  loadc   6             
-  $601B  loadc   5             
-  $601C  loadc   1             
-  $601D  loadc   2             
-  $601E  loadc   12            
-  $601F  loadc   5             
-  $6020  loadc   3             
-  $6021  loadc   3             
+  $601A  ldA    #$6            
+  $601B  push   #$5            
+  $601C  push   #$1            
+  $601D  addA   #$2            
+  $601E  push   #$C            
+  $601F  push   #$5            
+  $6020  addA   #$3            
+  $6021  addA   #$3            
   $6022  load    fA[A]         
-  $6023  loadc   6             
-  $6024  loadc   15            
-  $6025  loadc   15            
-  $6026  loadc   4             
-  $6027  loadc   3             
-  $6028  loadc   15            
-  $6029  loadc   12            
-  $602A  loadc   4             
-  $602B  loadc   9             
-  $602C  loadc   5             
-  $602D  loadc   2             
-  $602E  loadc   3             
+  $6023  push   #$6            
+  $6024  push   #$F            
+  $6025  push   #$F            
+  $6026  addA   #$4            
+  $6027  addA   #$3            
+  $6028  push   #$F            
+  $6029  push   #$C            
+  $602A  push   #$4            
+  $602B  push   #$9            
+  $602C  push   #$5            
+  $602D  addA   #$2            
+  $602E  addA   #$3            
   $602F  load    fA[0]         
-  $6030  loadc   5             
-  $6031  loadc   12            
-  $6032  loadc   9             
-  $6033  loadc   4             
-  $6034  loadc   5             
+  $6030  ldA    #$5            
+  $6031  push   #$C            
+  $6032  push   #$9            
+  $6033  addA   #$4            
+  $6034  push   #$5            
   $6035  load    fA[A]         
-  $6036  loadc   8             
-  $6037  loadc   9             
-  $6038  loadc   7             
-  $6039  loadc   8             
-  $603A  loadc   12            
-  $603B  loadc   1             
-  $603C  loadc   14            
-  $603D  loadc   4             
-  $603E  loadc   5             
-  $603F  loadc   2             
-  $6040  loadc   3             
+  $6036  ldA    #$8            
+  $6037  push   #$9            
+  $6038  push   #$7            
+  $6039  push   #$8            
+  $603A  push   #$C            
+  $603B  push   #$1            
+  $603C  push   #$E            
+  $603D  push   #$4            
+  $603E  push   #$5            
+  $603F  addA   #$2            
+  $6040  addA   #$3            
   $6041  load    fA[0]         
-  $6042  loadc   4             
-  $6043  loadc   8             
-  $6044  loadc   5             
+  $6042  ldC    #$4            
+  $6043  push   #$8            
+  $6044  push   #$5            
   $6045  store   fA[0]         
-  $6046  loadc   3             
-  $6047  loadc   5             
-  $6048  loadc   0             
-  $6049  loadc   2             
-  $604A  loadc   5             
-  $604B  loadc   13            
-  $604C  loadc   5             
+  $6046  addA   #$3            
+  $6047  addA   #$5            
+  $6048  addA   #$0            
+  $6049  addA   #$2            
+  $604A  push   #$5            
+  $604B  push   #$D            
+  $604C  push   #$5            
   $604D  load    fA[A]         
-  $604E  loadc   3             
-  $604F  loadc   15            
-  $6050  loadc   2             
-  $6051  loadc   3             
-  $6052  loadc   5             
-  $6053  loadc   2             
-  $6054  loadc   5             
-  $6055  loadc   2             
+  $604E  addA   #$3            
+  $604F  push   #$F            
+  $6050  addA   #$2            
+  $6051  push   #$3            
+  $6052  push   #$5            
+  $6053  addA   #$2            
+  $6054  push   #$5            
+  $6055  addA   #$2            
   $6056  load    fA[0]         
-  $6057  loadc   13            
-  $6058  loadc   1             
-  $6059  loadc   3             
-  $605A  loadc   4             
-  $605B  loadc   5             
-  $605C  loadc   2             
+  $6057  ldA    #$D            
+  $6058  push   #$1            
+  $6059  addA   #$3            
+  $605A  addA   #$4            
+  $605B  push   #$5            
+  $605C  addA   #$2            
   $605D  store   fA[0]         
-  $605E  loadc   15            
-  $605F  loadc   6             
+  $605E  push   #$F            
+  $605F  push   #$6            
   $6060  load    fA[A]         
-  $6061  loadc   12            
-  $6062  loadc   9             
-  $6063  loadc   7             
-  $6064  loadc   8             
-  $6065  loadc   4             
-  $6066  loadc   14            
-  $6067  loadc   9             
-  $6068  loadc   14            
-  $6069  loadc   7             
+  $6061  push   #$C            
+  $6062  push   #$9            
+  $6063  push   #$7            
+  $6064  push   #$8            
+  $6065  addA   #$4            
+  $6066  push   #$E            
+  $6067  push   #$9            
+  $6068  push   #$E            
+  $6069  push   #$7            
   $606A  load    fA[0]         
-  $606B  loadc   2             
-  $606C  loadc   12            
-  $606D  loadc   15            
-  $606E  loadc   7             
-  $606F  loadc   3             
+  $606B  ldA    #$2            
+  $606C  push   #$C            
+  $606D  push   #$F            
+  $606E  addA   #$7            
+  $606F  addA   #$3            
   $6070  store   fA[0]         
-  $6071  loadc   1             
+  $6071  push   #$1            
   $6072  store   fA[0]         
-  $6073  loadc   3             
-  $6074  loadc   12            
-  $6075  loadc   15            
-  $6076  loadc   5             
-  $6077  loadc   4             
+  $6073  push   #$3            
+  $6074  push   #$C            
+  $6075  push   #$F            
+  $6076  addA   #$5            
+  $6077  push   #$4            
   $6078  load    fA[A]         
-  $6079  loadc   15            
-  $607A  loadc   6             
+  $6079  push   #$F            
+  $607A  push   #$6            
   $607B  store   fA[0]         
-  $607C  loadc   0             
-  $607D  loadc   15            
-  $607E  loadc   9             
-  $607F  loadc   3             
-  $6080  loadc   15            
-  $6081  loadc   14            
+  $607C  addA   #$0            
+  $607D  push   #$F            
+  $607E  push   #$9            
+  $607F  addA   #$3            
+  $6080  push   #$F            
+  $6081  push   #$E            
   $6082  load    fA[0]         
-  $6083  loadc   3             
-  $6084  loadc   8             
-  $6085  loadc   15            
-  $6086  loadc   15            
-  $6087  loadc   4             
-  $6088  loadc   3             
+  $6083  ldC    #$3            
+  $6084  push   #$8            
+  $6085  push   #$F            
+  $6086  push   #$F            
+  $6087  addA   #$4            
+  $6088  addA   #$3            
   $6089  store   fA[0]         
-  $608A  loadc   10            
-  $608B  loadc   5             
-  $608C  loadc   4             
-  $608D  loadc   3             
+  $608A  push   #$A            
+  $608B  push   #$5            
+  $608C  addA   #$4            
+  $608D  addA   #$3            
   $608E  load    fA[A]         
-  $608F  loadc   15            
-  $6090  loadc   6             
+  $608F  push   #$F            
+  $6090  push   #$6            
   $6091  store   fA[0]         
-  $6092  loadc   2             
-  $6093  loadc   12            
-  $6094  loadc   5             
-  $6095  loadc   5             
+  $6092  push   #$2            
+  $6093  push   #$C            
+  $6094  addA   #$5            
+  $6095  push   #$5            
   $6096  store   fA[0]         
-  $6097  loadc   6             
-  $6098  loadc   9             
-  $6099  loadc   2             
-  $609A  loadc   5             
+  $6097  push   #$6            
+  $6098  push   #$9            
+  $6099  addA   #$2            
+  $609A  push   #$5            
   $609B  load    fA[0]         
-  $609C  loadc   3             
-  $609D  loadc   5             
-  $609E  loadc   4             
-  $609F  loadc   3             
+  $609C  ldC    #$3            
+  $609D  push   #$5            
+  $609E  addA   #$4            
+  $609F  addA   #$3            
   $60A0  store   fA[0]         
-  $60A1  loadc   4             
-  $60A2  loadc   8             
-  $60A3  loadc   5             
+  $60A1  addA   #$4            
+  $60A2  push   #$8            
+  $60A3  push   #$5            
   $60A4  load    fA[A]         
-  $60A5  loadc   7             
-  $60A6  loadc   9             
-  $60A7  loadc   14            
-  $60A8  loadc   4             
-  $60A9  loadc   3             
+  $60A5  addA   #$7            
+  $60A6  push   #$9            
+  $60A7  push   #$E            
+  $60A8  push   #$4            
+  $60A9  addA   #$3            
   $60AA  store   fA[0]         
-  $60AB  loadc   6             
-  $60AC  loadc   2             
-  $60AD  loadc   5             
-  $60AE  loadc   5             
+  $60AB  push   #$6            
+  $60AC  addA   #$2            
+  $60AD  push   #$5            
+  $60AE  push   #$5            
   $60AF  load    fA[0]         
-  $60B0  loadc   5             
-  $60B1  loadc   14            
-  $60B2  loadc   12            
-  $60B3  loadc   5             
-  $60B4  loadc   1             
-  $60B5  loadc   3             
-  $60B6  loadc   8             
-  $60B7  loadc   5             
-  $60B8  loadc   3             
+  $60B0  ldC    #$5            
+  $60B1  push   #$E            
+  $60B2  push   #$C            
+  $60B3  push   #$5            
+  $60B4  push   #$1            
+  $60B5  addA   #$3            
+  $60B6  push   #$8            
+  $60B7  push   #$5            
+  $60B8  addA   #$3            
   $60B9  store   fA[0]         
-  $60BA  loadc   1             
+  $60BA  push   #$1            
   $60BB  load    fA[A]         
-  $60BC  loadc   4             
-  $60BD  loadc   5             
-  $60BE  loadc   1             
-  $60BF  loadc   4             
-  $60C0  loadc   12            
-  $60C1  loadc   9             
+  $60BC  push   #$4            
+  $60BD  push   #$5            
+  $60BE  push   #$1            
+  $60BF  push   #$4            
+  $60C0  push   #$C            
+  $60C1  addA   #$9            
   $60C2  store   fA[0]         
-  $60C3  loadc   3             
-  $60C4  loadc   8             
-  $60C5  loadc   9             
-  $60C6  loadc   12            
-  $60C7  loadc   12            
+  $60C3  push   #$3            
+  $60C4  push   #$8            
+  $60C5  push   #$9            
+  $60C6  push   #$C            
+  $60C7  push   #$C            
   $60C8  load    fA[0]         
-  $60C9  loadc   6             
-  $60CA  loadc   9             
-  $60CB  loadc   7             
-  $60CC  loadc   8             
-  $60CD  loadc   4             
-  $60CE  loadc   3             
+  $60C9  ldA    #$6            
+  $60CA  push   #$9            
+  $60CB  push   #$7            
+  $60CC  push   #$8            
+  $60CD  addA   #$4            
+  $60CE  addA   #$3            
   $60CF  store   fA[0]         
-  $60D0  loadc   6             
-  $60D1  loadc   15            
-  $60D2  loadc   2             
+  $60D0  push   #$6            
+  $60D1  push   #$F            
+  $60D2  addA   #$2            
   $60D3  load    fA[A]         
-  $60D4  loadc   13            
-  $60D5  loadc   15            
-  $60D6  loadc   2             
-  $60D7  loadc   1             
-  $60D8  loadc   12            
+  $60D4  push   #$D            
+  $60D5  push   #$F            
+  $60D6  addA   #$2            
+  $60D7  push   #$1            
+  $60D8  push   #$C            
   $60D9  store   fA[0]         
-  $60DA  loadc   2             
-  $60DB  loadc   5             
-  $60DC  loadc   12            
-  $60DD  loadc   5             
-  $60DE  loadc   2             
-  $60DF  loadc   3             
+  $60DA  addA   #$2            
+  $60DB  addA   #$5            
+  $60DC  push   #$C            
+  $60DD  push   #$5            
+  $60DE  addA   #$2            
+  $60DF  addA   #$3            
   $60E0  load    fA[0]         
-  $60E1  loadc   0             
-  $60E2  loadc   2             
-  $60E3  loadc   15            
-  $60E4  loadc   4             
-  $60E5  loadc   5             
-  $60E6  loadc   3             
-  $60E7  loadc   4             
-  $60E8  loadc   15            
-  $60E9  loadc   2             
+  $60E1  ldC    #$0            
+  $60E2  addA   #$2            
+  $60E3  push   #$F            
+  $60E4  addA   #$4            
+  $60E5  push   #$5            
+  $60E6  push   #$3            
+  $60E7  addA   #$4            
+  $60E8  push   #$F            
+  $60E9  addA   #$2            
   $60EA  store   fA[0]         
-  $60EB  loadc   15            
-  $60EC  loadc   6             
+  $60EB  push   #$F            
+  $60EC  push   #$6            
   $60ED  load    fA[A]         
-  $60EE  loadc   4             
-  $60EF  loadc   8             
-  $60F0  loadc   5             
+  $60EE  addA   #$4            
+  $60EF  push   #$8            
+  $60F0  push   #$5            
   $60F1  store   fA[0]         
-  $60F2  loadc   3             
-  $60F3  loadc   2             
-  $60F4  loadc   15            
-  $60F5  loadc   7             
-  $60F6  loadc   14            
+  $60F2  ldA    #$3            
+  $60F3  addA   #$2            
+  $60F4  push   #$F            
+  $60F5  addA   #$7            
+  $60F6  push   #$E            
   $60F7  load    fA[0]         
   $60F8  load    fC[B]         
   $60F9  push    f[D]          
@@ -2270,17 +2270,17 @@ command_main:   ; $5E17 (native trampoline; body +5)
   $60FC  store   fA[5]         
   $60FD  store   fA[E]         
   $60FE  push    f[8]          
-  $60FF  loadc   3             
+  $60FF  addA   #$3            
   $6100  load    fA[0]         
   $6101  load    fC[B]         
-  $6102  loadc   6             
+  $6102  ldA    #$6            
   $6103  load    fC[B]         
   $6104  push    f[D]          
   $6105  store   fA[8]         
   $6106  store   fA[B]         
   $6107  store   fA[5]         
   $6108  push    f[3]          
-  $6109  loadc   4             
+  $6109  push   #$4            
   $610A  load    fA[0]         
   $610B  load    fC[B]         
   $610C  push    f[D]          
@@ -2291,27 +2291,27 @@ command_main:   ; $5E17 (native trampoline; body +5)
   $6111  push    f[F]          
   $6112  load    fA[0]         
   $6113  load    fC[B]         
-  $6114  loadc   6             
+  $6114  ldA    #$6            
   $6115  load    fC[B]         
   $6116  push    f[D]          
   $6117  store   fA[A]         
   $6118  store   fA[B]         
   $6119  store   fA[5]         
   $611A  push    f[3]          
-  $611B  loadc   4             
+  $611B  push   #$4            
   $611C  load    fA[0]         
   $611D  load    fC[B]         
-  $611E  loadc   2             
+  $611E  ldC    #$2            
   $611F  store   fA[2]         
   $6120  load    fC[B]         
   $6121  push    f[D]          
   $6122  push    f[2]          
   $6123  store   fA[2]         
   $6124  store   fA[5]         
-  $6125  loadc   3             
+  $6125  addA   #$3            
   $6126  load    fA[0]         
   $6127  load    fC[B]         
-  $6128  loadc   6             
+  $6128  ldA    #$6            
   $6129  load    fC[B]         
   $612A  push    f[D]          
   $612B  store   fA[C]         
@@ -2319,10 +2319,10 @@ command_main:   ; $5E17 (native trampoline; body +5)
   $612D  store   fA[5]         
   $612E  store   fA[5]         
   $612F  push    f[3]          
-  $6130  loadc   4             
+  $6130  push   #$4            
   $6131  load    fA[0]         
   $6132  load    fC[B]         
-  $6133  loadc   6             
+  $6133  ldA    #$6            
   $6134  load    fC[B]         
   $6135  push    f[D]          
   $6136  store   fA[E]         
@@ -2330,10 +2330,10 @@ command_main:   ; $5E17 (native trampoline; body +5)
   $6138  store   fA[5]         
   $6139  store   fA[5]         
   $613A  push    f[3]          
-  $613B  loadc   4             
+  $613B  push   #$4            
   $613C  load    fA[0]         
   $613D  load    fC[B]         
-  $613E  loadc   6             
+  $613E  ldA    #$6            
   $613F  load    fC[B]         
   $6140  push    f[D]          
   $6141  push    f[0]          
@@ -2341,577 +2341,577 @@ command_main:   ; $5E17 (native trampoline; body +5)
   $6143  store   fA[5]         
   $6144  store   fA[5]         
   $6145  push    f[3]          
-  $6146  loadc   4             
+  $6146  push   #$4            
   $6147  load    fA[0]         
   $6148  load    fC[B]         
-  $6149  loadc   6             
+  $6149  ldA    #$6            
   $614A  load    fC[B]         
   $614B  push    f[D]          
   $614C  store   fA[C]         
   $614D  store   fA[C]         
   $614E  store   fA[5]         
   $614F  push    f[3]          
-  $6150  loadc   4             
+  $6150  push   #$4            
   $6151  load    fA[0]         
   $6152  load    fC[B]         
-  $6153  loadc   6             
+  $6153  ldA    #$6            
   $6154  load    fC[B]         
   $6155  push    f[D]          
   $6156  store   fA[E]         
   $6157  store   fA[C]         
   $6158  store   fA[5]         
   $6159  push    f[3]          
-  $615A  loadc   4             
+  $615A  push   #$4            
   $615B  load    fA[0]         
   $615C  load    fC[B]         
-  $615D  loadc   6             
+  $615D  ldA    #$6            
   $615E  load    fC[B]         
   $615F  push    f[D]          
   $6160  push    f[0]          
   $6161  store   fA[C]         
   $6162  store   fA[5]         
   $6163  push    f[3]          
-  $6164  loadc   4             
+  $6164  push   #$4            
   $6165  load    fA[0]         
   $6166  store   fA[5]         
-  $6167  loadc   3             
+  $6167  addA   #$3            
   $6168  store   fA[C]         
   $6169  store   fA[0]         
-  $616A  loadc   7             
-  $616B  loadc   5             
+  $616A  addA   #$7            
+  $616B  push   #$5            
   $616C  store   fA[0]         
-  $616D  loadc   8             
-  $616E  loadc   1             
-  $616F  loadc   6             
-  $6170  loadc   5             
+  $616D  push   #$8            
+  $616E  push   #$1            
+  $616F  addA   #$6            
+  $6170  push   #$5            
   $6171  load    fA[A]         
-  $6172  loadc   2             
-  $6173  loadc   5             
-  $6174  loadc   3             
-  $6175  loadc   5             
-  $6176  loadc   9             
-  $6177  loadc   6             
-  $6178  loadc   5             
-  $6179  loadc   4             
+  $6172  addA   #$2            
+  $6173  push   #$5            
+  $6174  push   #$3            
+  $6175  push   #$5            
+  $6176  push   #$9            
+  $6177  addA   #$6            
+  $6178  push   #$5            
+  $6179  push   #$4            
   $617A  store   fA[0]         
-  $617B  loadc   1             
+  $617B  push   #$1            
   $617C  store   fA[0]         
-  $617D  loadc   13            
-  $617E  loadc   5             
-  $617F  loadc   3             
-  $6180  loadc   3             
-  $6181  loadc   1             
-  $6182  loadc   7             
-  $6183  loadc   5             
+  $617D  push   #$D            
+  $617E  push   #$5            
+  $617F  addA   #$3            
+  $6180  addA   #$3            
+  $6181  push   #$1            
+  $6182  push   #$7            
+  $6183  push   #$5            
   $6184  load    fA[0]         
-  $6185  loadc   4             
-  $6186  loadc   8             
-  $6187  loadc   5             
+  $6185  ldC    #$4            
+  $6186  push   #$8            
+  $6187  push   #$5            
   $6188  store   fA[0]         
   $6189  store   fA[5]         
-  $618A  loadc   3             
+  $618A  addA   #$3            
   $618B  store   fA[0]         
-  $618C  loadc   6             
-  $618D  loadc   1             
-  $618E  loadc   13            
-  $618F  loadc   9             
-  $6190  loadc   12            
-  $6191  loadc   9             
+  $618C  push   #$6            
+  $618D  push   #$1            
+  $618E  push   #$D            
+  $618F  push   #$9            
+  $6190  push   #$C            
+  $6191  addA   #$9            
   $6192  store   fA[0]         
-  $6193  loadc   8             
-  $6194  loadc   1             
-  $6195  loadc   3             
+  $6193  push   #$8            
+  $6194  push   #$1            
+  $6195  addA   #$3            
   $6196  load    fA[A]         
-  $6197  loadc   2             
-  $6198  loadc   2             
-  $6199  loadc   15            
-  $619A  loadc   11            
-  $619B  loadc   5             
-  $619C  loadc   14            
+  $6197  push   #$2            
+  $6198  addA   #$2            
+  $6199  push   #$F            
+  $619A  push   #$B            
+  $619B  push   #$5            
+  $619C  push   #$E            
   $619D  store   fA[0]         
-  $619E  loadc   15            
-  $619F  loadc   5             
-  $61A0  loadc   2             
+  $619E  push   #$F            
+  $619F  addA   #$5            
+  $61A0  addA   #$2            
   $61A1  store   fA[0]         
-  $61A2  loadc   1             
-  $61A3  loadc   12            
-  $61A4  loadc   12            
-  $61A5  loadc   9             
-  $61A6  loadc   1             
-  $61A7  loadc   14            
-  $61A8  loadc   3             
-  $61A9  loadc   5             
+  $61A2  push   #$1            
+  $61A3  push   #$C            
+  $61A4  push   #$C            
+  $61A5  push   #$9            
+  $61A6  push   #$1            
+  $61A7  push   #$E            
+  $61A8  push   #$3            
+  $61A9  push   #$5            
   $61AA  store   fA[1]         
   $61AB  load    fC[B]         
-  $61AC  loadc   7             
+  $61AC  ldC    #$7            
   $61AD  load    fA[0]         
-  $61AE  loadc   4             
-  $61AF  loadc   8             
-  $61B0  loadc   5             
+  $61AE  ldC    #$4            
+  $61AF  push   #$8            
+  $61B0  push   #$5            
   $61B1  store   fA[0]         
   $61B2  store   fA[5]         
-  $61B3  loadc   3             
+  $61B3  addA   #$3            
   $61B4  store   fA[0]         
-  $61B5  loadc   6             
-  $61B6  loadc   1             
-  $61B7  loadc   13            
-  $61B8  loadc   9             
-  $61B9  loadc   12            
-  $61BA  loadc   9             
+  $61B5  push   #$6            
+  $61B6  push   #$1            
+  $61B7  push   #$D            
+  $61B8  push   #$9            
+  $61B9  push   #$C            
+  $61BA  addA   #$9            
   $61BB  store   fA[0]         
-  $61BC  loadc   3             
-  $61BD  loadc   5             
-  $61BE  loadc   5             
-  $61BF  loadc   11            
-  $61C0  loadc   3             
+  $61BC  addA   #$3            
+  $61BD  push   #$5            
+  $61BE  push   #$5            
+  $61BF  push   #$B            
+  $61C0  addA   #$3            
   $61C1  load    fA[A]         
-  $61C2  loadc   1             
-  $61C3  loadc   14            
+  $61C2  push   #$1            
+  $61C3  push   #$E            
   $61C4  store   fA[0]         
-  $61C5  loadc   1             
-  $61C6  loadc   12            
-  $61C7  loadc   12            
-  $61C8  loadc   9             
-  $61C9  loadc   1             
-  $61CA  loadc   14            
-  $61CB  loadc   3             
-  $61CC  loadc   5             
+  $61C5  push   #$1            
+  $61C6  push   #$C            
+  $61C7  push   #$C            
+  $61C8  push   #$9            
+  $61C9  push   #$1            
+  $61CA  push   #$E            
+  $61CB  push   #$3            
+  $61CC  push   #$5            
   $61CD  store   fA[0]         
-  $61CE  loadc   7             
-  $61CF  loadc   9             
-  $61D0  loadc   4             
-  $61D1  loadc   8             
+  $61CE  addA   #$7            
+  $61CF  push   #$9            
+  $61D0  addA   #$4            
+  $61D1  push   #$8            
   $61D2  store   fA[0]         
-  $61D3  loadc   5             
-  $61D4  loadc   3             
+  $61D3  addA   #$5            
+  $61D4  addA   #$3            
   $61D5  load    fA[0]         
-  $61D6  loadc   7             
-  $61D7  loadc   8             
-  $61D8  loadc   1             
-  $61D9  loadc   4             
+  $61D6  ldC    #$7            
+  $61D7  push   #$8            
+  $61D8  push   #$1            
+  $61D9  addA   #$4            
   $61DA  store   fA[0]         
-  $61DB  loadc   3             
-  $61DC  loadc   8             
-  $61DD  loadc   1             
-  $61DE  loadc   12            
-  $61DF  loadc   12            
+  $61DB  addA   #$3            
+  $61DC  push   #$8            
+  $61DD  push   #$1            
+  $61DE  push   #$C            
+  $61DF  push   #$C            
   $61E0  store   fA[0]         
-  $61E1  loadc   7             
-  $61E2  loadc   5             
+  $61E1  addA   #$7            
+  $61E2  push   #$5            
   $61E3  store   fA[0]         
-  $61E4  loadc   4             
-  $61E5  loadc   15            
+  $61E4  push   #$4            
+  $61E5  push   #$F            
   $61E6  push    f[F]          
   $61E7  load    fA[A]         
   $61E8  store   fA[0]         
-  $61E9  loadc   2             
-  $61EA  loadc   5             
-  $61EB  loadc   6             
-  $61EC  loadc   5             
-  $61ED  loadc   3             
-  $61EE  loadc   5             
+  $61E9  ldC    #$2            
+  $61EA  push   #$5            
+  $61EB  push   #$6            
+  $61EC  addA   #$5            
+  $61ED  addA   #$3            
+  $61EE  push   #$5            
   $61EF  store   fA[0]         
   $61F0  store   fA[0]         
-  $61F1  loadc   1             
-  $61F2  loadc   3             
-  $61F3  loadc   3             
-  $61F4  loadc   5             
-  $61F5  loadc   0             
-  $61F6  loadc   4             
+  $61F1  ldA    #$1            
+  $61F2  push   #$3            
+  $61F3  push   #$3            
+  $61F4  push   #$5            
+  $61F5  addA   #$0            
+  $61F6  addA   #$4            
   $61F7  load    fA[0]         
-  $61F8  loadc   2             
-  $61F9  loadc   5             
-  $61FA  loadc   14            
-  $61FB  loadc   15            
-  $61FC  loadc   5             
-  $61FD  loadc   14            
-  $61FE  loadc   3             
-  $61FF  loadc   5             
+  $61F8  ldC    #$2            
+  $61F9  push   #$5            
+  $61FA  push   #$E            
+  $61FB  push   #$F            
+  $61FC  addA   #$5            
+  $61FD  push   #$E            
+  $61FE  push   #$3            
+  $61FF  push   #$5            
   $6200  store   fA[0]         
-  $6201  loadc   1             
-  $6202  loadc   12            
-  $6203  loadc   12            
-  $6204  loadc   9             
-  $6205  loadc   1             
-  $6206  loadc   14            
-  $6207  loadc   3             
-  $6208  loadc   5             
+  $6201  push   #$1            
+  $6202  push   #$C            
+  $6203  push   #$C            
+  $6204  push   #$9            
+  $6205  push   #$1            
+  $6206  push   #$E            
+  $6207  push   #$3            
+  $6208  push   #$5            
   $6209  store   fA[0]         
-  $620A  loadc   7             
-  $620B  loadc   9             
-  $620C  loadc   4             
-  $620D  loadc   8             
+  $620A  addA   #$7            
+  $620B  push   #$9            
+  $620C  addA   #$4            
+  $620D  push   #$8            
   $620E  store   fA[0]         
-  $620F  loadc   4             
-  $6210  loadc   8             
-  $6211  loadc   5             
+  $620F  addA   #$4            
+  $6210  push   #$8            
+  $6211  push   #$5            
   $6212  load    fA[A]         
   $6213  store   fA[5]         
-  $6214  loadc   3             
+  $6214  addA   #$3            
   $6215  store   fA[0]         
-  $6216  loadc   6             
-  $6217  loadc   1             
-  $6218  loadc   13            
-  $6219  loadc   9             
-  $621A  loadc   12            
-  $621B  loadc   9             
+  $6216  push   #$6            
+  $6217  push   #$1            
+  $6218  push   #$D            
+  $6219  push   #$9            
+  $621A  push   #$C            
+  $621B  addA   #$9            
   $621C  push    f[F]          
   $621D  load    fA[0]         
-  $621E  loadc   7             
-  $621F  loadc   5             
+  $621E  ldC    #$7            
+  $621F  push   #$5            
   $6220  store   fA[0]         
-  $6221  loadc   1             
-  $6222  loadc   2             
-  $6223  loadc   5             
+  $6221  push   #$1            
+  $6222  addA   #$2            
+  $6223  push   #$5            
   $6224  store   fA[0]         
-  $6225  loadc   14            
-  $6226  loadc   15            
-  $6227  loadc   7             
+  $6225  push   #$E            
+  $6226  push   #$F            
+  $6227  addA   #$7            
   $6228  store   fA[0]         
-  $6229  loadc   1             
-  $622A  loadc   12            
-  $622B  loadc   12            
-  $622C  loadc   9             
-  $622D  loadc   5             
-  $622E  loadc   4             
+  $6229  push   #$1            
+  $622A  push   #$C            
+  $622B  push   #$C            
+  $622C  push   #$9            
+  $622D  push   #$5            
+  $622E  push   #$4            
   $622F  store   fA[0]         
-  $6230  loadc   7             
-  $6231  loadc   9             
-  $6232  loadc   4             
-  $6233  loadc   8             
+  $6230  addA   #$7            
+  $6231  push   #$9            
+  $6232  addA   #$4            
+  $6233  push   #$8            
   $6234  store   fA[0]         
-  $6235  loadc   4             
-  $6236  loadc   8             
-  $6237  loadc   5             
+  $6235  addA   #$4            
+  $6236  push   #$8            
+  $6237  push   #$5            
   $6238  load    fA[A]         
   $6239  store   fA[5]         
-  $623A  loadc   3             
+  $623A  addA   #$3            
   $623B  store   fA[0]         
-  $623C  loadc   6             
-  $623D  loadc   1             
-  $623E  loadc   13            
-  $623F  loadc   9             
-  $6240  loadc   12            
-  $6241  loadc   9             
+  $623C  push   #$6            
+  $623D  push   #$1            
+  $623E  push   #$D            
+  $623F  push   #$9            
+  $6240  push   #$C            
+  $6241  addA   #$9            
   $6242  load    fC[B]         
-  $6243  loadc   7             
+  $6243  ldC    #$7            
   $6244  load    fA[0]         
-  $6245  loadc   7             
-  $6246  loadc   5             
+  $6245  ldC    #$7            
+  $6246  push   #$5            
   $6247  store   fA[0]         
-  $6248  loadc   2             
-  $6249  loadc   5             
-  $624A  loadc   10            
-  $624B  loadc   5             
-  $624C  loadc   3             
-  $624D  loadc   4             
-  $624E  loadc   5             
-  $624F  loadc   4             
+  $6248  addA   #$2            
+  $6249  push   #$5            
+  $624A  push   #$A            
+  $624B  push   #$5            
+  $624C  push   #$3            
+  $624D  addA   #$4            
+  $624E  push   #$5            
+  $624F  push   #$4            
   $6250  store   fA[0]         
-  $6251  loadc   4             
-  $6252  loadc   8             
-  $6253  loadc   5             
-  $6254  loadc   9             
-  $6255  loadc   2             
+  $6251  addA   #$4            
+  $6252  push   #$8            
+  $6253  push   #$5            
+  $6254  push   #$9            
+  $6255  addA   #$2            
   $6256  store   fA[0]         
-  $6257  loadc   15            
-  $6258  loadc   6             
-  $6259  loadc   6             
-  $625A  loadc   5             
-  $625B  loadc   2             
+  $6257  push   #$F            
+  $6258  push   #$6            
+  $6259  push   #$6            
+  $625A  push   #$5            
+  $625B  addA   #$2            
   $625C  load    fC[B]         
-  $625D  loadc   7             
+  $625D  ldC    #$7            
   $625E  load    fA[0]         
   $625F  store   fA[5]         
-  $6260  loadc   3             
+  $6260  addA   #$3            
   $6261  store   fA[C]         
   $6262  store   fA[0]         
-  $6263  loadc   7             
-  $6264  loadc   5             
+  $6263  addA   #$7            
+  $6264  push   #$5            
   $6265  store   fA[0]         
-  $6266  loadc   7             
-  $6267  loadc   1             
-  $6268  loadc   9             
-  $6269  loadc   14            
-  $626A  loadc   5             
-  $626B  loadc   4             
+  $6266  push   #$7            
+  $6267  push   #$1            
+  $6268  push   #$9            
+  $6269  push   #$E            
+  $626A  push   #$5            
+  $626B  push   #$4            
   $626C  load    fA[A]         
   $626D  store   fA[5]         
-  $626E  loadc   3             
+  $626E  addA   #$3            
   $626F  store   fA[5]         
-  $6270  loadc   3             
+  $6270  addA   #$3            
   $6271  store   fA[1]         
   $6272  load    fA[0]         
-  $6273  loadc   4             
-  $6274  loadc   8             
-  $6275  loadc   5             
+  $6273  addA   #$4            
+  $6274  push   #$8            
+  $6275  push   #$5            
   $6276  store   fA[0]         
   $6277  load    fA[0]         
   $6278  load    fA[0]         
   $6279  op_99                 
-  $627A  loadc   2             
+  $627A  push   #$2            
   $627B  ldA.b  L              
-  $627E  loadc   2             
+  $627E  push   #$2            
   $627F  popC                  
-  $6280  loadc   2             
+  $6280  push   #$2            
   $6281  ne                    
-  $6282  loadc   2             
+  $6282  push   #$2            
   $6283  lt.u                  
-  $6284  loadc   2             
+  $6284  push   #$2            
   $6285  ret                   
-  $6286  loadc   2             
+  $6286  push   #$2            
   $6287  switch2               
-  $628A  loadc   2             
+  $628A  push   #$2            
   $628B  switch3               
-  $628E  loadc   2             
+  $628E  push   #$2            
   $628F  op_FB                 
-  $6290  loadc   2             
+  $6290  push   #$2            
   $6291  load    fA[3]         
-  $6292  loadc   3             
+  $6292  push   #$3            
   $6293  load    fA[8]         
-  $6294  loadc   3             
+  $6294  push   #$3            
   $6295  load    fC[4]         
-  $6296  loadc   3             
+  $6296  push   #$3            
   $6297  load    fC[C]         
-  $6298  loadc   3             
-  $6299  loadc   1             
-  $629A  loadc   4             
-  $629B  loadc   4             
-  $629C  loadc   1             
-  $629D  loadc   3             
-  $629E  loadc   11            
+  $6298  push   #$3            
+  $6299  ldA    #$1            
+  $629A  addA   #$4            
+  $629B  addA   #$4            
+  $629C  push   #$1            
+  $629D  push   #$3            
+  $629E  push   #$B            
   $629F  load    fA[0]         
-  $62A0  loadc   2             
-  $62A1  loadc   5             
-  $62A2  loadc   3             
-  $62A3  loadc   2             
-  $62A4  loadc   5             
-  $62A5  loadc   9             
-  $62A6  loadc   4             
+  $62A0  ldC    #$2            
+  $62A1  push   #$5            
+  $62A2  push   #$3            
+  $62A3  addA   #$2            
+  $62A4  addA   #$5            
+  $62A5  push   #$9            
+  $62A6  addA   #$4            
   $62A7  load    fA[0]         
-  $62A8  loadc   13            
-  $62A9  loadc   15            
-  $62AA  loadc   6             
-  $62AB  loadc   5             
+  $62A8  ldA    #$D            
+  $62A9  push   #$F            
+  $62AA  addA   #$6            
+  $62AB  push   #$5            
   $62AC  store   fA[0]         
-  $62AD  loadc   4             
-  $62AE  loadc   2             
-  $62AF  loadc   15            
-  $62B0  loadc   15            
-  $62B1  loadc   0             
-  $62B2  loadc   3             
+  $62AD  ldC    #$4            
+  $62AE  addA   #$2            
+  $62AF  push   #$F            
+  $62B0  push   #$F            
+  $62B1  addA   #$0            
+  $62B2  addA   #$3            
   $62B3  load    fA[0]         
-  $62B4  loadc   8             
-  $62B5  loadc   9             
-  $62B6  loadc   2             
-  $62B7  loadc   5             
+  $62B4  ldA    #$8            
+  $62B5  push   #$9            
+  $62B6  addA   #$2            
+  $62B7  push   #$5            
   $62B8  store   fA[0]         
-  $62B9  loadc   13            
-  $62BA  loadc   15            
-  $62BB  loadc   14            
-  $62BC  loadc   3             
-  $62BD  loadc   4             
-  $62BE  loadc   5             
-  $62BF  loadc   2             
+  $62B9  ldA    #$D            
+  $62BA  push   #$F            
+  $62BB  push   #$E            
+  $62BC  addA   #$3            
+  $62BD  addA   #$4            
+  $62BE  push   #$5            
+  $62BF  addA   #$2            
   $62C0  load    fA[0]         
-  $62C1  loadc   4             
-  $62C2  loadc   5             
-  $62C3  loadc   6             
-  $62C4  loadc   5             
-  $62C5  loadc   12            
-  $62C6  loadc   15            
-  $62C7  loadc   0             
+  $62C1  ldA    #$4            
+  $62C2  push   #$5            
+  $62C3  addA   #$6            
+  $62C4  push   #$5            
+  $62C5  push   #$C            
+  $62C6  push   #$F            
+  $62C7  addA   #$0            
   $62C8  load    fA[0]         
-  $62C9  loadc   4             
-  $62CA  loadc   2             
-  $62CB  loadc   1             
-  $62CC  loadc   4             
-  $62CD  loadc   5             
+  $62C9  ldC    #$4            
+  $62CA  addA   #$2            
+  $62CB  push   #$1            
+  $62CC  push   #$4            
+  $62CD  push   #$5            
   $62CE  load    fA[0]         
-  $62CF  loadc   7             
-  $62D0  loadc   9             
-  $62D1  loadc   6             
-  $62D2  loadc   5             
+  $62CF  ldA    #$7            
+  $62D0  push   #$9            
+  $62D1  addA   #$6            
+  $62D2  push   #$5            
   $62D3  store   fA[0]         
-  $62D4  loadc   6             
-  $62D5  loadc   15            
-  $62D6  loadc   15            
-  $62D7  loadc   4             
+  $62D4  ldA    #$6            
+  $62D5  push   #$F            
+  $62D6  push   #$F            
+  $62D7  push   #$4            
   $62D8  load    fA[0]         
-  $62D9  loadc   4             
-  $62DA  loadc   2             
-  $62DB  loadc   1             
-  $62DC  loadc   14            
-  $62DD  loadc   3             
-  $62DE  loadc   0             
-  $62DF  loadc   15            
-  $62E0  loadc   2             
-  $62E1  loadc   4             
+  $62D9  ldC    #$4            
+  $62DA  addA   #$2            
+  $62DB  push   #$1            
+  $62DC  push   #$E            
+  $62DD  addA   #$3            
+  $62DE  addA   #$0            
+  $62DF  push   #$F            
+  $62E0  addA   #$2            
+  $62E1  addA   #$4            
   $62E2  load    fA[0]         
-  $62E3  loadc   1             
-  $62E4  loadc   12            
-  $62E5  loadc   12            
-  $62E6  loadc   9             
+  $62E3  ldA    #$1            
+  $62E4  push   #$C            
+  $62E5  push   #$C            
+  $62E6  addA   #$9            
   $62E7  load    fA[0]         
-  $62E8  loadc   14            
-  $62E9  loadc   5             
-  $62EA  loadc   7             
-  $62EB  loadc   15            
-  $62EC  loadc   4             
-  $62ED  loadc   9             
-  $62EE  loadc   1             
-  $62EF  loadc   4             
-  $62F0  loadc   5             
+  $62E8  ldA    #$E            
+  $62E9  push   #$5            
+  $62EA  push   #$7            
+  $62EB  push   #$F            
+  $62EC  addA   #$4            
+  $62ED  push   #$9            
+  $62EE  push   #$1            
+  $62EF  addA   #$4            
+  $62F0  push   #$5            
   $62F1  load    fA[0]         
-  $62F2  loadc   3             
-  $62F3  loadc   1             
-  $62F4  loadc   2             
-  $62F5  loadc   15            
-  $62F6  loadc   4             
-  $62F7  loadc   1             
-  $62F8  loadc   7             
-  $62F9  loadc   5             
+  $62F2  ldC    #$3            
+  $62F3  push   #$1            
+  $62F4  push   #$2            
+  $62F5  push   #$F            
+  $62F6  addA   #$4            
+  $62F7  push   #$1            
+  $62F8  push   #$7            
+  $62F9  push   #$5            
   $62FA  load    fA[0]         
-  $62FB  loadc   0             
-  $62FC  loadc   12            
-  $62FD  loadc   5             
-  $62FE  loadc   14            
-  $62FF  loadc   4             
-  $6300  loadc   5             
-  $6301  loadc   2             
+  $62FB  ldC    #$0            
+  $62FC  push   #$C            
+  $62FD  addA   #$5            
+  $62FE  push   #$E            
+  $62FF  push   #$4            
+  $6300  push   #$5            
+  $6301  addA   #$2            
   $6302  load    fA[0]         
-  $6303  loadc   6             
-  $6304  loadc   9             
-  $6305  loadc   5             
-  $6306  loadc   7             
+  $6303  ldC    #$6            
+  $6304  push   #$9            
+  $6305  push   #$5            
+  $6306  addA   #$7            
   $6307  load    fA[0]         
-  $6308  loadc   3             
-  $6309  loadc   8             
-  $630A  loadc   1             
-  $630B  loadc   14            
-  $630C  loadc   7             
-  $630D  loadc   5             
+  $6308  ldA    #$3            
+  $6309  push   #$8            
+  $630A  push   #$1            
+  $630B  push   #$E            
+  $630C  push   #$7            
+  $630D  push   #$5            
   $630E  store   fA[0]         
-  $630F  loadc   12            
-  $6310  loadc   15            
-  $6311  loadc   2             
-  $6312  loadc   4             
+  $630F  ldA    #$C            
+  $6310  push   #$F            
+  $6311  addA   #$2            
+  $6312  push   #$4            
   $6313  load    fA[0]         
-  $6314  loadc   5             
-  $6315  loadc   14            
-  $6316  loadc   4             
-  $6317  loadc   2             
-  $6318  loadc   5             
-  $6319  loadc   3             
-  $631A  loadc   4             
+  $6314  ldA    #$5            
+  $6315  push   #$E            
+  $6316  addA   #$4            
+  $6317  addA   #$2            
+  $6318  addA   #$5            
+  $6319  addA   #$3            
+  $631A  addA   #$4            
   $631B  load    fA[0]         
-  $631C  loadc   3             
-  $631D  loadc   5             
-  $631E  loadc   1             
-  $631F  loadc   2             
-  $6320  loadc   3             
-  $6321  loadc   8             
+  $631C  ldC    #$3            
+  $631D  push   #$5            
+  $631E  push   #$1            
+  $631F  addA   #$2            
+  $6320  push   #$3            
+  $6321  push   #$8            
   $6322  load    fA[0]         
   $6323  push    f[C]          
   $6324  store   fA[5]         
-  $6325  loadc   3             
+  $6325  addA   #$3            
   $6326  push    f[E]          
   $6327  load    fA[0]         
   $6328  push    f[0]          
-  $6329  loadc   3             
+  $6329  push   #$3            
   $632A  push    f[A]          
-  $632B  loadc   3             
-  $632C  loadc   4             
-  $632D  loadc   3             
-  $632E  loadc   15            
-  $632F  loadc   3             
+  $632B  push   #$3            
+  $632C  ldA    #$4            
+  $632D  push   #$3            
+  $632E  ldA    #$F            
+  $632F  push   #$3            
   $6330  store   fA[0]         
-  $6331  loadc   13            
-  $6332  loadc   9             
-  $6333  loadc   12            
-  $6334  loadc   9             
-  $6335  loadc   4             
-  $6336  loadc   1             
-  $6337  loadc   2             
-  $6338  loadc   9             
+  $6331  push   #$D            
+  $6332  push   #$9            
+  $6333  push   #$C            
+  $6334  push   #$9            
+  $6335  addA   #$4            
+  $6336  push   #$1            
+  $6337  addA   #$2            
+  $6338  addA   #$9            
   $6339  load    fA[0]         
   $633A  store   fA[0]         
-  $633B  loadc   4             
-  $633C  loadc   15            
-  $633D  loadc   13            
-  $633E  loadc   5             
-  $633F  loadc   3             
-  $6340  loadc   4             
-  $6341  loadc   9             
-  $6342  loadc   3             
+  $633B  push   #$4            
+  $633C  push   #$F            
+  $633D  push   #$D            
+  $633E  push   #$5            
+  $633F  addA   #$3            
+  $6340  addA   #$4            
+  $6341  push   #$9            
+  $6342  push   #$3            
   $6343  load    fA[0]         
   $6344  store   fA[0]         
-  $6345  loadc   4             
-  $6346  loadc   9             
-  $6347  loadc   0             
-  $6348  loadc   12            
-  $6349  loadc   15            
-  $634A  loadc   13            
-  $634B  loadc   1             
-  $634C  loadc   3             
-  $634D  loadc   9             
+  $6345  push   #$4            
+  $6346  push   #$9            
+  $6347  addA   #$0            
+  $6348  push   #$C            
+  $6349  push   #$F            
+  $634A  push   #$D            
+  $634B  push   #$1            
+  $634C  push   #$3            
+  $634D  addA   #$9            
   $634E  load    fA[0]         
   $634F  load    fA[0]         
   $6350  store   fA[5]         
-  $6351  loadc   3             
+  $6351  addA   #$3            
   $6352  store   fA[C]         
   $6353  store   fA[0]         
-  $6354  loadc   7             
-  $6355  loadc   8             
-  $6356  loadc   1             
-  $6357  loadc   4             
+  $6354  addA   #$7            
+  $6355  push   #$8            
+  $6356  push   #$1            
+  $6357  addA   #$4            
   $6358  store   fA[0]         
-  $6359  loadc   9             
-  $635A  loadc   3             
+  $6359  push   #$9            
+  $635A  addA   #$3            
   $635B  load    fA[A]         
-  $635C  loadc   9             
-  $635D  loadc   15            
-  $635E  loadc   5             
-  $635F  loadc   2             
+  $635C  addA   #$9            
+  $635D  push   #$F            
+  $635E  addA   #$5            
+  $635F  addA   #$2            
   $6360  store   fA[0]         
-  $6361  loadc   3             
-  $6362  loadc   15            
-  $6363  loadc   13            
-  $6364  loadc   13            
-  $6365  loadc   1             
-  $6366  loadc   14            
-  $6367  loadc   4             
+  $6361  push   #$3            
+  $6362  push   #$F            
+  $6363  push   #$D            
+  $6364  push   #$D            
+  $6365  push   #$1            
+  $6366  push   #$E            
+  $6367  push   #$4            
   $6368  push    f[F]          
   $6369  load    fA[0]         
-  $636A  loadc   1             
-  $636B  loadc   12            
-  $636C  loadc   12            
+  $636A  ldA    #$1            
+  $636B  push   #$C            
+  $636C  push   #$C            
   $636D  store   fA[0]         
-  $636E  loadc   4             
-  $636F  loadc   15            
-  $6370  loadc   14            
-  $6371  loadc   5             
+  $636E  push   #$4            
+  $636F  push   #$F            
+  $6370  push   #$E            
+  $6371  push   #$5            
   $6372  push    f[F]          
   $6373  load    fA[A]         
   $6374  load    fA[0]         
-  $6375  loadc   3             
-  $6376  loadc   8             
-  $6377  loadc   15            
-  $6378  loadc   15            
-  $6379  loadc   3             
-  $637A  loadc   5             
+  $6375  ldA    #$3            
+  $6376  push   #$8            
+  $6377  push   #$F            
+  $6378  push   #$F            
+  $6379  addA   #$3            
+  $637A  push   #$5            
   $637B  store   fA[0]         
-  $637C  loadc   1             
+  $637C  push   #$1            
   $637D  store   fA[5]         
-  $637E  loadc   3             
+  $637E  addA   #$3            
   $637F  store   fA[0]         
-  $6380  loadc   3             
-  $6381  loadc   15            
-  $6382  loadc   13            
-  $6383  loadc   13            
-  $6384  loadc   1             
-  $6385  loadc   14            
-  $6386  loadc   4             
+  $6380  push   #$3            
+  $6381  push   #$F            
+  $6382  push   #$D            
+  $6383  push   #$D            
+  $6384  push   #$1            
+  $6385  push   #$E            
+  $6386  push   #$4            
   $6387  load    fA[0]         
   $6388  load    fC[B]         
   $6389  push    f[D]          
@@ -2919,40 +2919,40 @@ command_main:   ; $5E17 (native trampoline; body +5)
   $638B  store   fA[2]         
   $638C  store   fA[5]         
   $638D  push    f[2]          
-  $638E  loadc   4             
+  $638E  push   #$4            
   $638F  push    f[A]          
   $6390  store   fA[5]         
   $6391  push    f[2]          
-  $6392  loadc   4             
+  $6392  push   #$4            
   $6393  store   fA[0]         
-  $6394  loadc   0             
-  $6395  loadc   12            
-  $6396  loadc   15            
-  $6397  loadc   4             
-  $6398  loadc   4             
-  $6399  loadc   9             
-  $639A  loadc   14            
-  $639B  loadc   7             
+  $6394  addA   #$0            
+  $6395  push   #$C            
+  $6396  push   #$F            
+  $6397  addA   #$4            
+  $6398  addA   #$4            
+  $6399  push   #$9            
+  $639A  push   #$E            
+  $639B  push   #$7            
   $639C  store   fA[0]         
-  $639D  loadc   3             
-  $639E  loadc   4             
-  $639F  loadc   2             
-  $63A0  loadc   1             
-  $63A1  loadc   4             
-  $63A2  loadc   5             
-  $63A3  loadc   7             
-  $63A4  loadc   9             
+  $639D  addA   #$3            
+  $639E  addA   #$4            
+  $639F  addA   #$2            
+  $63A0  push   #$1            
+  $63A1  addA   #$4            
+  $63A2  push   #$5            
+  $63A3  push   #$7            
+  $63A4  addA   #$9            
   $63A5  load    fA[0]         
   $63A6  stA.w  L              
-  $63A9  loadc   3             
+  $63A9  addA   #$3            
   $63AA  store   fA[0]         
-  $63AB  loadc   4             
-  $63AC  loadc   8             
-  $63AD  loadc   9             
-  $63AE  loadc   3             
+  $63AB  addA   #$4            
+  $63AC  push   #$8            
+  $63AD  push   #$9            
+  $63AE  addA   #$3            
   $63AF  store   fA[0]         
-  $63B0  loadc   15            
-  $63B1  loadc   11            
+  $63B0  ldA    #$F            
+  $63B1  ldA    #$B            
   $63B2  push    f[F]          
   $63B3  load    fA[A]         
   $63B4  load    fA[0]         
