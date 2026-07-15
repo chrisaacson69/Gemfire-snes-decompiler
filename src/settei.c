@@ -7,10 +7,10 @@ void entry() {
 void show_scenario_prologue() {
     arg = start_battle_screen();
     /* addA   #i8 */
-    draw_map_cell(fA_C, $11);
-    set_word_51F2($16);
+    draw_map_cell(fA_C, $5, $11);
+    set_word_51F2($7, $16);
     print_string(mem[((fA_C << 0) + $7053)]);
-    set_word_51F2($11);
+    set_word_51F2($C, $11);
     print_string($714D);
     print_string(mem[((fA_C << $7053) + $705B)]);
     mem[((fA_C << $7053) + $705B)] = poll_cursor();
@@ -23,20 +23,20 @@ void check_koei_save_header() {
     fA_9 = $C769;
     fA_B = ($C76D - $C004);
     /* addA   #i16 */
-    sys_mem_setup($7E, (fC_9 + $C004), $70);
+    sys_mem_setup($7E, (fC_9 + $C), $70);
     if (!($FFF6 == $4B)) goto L536F;
     if (!($FFF7 == $4F)) goto L5378;
     if (!($FFF8 == $45)) goto L5381;
     if (!($FFF9 == $49)) goto L538A;
     /* addA   #i16 */
-    sys_mem_setup($7E, (fC_A + $49), $70);
-    if (!(0 <= $49)) goto L5387;
-    mem[0] = 0;
-    return 0;
+    sys_mem_setup($7E, (fC_A + $C), $70);
+    if (!($C007 <= $C)) goto L5387;
+    mem[($FFF9 == $49)] = $0;
+    return $0;
 }
 
 void check_lord_province_consistency() {
-    fA_8 = 0;
+    fA_8 = $0;
     fA_B = $C0B1;
     goto L545B;
 }
@@ -50,54 +50,54 @@ void load_scenario_block() {
     /* op_B7 */
     /* op_B7 */
     /* op_B7 */
-    sys_mem_op_b($9A54, $450E);
-    sys_copy_block(0, $7E, $450E);
-    return 0;
+    sys_mem_op_b($9A54, $0, $450E);
+    sys_copy_block($4, $7E, $450E);
+    return $4;
 }
 
 void load_and_show_scenario() {
-    sys_calc_4();
-    if (!(0 >= 0)) goto L54EC;
-    load_scenario_block(0);
-    0 = check_lord_province_consistency();
-    0 = list_lords();
+    sys_calc_4($0, $1, $0);
+    if (!(fA_C >= $4)) goto L54EC;
+    load_scenario_block($0, $0, (fA_C >= $4));
+    (fA_C >= $4) = check_lord_province_consistency($0, $0, $0);
+    (fA_C >= $4) = list_lords($0);
     format_print((fA_C + 1), $715D);
-    return 0;
+    return $1;
 }
 
 void select_scenario() {
     arg = check_query_ne();
     if (arg) goto L551E;
-    fA_A = 0;
-    mem[$51FE] = 0;
-    mem[$51FC] = 0;
-    mem[$5204] = 0;
-    mem[$5206] = 0;
+    fA_A = $0;
+    mem[$51FE] = $0;
+    mem[$51FC] = $0;
+    mem[$5204] = $2;
+    mem[$5206] = $2;
     fA_6 = $3006;
     fA_7 = $3007;
-    fA_8 = 0;
-    fA_5 = 0;
+    fA_8 = $0;
+    fA_5 = $1;
     /* swapAC */
     fA_6 = (fA_6 ^ 0);
     /* swapAC */
     fA_7 = (fA_7 ^ 0);
-    syscall_bridge[(0 * 0)]($FFF4, ((0 * 0) - 1));
+    sys_build_oam((($5206 * $3) - 1), ($5204 * $3), $0);
     /* udivmod */
-    fA_9 = 0;
-    if (!(fC_9 != 0)) goto L55F4;
-    load_and_show_scenario(0);
-    fA_5 = 0;
+    fA_9 = $5206;
+    if (!(fC_9 != $3)) goto L55F4;
+    load_and_show_scenario($2, $1, (fC_9 != $3));
+    fA_5 = (fC_9 != $3);
     goto L5586;
 }
 
 void select_player_count() {
-    mem[$5200] = 0;
+    mem[$5200] = $0;
     show_prompt(how_many_players_n_1_2_demo);
-    menu_select($19);
-    fA_B = 0;
+    menu_select($3, $19, $2);
+    fA_B = $0;
     /* switch2 */
-    fA_0 = 0;
-    fA_B = 0;
+    fA_0 = fC_C;
+    fA_B = $0;
     return fA_B;
 }
 
@@ -108,73 +108,73 @@ void draw_advisor_panel() {
 }
 
 void show_advisor_title() {
-    sys_zero_word($1C);
-    set_word_51F2($19);
-    print_string(mem[((fA_C << 0) + $71AE)]);
+    sys_vram_write_b($19, $2, $3);
+    set_word_51F2($1C, $19, $2);
+    print_string($0, $2, mem[((fA_C << 0) + $71AE)]);
     return mem[((fA_C << 0) + $71AE)];
 }
 
 void select_advisor() {
-    draw_two();
-    fA_7 = 0;
-    draw_advisor_panel(0);
+    draw_two($D, $A, $2);
+    fA_7 = $0;
+    draw_advisor_panel($C, $0);
     fA_7 = (fA_7 + 1);
-    if ((0 >= 0)) goto L5679;
-    sys_copy_e($1B, $F840, $1E);
+    if ((fA_7 >= $4)) goto L5679;
+    sys_vram_setaddr_3($F840, $1E, $20);
     /* op_B7 */
     /* op_B7 */
-    sys_mem_op_b($4510);
+    sys_mem_op_b($1B, $0, $4510);
     show_prompt($71FF);
-    fA_A = 0;
-    fA_9 = 0;
-    fA_8 = 0;
-    fA_B = 0;
-    show_advisor_title(0);
-    fA_7 = 0;
-    sys_multiply($4510, ((0 * 0) - 1), (0 * 0));
-    sys_wait_vblank();
-    cursor_blink(0);
-    fA_8 = 0;
+    fA_A = $3;
+    fA_9 = $A;
+    fA_8 = $0;
+    fA_B = $0;
+    show_advisor_title($0);
+    fA_7 = $0;
+    sys_multiply(((fA_9 * $3) - 1), (fA_A * $3), $8);
+    sys_wait_vblank($6, $5, $3);
+    cursor_blink($0, (fA_A * $3), $A);
+    fA_8 = (fA_A * $3);
     /* switch2 */
     /* op_80 */
     /* op_F8 */
-    if (!(0 == $57)) goto L571F;
-    if (!(fC_B == $57)) goto L5727;
-    show_prompt(fA_8, $7201);
-    show_prompt($71FF);
-    show_advisor_title(0);
+    if (!(fA_C == $1)) goto L571F;
+    if (!(fC_B == $7)) goto L5727;
+    show_prompt($0, fA_8, $7201);
+    show_prompt($4510, $71FF);
+    show_advisor_title((fC_B == $7));
     goto L5792;
 }
 
 void render_message_with_names() {
-    mem[$FFDD] = 0;
+    mem[$FFDD] = $0;
     /* ldA.b[p] */
     if (!fA_C) goto L5812;
-    mem[$FFDE] = 0;
+    mem[$FFDE] = $0;
     goto L5847;
 }
 
 void show_scenario_select_screen() {
     arg = draw_prompt_box();
     arg = draw_layers_wrap_a();
-    draw_map_units_b();
-    0 = load_draw_map_gfx();
-    leaf_28AE(mem[(((0 * 0) + (0 * 0)) + $6338)]);
-    fA_B = mem[(((0 * 0) + (0 * 0)) + $6338)];
-    set_word_51F2((fC_B - $6338));
-    format_print(mem[(((0 * $6338) + (0 * $6338)) + $6338)], (fA_C + 1), scenario_d_s);
-    sys_decompress($12, $B9D0);
-    sys_div_calc_a($7F);
+    draw_map_units_b($1);
+    arg = load_draw_map_gfx();
+    leaf_28AE(mem[(((fA_C * $5) + (fA_D * $3)) + $6338)]);
+    fA_B = mem[(((fA_C * $5) + (fA_D * $3)) + $6338)];
+    set_word_51F2($1, (fC_B - $6338));
+    format_print(mem[(((fA_C * $5) + (fA_D * $3)) + $6338)], (fA_C + 1), scenario_d_s);
+    sys_decompress($12, $B9D0, $0);
+    sys_vram_setaddr_3($0, $A, $12);
     /* op_B7 */
     /* op_B7 */
-    sys_mem_op_b($4510);
-    if (!(0 & $6338)) goto L59B1;
+    sys_mem_op_b($7F, $0, $4510);
+    if (!(fA_B & $1)) goto L59B1;
     goto L59DC;
 }
 
 void browse_family_lords() {
     /* ldA.b[p] */
-    mem[$FFFD] = 0;
+    mem[$FFFD] = (fA_C + $6);
     /* stA    g8 */
     /* stA    g8 */
     fA_B = $C0B1;
@@ -185,27 +185,27 @@ void select_family() {
     arg = check_query_ne();
     if (arg) goto L5B72;
     /* stA    g8 */
-    mem[$51FE] = 0;
-    mem[$51FC] = 0;
-    mem[$5204] = 0;
-    mem[$5206] = 0;
+    mem[$51FE] = $0;
+    mem[$51FC] = $0;
+    mem[$5204] = $2;
+    mem[$5206] = $1;
     /* stA    g8 */
     /* stA    g8 */
     /* stA    g8 */
     /* stA    g8 */
     /* stA    g8 */
-    syscall_bridge[(0 * 0)]($FFF1, ((0 * 0) - 1));
+    sys_build_oam((($5206 * $3) - 1), ($5204 * $3), $0);
     /* stA    g8 */
     if (!($F5 != $F7)) goto L5BD2;
-    show_two_lords();
+    show_two_lords($0, $0, $0);
     /* ldA.b[p] */
-    mem[$FFFD] = ((((fA_C << $F7) << $F7) + $F7) + $6025);
-    rec_ptr_c0b1($FFFD);
+    mem[$1] = ((((fA_C << $C) << $C) + $F7) + $6025);
+    rec_ptr_c0b1($FFF1, $2, $FFFD);
     fA_B = $FFFD;
     /* ldA.b[p] */
-    rec_ptr_lord(0);
-    show_two_lords(0);
-    browse_family_lords(0);
+    rec_ptr_lord($0, $0, (fA_B + $5));
+    show_two_lords($0, (fA_B + $5), $1);
+    browse_family_lords((fA_B + $5));
     /* ldA.b[p] */
     /* ldA.b[p] */
     /* stA    g8 */
@@ -216,13 +216,13 @@ void play_scenario_narration() {
     fA_A = $FFBB;
     /* ldA.b[p] */
     mem[$FFFB] = fA_C;
-    if ((0 == 0)) goto L5CEA;
+    if (($FFFB == $A)) goto L5CEA;
     if ($FFFB) goto L5D13;
-    mem[$FFFB] = 0;
+    mem[$FFFB] = $0;
     leaf_28AE($FFBB);
     fA_B = $FFBB;
     /* addA   #i8 */
-    mem[$51F2] = (fC_B - 0);
+    mem[$51F2] = (fC_B - $1);
     fA_A = $FFBB;
     print_string($FFBB);
     print_string($72F6);
@@ -238,53 +238,53 @@ void expand_intro_string() {
 void show_scenario_story() {
     arg = draw_prompt_box();
     arg = draw_layers_wrap_a();
-    draw_map_units_b();
-    0 = load_draw_map_gfx();
-    set_word_51F2();
+    draw_map_units_b($1);
+    arg = load_draw_map_gfx();
+    set_word_51F2($2, $B);
     expand_intro_string((fA_C + 1), scenario_d);
-    sys_decompress($12, $B9D0);
-    sys_div_calc_a($7F);
+    sys_decompress($12, $B9D0, $0);
+    sys_vram_setaddr_3($0, $A, $12);
     /* op_B7 */
     /* op_B7 */
-    sys_mem_op_b($4510);
-    sys_multiply($4510, $20, $4C);
-    set_word_51F2();
-    play_scenario_narration(mem[((fA_C << 0) + $6035)]);
-    draw_map_units_a();
-    0 = poll_cursor();
-    draw_map_units_b();
-    anim_step();
-    0 = load_scene_gfx();
-    0 = draw_layers_wrap_b();
-    draw_map_units_a();
-    return 0;
+    sys_mem_op_b($7F, $0, $4510);
+    sys_multiply($20, $4C, $8);
+    set_word_51F2($D, $7, $2);
+    play_scenario_narration($0, $1, mem[((fA_C << 0) + $6035)]);
+    draw_map_units_a($4510, $1);
+    mem[((fA_C << 0) + $6035)] = poll_cursor();
+    draw_map_units_b($1);
+    anim_step($D, $8);
+    mem[((fA_C << 0) + $6035)] = load_scene_gfx();
+    mem[((fA_C << 0) + $6035)] = draw_layers_wrap_b();
+    draw_map_units_a($1);
+    return mem[((fA_C << 0) + $6035)];
 }
 
 void run_setup_flow() {
-    mem[$C02F] = 0;
-    draw_map_units_b();
-    show_msg_4696();
-    0 = draw_main_screen();
-    show_msg_465c();
-    load_and_show_scenario();
-    fA_9 = 0;
+    mem[$C02F] = $1;
+    draw_map_units_b($1);
+    show_msg_4696($0);
+    $1 = draw_main_screen();
+    show_msg_465c($1, $1);
+    load_and_show_scenario($0);
+    fA_9 = $0;
     print_string(mem[((fA_9 << 0) + $5EDC)]);
     fA_9 = (fA_9 + 1);
-    if ((0 >= $5EDC)) goto L5DEC;
+    if ((fA_9 >= $6)) goto L5DEC;
     show_prompt(play_which_scenario);
-    draw_map_units_a();
-    0 = select_scenario();
-    fA_A = 0;
-    if (!(0 >= $5EDC)) goto L5DA2;
-    show_scenario_story(0);
-    0 = select_player_count();
-    fA_7 = 0;
-    syscall_bridge();
-    syscall_bridge();
-    fA_9 = 0;
-    print_string(mem[(((0 * $5EDC) + (fA_9 << $5EDC)) + $5F49)]);
+    draw_map_units_a($1);
+    (fA_9 >= $6) = select_scenario();
+    fA_A = (fA_9 >= $6);
+    if (!(fA_A >= $4)) goto L5DA2;
+    show_scenario_story((fA_A >= $4));
+    (fA_A >= $4) = select_player_count();
+    fA_7 = (fA_A >= $4);
+    sys_vram_write_b($1, $2, $3);
+    sys_vram_write_b($C, $2, $3);
+    fA_9 = $0;
+    print_string($A, $D, mem[(((fA_A * $3) + (fA_9 << $E)) + $5F49)]);
     fA_9 = (fA_9 + 1);
-    if ((0 >= $5F49)) goto L5E38;
+    if ((fA_9 >= $4)) goto L5E38;
     goto L5E80;
 }
 
@@ -292,11 +292,11 @@ void settei_main() {
     arg = run_setup_flow();
     confirm_dialog(5sshall_we_begin_n);
     if (!arg) goto L5E4C;
-    show_two_lords();
-    0 = draw_prompt_box();
-    draw_two($15);
-    syscall_bridge[$84]($17, $9060, $14);
-    0 = classify_c007();
-    show_msg_465c(0);
-    return 0;
+    show_two_lords($0, $0, $0);
+    arg = draw_prompt_box();
+    draw_two($D, $1, $2);
+    sys_vram_setaddr_1($9060, $14, $84);
+    arg = classify_c007($1, $17, $1);
+    show_msg_465c($15, (arg + $2));
+    return (arg + $2);
 }

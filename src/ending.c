@@ -19,52 +19,52 @@ void color_math_fade() {
     if (!fA_D) goto L84E0;
     /* stA    g8 */
     /* mul32  # */
-    sys_color_math(fA_0);
-    fA_B = 0;
-    sys_color_math((fA_B | $E0), $B);
-    sys_wait_vblank(0);
+    sys_color_math(fA_0, $0);
+    fA_B = $0;
+    sys_color_math((fA_B | $E0), $B, $0);
+    sys_wait_vblank($B);
     fA_B = (fA_B + 1);
     if ((fA_B > $1F)) goto L8566;
     goto L85BB;
 }
 
 void show_titled_scene() {
-    sys_set_mode38();
-    sys_color_math($E0);
+    sys_set_mode38($0);
+    sys_color_math($E0, $0, $0);
     sys_set_windows();
-    sys_set_scroll();
-    syscall_bridge();
-    syscall_bridge();
-    syscall_bridge();
-    syscall_bridge();
-    syscall_bridge();
-    syscall_bridge();
-    sys_decompress($12, $E400);
-    syscall_bridge[$186]($7F);
-    draw_window($49CE);
-    syscall_bridge[$9C4C]($40, $7E);
-    screen_fade_loop();
-    sys_wait_vblank();
-    draw_window(cobrige, $16);
-    return 0;
+    sys_set_scroll($0, $0, $1);
+    sys_vram_write($0, $0, $1);
+    sys_vram_write($0, $0, $2);
+    sys_vram_write($0, $0, $3);
+    sys_vram_write($0, $1, $1);
+    sys_vram_write($0, $1, $2);
+    sys_vram_write($0, $1, $3);
+    sys_decompress($12, $E400, $0);
+    sys_vram_setaddr_1($0, $186, $1);
+    draw_window($A, $7, $B);
+    sys_palette_addr($0, $7E, $9C4C);
+    screen_fade_loop($40, $1, $3);
+    sys_wait_vblank($49CE, $6, $A);
+    draw_window($16, $E, $5);
+    return arg;
 }
 
 void render_text_with_names() {
-    mem[$FFDD] = 0;
+    mem[$FFDD] = $0;
     goto L87E8;
 }
 
 void render_text_with_names_b() {
-    mem[$FF99] = 0;
+    mem[$FF99] = $0;
     fA_A = $FFBB;
     /* ldA.b[p] */
     mem[$FFFB] = fA_C;
-    if ((0 == 0)) goto L880E;
+    if (($FFFB == $A)) goto L880E;
     if ($FFFB) goto L89B7;
-    mem[$FFFB] = 0;
+    mem[$FFFB] = $0;
     leaf_28AE($FFBB);
     fA_B = $FFBB;
-    mem[$51F2] = (fC_B - 0);
+    mem[$51F2] = (fC_B - $1);
     fA_A = $FFBB;
     goto L89A4;
 }
@@ -74,28 +74,28 @@ void show_victory_message() {
     show_prompt_str(arg, the_victory_of_s_nfinally_en);
     arg = poll_cursor();
     arg = msg_music_stop();
-    screen_fade_loop();
-    return 0;
+    screen_fade_loop($0, $3);
+    return arg;
 }
 
 void show_victory_detail() {
-    draw_window($150);
-    draw_two($10);
-    rec_ptr_lord();
+    draw_window($D, $5, $2);
+    draw_two($D, $6, $2);
+    rec_ptr_lord($1, $10, $0);
     /* ldA.b[p] */
-    find_officer(0);
-    fA_A = 0;
+    find_officer($1, $150, (arg + $E));
+    fA_A = (arg + $E);
     /* ldA.b[p] */
     fA_B = (fA_A + $C02A);
     /* addA   #i8 */
-    draw_status_panel(fA_B);
-    format_print(mem[((fA_B << $C02A) + $977D)], $982E);
+    draw_status_panel(fA_B, $6, $2);
+    format_print($0, mem[((fA_B << $C02A) + $977D)], $982E);
     c0b1_name_out($FF00);
     show_prompt_str(mem[((fA_B << $C02A) + $977D)], the_victory_of_s_nfinally_en_9838);
     mem[((fA_B << $C02A) + $977D)] = poll_cursor();
     mem[((fA_B << $C02A) + $977D)] = msg_music_stop();
-    screen_fade_loop();
-    return 0;
+    screen_fade_loop($0, $3);
+    return mem[((fA_B << $C02A) + $977D)];
 }
 
 void show_titled_scene_wrap() {
@@ -104,17 +104,17 @@ void show_titled_scene_wrap() {
 }
 
 void setup_scene_regs() {
-    syscall_bridge();
-    syscall_bridge();
-    syscall_bridge();
-    syscall_bridge();
-    syscall_bridge();
-    syscall_bridge();
-    syscall_bridge();
-    sys_set_scroll();
-    sys_set_scroll();
-    sys_set_scroll();
-    return 0;
+    sys_vram_write($0, $0, $1);
+    sys_vram_write($0, $1, $1);
+    sys_vram_write($0, $0, $2);
+    sys_vram_write($0, $1, $2);
+    sys_vram_write($0, $0, $3);
+    sys_vram_write($0, $1, $3);
+    sys_clear_oam();
+    sys_set_scroll($0, $0, $1);
+    sys_set_scroll($0, $0, $2);
+    sys_set_scroll($0, $0, $3);
+    return arg;
 }
 
 void calc_scaled_pos() {
@@ -146,188 +146,188 @@ void calc_scaled_pos() {
 }
 
 void play_ending_scene_a() {
-    sys_set_mode38();
-    0 = setup_scene_regs();
-    sys_set_bg1_map($6A);
-    sys_set_bg1_map($72);
-    sys_decompress($9728);
-    sys_blit_setup($7F, $4F);
-    fA_A = 0;
+    sys_set_mode38($0);
+    arg = setup_scene_regs();
+    sys_set_bg1_map($6A, $1);
+    sys_set_bg1_map($72, $2);
+    sys_decompress($8, $9728, $0);
+    sys_vram_setaddr_1($0, $4F, $31);
+    fA_A = $0;
     /* addA   #i16 */
-    syscall_bridge[((fA_A << $2E0) << $2E0)]($7F, (fA_A * $2E0));
+    sys_vram_setaddr_3((fA_A * $2E0), $4, ((fA_A << $2E0) << $2E0));
     fA_A = (fA_A + 1);
-    if ((0 >= $2E0)) goto L8B49;
-    draw_window($4B06, $20, $20);
-    draw_window($20, $20, $20);
-    syscall_bridge[$9CAC]($20, $30, $7E);
-    syscall_bridge[$9D0C]($20, $F0, $7E);
-    sys_effect_place_lite($9CAC, $10, $30);
-    screen_fade_loop($4B06, $7E);
-    sys_wait_vblank($1E);
+    if ((fA_A >= $6)) goto L8B49;
+    draw_window($20, $0, $0);
+    draw_window($20, $20, $0);
+    sys_palette_addr($30, $7E, $9CAC);
+    sys_palette_addr($F0, $7E, $9D0C);
+    sys_effect_place_lite($1, $10, $30);
+    screen_fade_loop($3, $1, $4);
+    sys_wait_vblank($1, $F, $1E);
     fA_7 = $74;
     fA_6 = $68;
     fA_5 = $3C;
-    fA_A = 0;
-    sys_color_math($FF, $81);
+    fA_A = $0;
+    sys_color_math($FF, $81, $0);
     /* addA   #i8 */
-    draw_obj(((mem[((fA_A << $2E0) + $98F5)] << $98F5) + $3546));
-    fA_1 = ((mem[((fA_A << $2E0) + $98F5)] << $98F5) + $3546);
-    if (!(0 == $98F5)) goto L8BFA;
+    draw_obj($7E, $9CAC, ((mem[((fA_A << $6) + $98F5)] << $98F5) + $3546));
+    fA_1 = ((mem[((fA_A << $6) + $98F5)] << $98F5) + $3546);
+    if (!(mem[((fA_A << $3546) + $98F5)] == $5)) goto L8BFA;
     goto L8C02;
 }
 
 void play_pan_scene() {
     arg = setup_scene_regs();
-    sys_color_math($E0);
-    sys_decompress($972A);
-    syscall_bridge[$D6]($7F);
-    syscall_bridge[$380]($7E, $9983);
-    syscall_bridge[$9963]($20, $30, $7E);
-    syscall_bridge[$99A3]($7E);
-    sys_mem_op_b($7E, $99A3);
-    draw_window($5306, $2B);
-    syscall_bridge[$9D2C]($20, $40, $7E);
-    set_word_51F2();
-    print_string($99F1);
-    print_string($9A2C);
-    screen_fade_loop();
-    fA_B = 0;
-    sys_set_scroll(0);
+    sys_color_math($E0, $0, $0);
+    sys_decompress($8, $972A, $0);
+    sys_vram_setaddr_1($0, $D6, $1);
+    sys_vram_setaddr_1($9983, $1, $380);
+    sys_palette_addr($30, $7E, $9963);
+    sys_vram_set_addr($0, $2, $1);
+    sys_vram_set_addr($1A, $2, $1);
+    draw_window($D, $3, $2);
+    sys_palette_addr($40, $7E, $9D2C);
+    set_word_51F2($20, $A, $F);
+    print_string($5306, $2B, $99F1);
+    print_string($D, $2, $9A2C);
+    screen_fade_loop($3, $1, $4);
+    fA_B = $0;
+    sys_set_scroll($0, $0, $2);
     /* sdivmod */
-    syscall_bridge[((0 * 0) + $9D2C)]($20, $40, $7E);
-    sys_wait_vblank();
+    sys_palette_addr($40, $7E, (((fA_B / $3) * $5) + $9D2C));
+    sys_wait_vblank($99A3, $20, $4);
     fA_B = (fA_B + 1);
     if ((fA_B >= $A0)) goto L9006;
-    sys_wait_vblank($78);
-    screen_fade_loop();
-    sys_set_windows();
-    return 0;
+    sys_wait_vblank($D, $7E, $78);
+    screen_fade_loop($3, $0, $5);
+    sys_set_windows($20, $7E, $99A3);
+    return (fA_B >= $A0);
 }
 
 void play_narrative_scene() {
     arg = setup_scene_regs();
-    sys_decompress($972C);
-    sys_decompress($7F, $326);
-    set_word_51F2();
-    print_string($99F8);
+    sys_decompress($8, $972C, $0);
+    sys_vram_setaddr_1($0, $326, $4C);
+    set_word_51F2($7F, $A, $1);
+    print_string($2, $99F8);
     print_string($9A2E);
-    syscall_bridge[$9D8C]($60, $50, $7E);
-    draw_window($5764, $32, $11);
-    sys_set_scroll($7E, $99A3);
-    sys_set_scroll($7E, $99A3, $1A);
-    screen_fade_loop();
-    fA_B = 0;
-    sys_set_scroll(0);
-    sys_wait_vblank();
+    sys_palette_addr($50, $7E, $9D8C);
+    draw_window($D, $3, $11);
+    sys_vram_set_addr($0, $11, $1);
+    sys_vram_set_addr($1A, $11, $1);
+    screen_fade_loop($D, $1, $4);
+    fA_B = $0;
+    sys_set_scroll($0, $0, $2);
+    sys_wait_vblank($99A3, $3, $3);
     fA_B = (fA_B + 1);
     if ((fA_B > $D8)) goto L90C7;
-    sys_wait_vblank($12C);
-    color_math_fade($84);
-    sys_wait_vblank();
-    sys_color_math($E0);
-    draw_unit_status($FF00);
-    syscall_bridge[$FFC2]($7E);
-    sys_copy_d($7E, $FFC2);
-    syscall_bridge();
-    set_word_51F2();
-    c0b1_name_out($FF00);
-    format_print(0, $99FF);
-    set_word_51F2();
-    print_string($9A08);
-    render_text_with_names($9A30);
-    sys_wait_vblank($168);
-    sys_color_math($FF, $81);
-    draw_window($5C78, $17, $11);
-    color_math_fade($81);
-    sys_wait_vblank($64);
-    sys_wait_vblank();
-    set_word_51F2();
-    render_text_with_names($9A32);
-    sys_wait_vblank($168);
-    sys_wait_vblank();
-    set_word_51F2();
-    render_text_with_names($9A36);
-    sys_wait_vblank($190);
-    color_math_fade($81);
-    draw_window($5ECE, $17, $11);
-    color_math_fade($81);
-    sys_wait_vblank($208);
-    screen_fade_loop();
-    0 = setup_scene_regs();
-    sys_color_math($E0);
-    sys_set_windows();
-    return 0;
+    sys_wait_vblank($D, $7E, $12C);
+    color_math_fade($2, $1, $84);
+    sys_vram_write_b($A, $1, $3);
+    sys_color_math($E0, $0, $0);
+    draw_unit_status($FF00, $3, $1);
+    sys_ptr_setup_a($3, $1, $1);
+    sys_vram_set_addr($1E, $1, $2);
+    sys_vram_write_b($3, $1, $1);
+    set_word_51F2($5, $7, $7);
+    c0b1_name_out($0, $6, $FF00);
+    format_print($5, $FFC2, $99FF);
+    set_word_51F2($6, $A, $1);
+    print_string($7E, $FFC2, $9A08);
+    render_text_with_names($5, $1, $9A30);
+    sys_wait_vblank($FFC2, $6, $168);
+    sys_color_math($FF, $81, $0);
+    draw_window($D, $3, $11);
+    color_math_fade($1, $0, $81);
+    sys_wait_vblank($5C78, $17, $64);
+    sys_vram_write_b($A, $1, $3);
+    set_word_51F2($10, $E, $1);
+    render_text_with_names($C, $1, $9A32);
+    sys_wait_vblank($1, $0, $168);
+    sys_vram_write_b($E, $1, $3);
+    set_word_51F2($10, $A, $1);
+    render_text_with_names($C, $1, $9A36);
+    sys_wait_vblank($7E, $0, $190);
+    color_math_fade($1, $1, $81);
+    draw_window($D, $3, $11);
+    color_math_fade($1, $0, $81);
+    sys_wait_vblank($5ECE, $17, $208);
+    screen_fade_loop($1, $0, $4);
+    $FFC2 = setup_scene_regs($C, $10, $0);
+    sys_color_math($E0, $0, $0);
+    sys_set_windows($99A3, $3, $0);
+    return $FFC2;
 }
 
 void play_ending_scene_b() {
-    sys_decompress($9734);
-    syscall_bridge[$118]($7F);
-    syscall_bridge[$119]($7F, $4640, $3C);
-    sys_music_play($7F, $4640);
+    sys_decompress($F, $9734, $0);
+    sys_vram_setaddr_1($0, $118, $1);
+    sys_vram_setaddr_1($4640, $3C, $119);
+    sys_vram_setaddr_3($4640, $3C, $9);
     sys_scroll_path_a($D0, $28, $30);
-    draw_window($78, $62B4, $14);
-    draw_window($13, $6124, $14);
-    draw_window($64BC);
-    syscall_bridge[$9DEC]($80, $30, $7E);
-    screen_fade_loop();
-    sys_wait_vblank($3C);
-    fA_B = 0;
-    sys_set_scroll(0);
-    sys_set_scroll(0);
-    sys_wait_vblank();
+    draw_window($14, $5, $6);
+    draw_window($14, $F, $6);
+    draw_window($6, $F, $D);
+    sys_palette_addr($30, $7E, $9DEC);
+    screen_fade_loop($80, $1, $3);
+    sys_wait_vblank($64BC, $A, $3C);
+    fA_B = $0;
+    sys_set_scroll($0, $0, $2);
+    sys_set_scroll($0, $0, $1);
+    sys_wait_vblank($A, $1, $2);
     fA_B = (fA_B + 1);
     if ((fA_B >= $50)) goto L92BB;
-    sys_decompress($972E);
+    sys_decompress($8, $972E, $0);
     /* op_B7 */
     /* op_B7 */
-    sys_mem_op_b($4510);
-    sys_multiply($4510, $27, $68);
-    syscall_bridge();
-    syscall_bridge[$119]($7F, $12);
-    draw_window($6444);
-    sys_wait_vblank($28);
+    sys_mem_op_b($6124, $0, $4510);
+    sys_multiply($27, $68, $0);
+    sys_vram_write_b($F, $D, $1);
+    sys_vram_setaddr_1($0, $12, $119);
+    draw_window($6, $F, $D);
+    sys_wait_vblank($6444, $A, $28);
     fA_B = $50;
-    sys_calc_c($FF, $3C);
-    sys_wait_vblank();
+    sys_calc_c($0, $3C, $0);
+    sys_wait_vblank($1, $FF, $A);
     fA_B = (fA_B - 1);
-    if ((0 < $50)) goto L933B;
-    syscall_bridge();
-    sys_wait_vblank($28);
-    set_word_51F2($12);
-    print_string($9A0F);
-    render_text_with_names_b($10, $9A38);
-    sys_wait_vblank($12C);
-    screen_fade_loop();
-    return 0;
+    if ((fA_B < $0)) goto L933B;
+    sys_clear_oam($6, $1, $7F);
+    sys_wait_vblank($0, $A, $28);
+    set_word_51F2($6, $12, $2);
+    print_string($0, $A, $9A0F);
+    render_text_with_names_b($10, $2, $9A38);
+    sys_wait_vblank($2, $4510, $12C);
+    screen_fade_loop($A, $0, $5);
+    return (fA_B < $0);
 }
 
 void draw_name_tilemap() {
     name_output((fA_F << 0), $FF90, $FF90);
     name_output((fA_F << 0), $FF30, $FF30);
-    fA_B = 0;
+    fA_B = $0;
     goto L945C;
 }
 
 void play_roster_scene() {
     arg = setup_scene_regs();
-    syscall_bridge();
+    sys_vram_write($0, $1, $2);
     sys_set_windows();
-    sys_color_math($E0);
-    sys_decompress($9730);
-    syscall_bridge[$AB]($7F);
-    sys_draw_op($7F, $1560);
-    sys_decompress($9732);
-    syscall_bridge[$E0]($7F, $E1);
-    sys_set_scroll($90);
-    sys_set_scroll();
-    draw_window($722C, $26, $20);
-    draw_window($65AC, $14, $20);
-    draw_window($1E, $20, $14);
-    syscall_bridge[$9E6C]($60, $50, $7E);
-    screen_fade_loop($6AAC);
+    sys_color_math($E0, $0, $0);
+    sys_decompress($9, $9730, $0);
+    sys_vram_setaddr_1($0, $AB, $0);
+    sys_vram_setaddr_3($1560, $35, $0);
+    sys_decompress($9, $9732, $0);
+    sys_vram_setaddr_1($0, $E1, $E0);
+    sys_set_scroll($90, $0, $1);
+    sys_set_scroll($0, $0, $2);
+    draw_window($20, $0, $0);
+    draw_window($20, $0, $0);
+    draw_window($20, $14, $0);
+    sys_palette_addr($50, $7E, $9E6C);
+    screen_fade_loop($60, $1, $5);
     fA_A = $90;
-    fA_9 = 0;
-    fA_B = 0;
+    fA_9 = $0;
+    fA_B = $0;
     if (!(fA_B / $50)) goto L959D;
     /* op_95 */
     if ((fA_B / $90)) goto L9595;
@@ -338,15 +338,15 @@ void play_roster_scene() {
 }
 
 void play_ending_sequence() {
-    rec_ptr_lord();
-    fA_B = 0;
+    rec_ptr_lord($0);
+    fA_B = arg;
     /* ldA.b[p] */
-    castle_field(0);
-    mem[$FF00] = 0;
+    castle_field((fA_B + $E));
+    mem[$FF00] = (fA_B + $E);
     /* ldA.b[p] */
-    lord_slot_refresh(0);
-    if (0) goto L9685;
-    0 = show_victory_message();
+    lord_slot_refresh((fA_B + $E));
+    if ((fA_B + $E)) goto L9685;
+    (fA_B + $E) = show_victory_message();
     goto L96C5;
 }
 
@@ -357,7 +357,7 @@ void prompt_play_again() {
     confirm_dialog(will_you_play_again_n);
     if (!arg) goto L96C2;
     /* op_96 */
-    mem[$C771] = 0;
+    mem[$C771] = $6;
     goto L9703;
 }
 
